@@ -1869,7 +1869,7 @@ function smartLayout(sc,W,H,u,i){
  const key=JSON.stringify([W,H,u,sub,!!data.brand,FONT,document.fonts&&document.fonts.status,sc.cam,E],(k,v)=>k[0]==='_'||k==='src'?undefined:v);
  const hit=SL_C.get(sc);if(hit&&hit.key===key)return hit.R;
  const R=new Map(),g=u*1.6,mx=W*.055,top=H*(data.brand?.11:.06),bot=H*(sub?.80:.92),wide=W/H>1.2;/*[ভিডিও-ফিক্স] সাবটাইটেলের জন্য নিচে বেশি জায়গা; পুরোনো .84*/
- let O=[];const T=[],S=[],chars=E.filter(e=>e.type==='char');
+ let O=[];const T=[],S=[],chars=E.filter(e=>e.type==='char');const ST=[]; /* [স্টিকার-স্লট] অটো স্টিকার (auto2 icon) বাধা নয় — লেখার পরে খালি জায়গায় বসে */
  const scenic=E.some(e=>e.type==='scenery'||e.type==='image');
  c.save();
  // চওড়া পর্দায়: মাঝের একা চরিত্র বাঁ পাশে, লেখা ডান পাশে
@@ -1877,6 +1877,7 @@ function smartLayout(sc,W,H,u,i){
  if(wide&&chars.length===1&&c0.toX==null&&!c0.row&&!c0.lock&&Math.abs((c0.x??50)-50)<=10&&E.some(e=>SL_TXT.test(e.type))){shift=c0;R.set(c0,{x:W*.27,y:(c0.y??50)/100*H,k:1})}
  E.forEach(e=>{const x=(e.x??50)/100*W,y=(e.y??50)/100*H;
   if(e.type==='char')O.push(...slChar(e===shift?{...e,x:27}:e,sc,W,H,u));
+  else if(e.type==='icon'&&e.auto2)ST.push(e);
   else if(e.type==='icon'){const r=(e.size||10)*u*.8;O.push({b:slBox(x,y,2*r,2*r),t:2})}
   else if(e.type==='seal'){const r=(e.r||9)*u;O.push({b:slBox(x,y,2*r,2*r),t:2})}
   else if(e.type==='image'){const w=(e.w||40)*u;O.push({b:slBox(x,y,w,w),t:2})}
@@ -1887,6 +1888,11 @@ function smartLayout(sc,W,H,u,i){
   else if(e.type==='rect'){const w=(e.w||30)*u,h=(e.h||10)*u;const b=slBox(x,y,w,h);b.col=e.color||'#fff';S.push(b)}
   else if(SL_TXT.test(e.type))T.push({e,x,y})});
  O=slCam(sc,W,H,i,O);
+ /* [স্টিকার-স্লট] ১) আগেই স্টিকারের জন্য একটা জায়গা সংরক্ষণ: চওড়া পর্দায় এক পাশে (বাঁ/ডান পর্যায়ক্রমে), খাড়া/চৌকোয় উপরে বা নিচে */
+ let SR=null;
+ if(ST.length){const r0=Math.max(...ST.map(e=>(e.size||10)))*u*.8,side=Math.min(2*r0,wide?W*.3:H*.26),half=side/2;
+  SR=wide?{cx:(i%2?mx+half*1.12:W-mx-half*1.12),cy:(top+bot)/2,half}:{cx:W/2,cy:(i%2?bot-half*1.12:top+half*1.12),half};
+  O.push({b:slBox(SR.cx,SR.cy,side*1.12+g,side*1.12+g),t:2,rsv:1})}
  // বড় লেখা = hero: আগে বসে, অন্তত ১০ মাপ পায়; বাকিরা সর্বোচ্চ ৮
  const sizeOf=e=>e.size||(e.type==='counter'?8:e.type==='pill'?5:6);
  const hero=T.filter(t=>t.e.type!=='pill').sort((a,b)=>sizeOf(b.e)-sizeOf(a.e))[0];
@@ -1916,6 +1922,15 @@ function smartLayout(sc,W,H,u,i){
   let b=null;
   for(const [tier,ms] of [[1,[1,.88,.76]],[2,[1,.88,.76,.64]],[1,[.64,.52]],[3,[1,.8,.64,.5,.4,.3]]]){for(const m of ms){b=scan(m,tier);if(b)break}if(b)break}
   if(b)done(b.x,b.y,b.f);else{const f=fit(.3,W*.86);done(W/2,top+f.h/2,f)}});
+ /* [স্টিকার-স্লট] ২) লেখা বসে যাওয়ার পর: সংরক্ষিত জায়গা বা তার সবচেয়ে কাছের খালি জায়গায় স্টিকার বসাও; না আঁটলে ছোট করো; তাও না আঁটলে লুকাও */
+ if(ST.length&&SR){const obs=O.filter(q=>!q.rsv&&q.t>=1),ok=(x,y,h)=>{const b=slBox(x,y,2.24*h,2.24*h);return b[0]>=mx&&b[2]<=W-mx&&b[1]>=top&&b[3]<=bot&&!obs.some(q=>slHit(b,q.b,g*.5))};
+  let pos=null;
+  for(const m of [1,.85,.7,.58,.46]){const h=SR.half*m,C=[[SR.cx,SR.cy]];
+   for(let y=top+h*1.12;y<=bot-h*1.12+1;y+=H*.03)for(let x=mx+h*1.12;x<=W-mx-h*1.12+1;x+=W*.03)C.push([x,y]);
+   C.sort((a,b)=>Math.hypot(a[0]-SR.cx,a[1]-SR.cy)-Math.hypot(b[0]-SR.cx,b[1]-SR.cy));
+   const f=C.find(p=>ok(p[0],p[1],h));if(f){pos={x:f[0],y:f[1],h};break}}
+  ST.forEach(e=>{const r=(e.size||10)*u*.8;
+   if(pos)R.set(e,{x:pos.x,y:pos.y,k:Math.min(1,pos.h/r)});else R.set(e,{x:SR.cx,y:SR.cy,k:1,hide:1})})}
  c.restore();SL_C.set(sc,{key,R});return R}
 // মসৃণ প্রবেশ: দৃশ্য আর ক্রম অনুযায়ী ৫ রকম, লাফ বা ঘোরানো নেই
 function slEnter(p,q,v,W,H,u){const r=1-p;
@@ -2114,7 +2129,7 @@ function render(W,H,i,lt,o){const sc=data.scenes[i];RM_SC=sc;
 // const cm=$('calm').checked;(sc.el||[]).forEach((e,k)=>{const dl=dly(e,k,i),q=lt-dl,p=cm?ease(q/.55):spr(q/.7);if(q<=0)return;const ex=o.nx?0:ease((lt-(durs[i]-.3))/.3);
 // const FT=fitText(sc,W,H,u);const cm=$('calm').checked;(sc.el||[]).forEach((e,k)=>{const dl=dly(e,k,i),q=lt-dl,p=cm?ease(q/.55):spr(q/.7);if(q<=0)return;const ex=o.nx?0:ease((lt-(durs[i]-.3))/.3);
  // পুরোনো: const FT=fitText(sc,W,H,u);
- const FT=smartLayout(sc,W,H,u,i);const M0=c.getTransform();camFx(sc,W,H,lt,i,o);const cm=$('calm').checked;(sc.el||[]).forEach((e,k)=>{const dl=dly(e,k,i),q=lt-dl,p=cm?ease(q/.55):e.type==='char'?spr(q/.7):ease(q/.6)/* পুরোনো: সবার জন্য spr(q/.7) */;if(q<=0||e.hidden)return;/*পুরনো: if(q<=0)return;*/const ex=0;/*[ভিডিও-ফিক্স] দৃশ্য বদলের আগে মিলিয়ে যাওয়া বন্ধ; পুরোনো ex=o.nx?0:ease((lt-(durs[i]-.3))/.3)*/
+ const FT=smartLayout(sc,W,H,u,i);const M0=c.getTransform();camFx(sc,W,H,lt,i,o);const cm=$('calm').checked;(sc.el||[]).forEach((e,k)=>{const dl=dly(e,k,i),q=lt-dl,p=cm?ease(q/.55):e.type==='char'?spr(q/.7):ease(q/.6)/* পুরোনো: সবার জন্য spr(q/.7) */;if(q<=0||e.hidden||(FT.get(e)&&FT.get(e).hide))return;/*পুরনো: if(q<=0)return;*/const ex=0;/*[ভিডিও-ফিক্স] দৃশ্য বদলের আগে মিলিয়ে যাওয়া বন্ধ; পুরোনো ex=o.nx?0:ease((lt-(durs[i]-.3))/.3)*/
 //  const x=(e.x??50)/100*W,y=(e.y??50)/100*H,fx=fxOf(e,k);c.save();c.globalAlpha=Math.min(1,p*1.5)*(1-ex);c.translate(x,y);
 //  const _f=FT.get(e),x=_f?_f.x:(e.x??50)/100*W,y=_f?_f.y:(e.y??50)/100*H,fx=fxOf(e,k);c.save();c.globalAlpha=Math.min(1,p*1.5)*(1-ex);c.translate(x,y);
   const _f=FT.get(e),x=_f?_f.x:(e.x??50)/100*W,y=_f?_f.y:(e.y??50)/100*H,fx=fxOf(e,k);c.save();c.globalAlpha=Math.min(1,p*1.5)*(1-ex);if(/^(text|pill|counter|seal)$/.test(e.type))c.setTransform(M0);c.translate(x,y);/*[৯-ইফেক্ট] পুরোনো depth সরণ সরানো: if(e.depth)c.translate((lt/durs[i]-.5)*W*.14*depth*(i%2?-1:1),0) — এখন rmPar*/
@@ -3470,7 +3485,7 @@ askAI=async function(q){
   label='';
   if(stop)throw new Error('বাতিল করা হয়েছে');
   if(c.cl===true&&Date.now()<END)/*পুরনো: if(c.cl!==false&&Date.now()<END)*/{try{const s=await claude.use('sample');if(s){const r=await s(q);say('✓ Claude (পেজের ভেতরে)');return r.text}}catch(e){errs.push('Claude: '+e.message)}}
-  if(!c.list.length){pr.value=q;$('pdet').open=true;throw new Error('কোনো provider নেই — ⚙️ সেটিংসে key যোগ করুন')}
+  if(!c.list.length){pr.value=q;$('pdet').open=true;try{window.rmOpenSettings&&window.rmOpenSettings(true)}catch(e){}throw new Error('কোনো provider নেই — ⚙️ সেটিংসে key যোগ করুন')}
   throw new Error('সব provider ব্যর্থ: '+(errs.slice(-3).join(' | ')||'সবগুলো বিরতিতে আছে, ৫ মিনিট পরে চেষ্টা করুন'))
  }finally{clearInterval(iv);btn.remove();aiBusy=false;try{wl&&wl.release()}catch{}}};
 function clean(t){t=String(t||'').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/```json|```/gi,'').trim();const a=t.indexOf('{'),b=t.lastIndexOf('}');return a>=0&&b>a?t.slice(a,b+1):t}
@@ -3522,7 +3537,7 @@ function rmTopic(q){
   return t||q;
 }
 function rmPrompt(q){
-  const motion=/^\s*(মোশন|motion)\s*[:：]/i.test(q)||/^\s*Look:[\s\S]*?—\s*(মোশন|motion)\s*[:：]/i.test(q);
+  const motion=/মোশন|motion/i.test(q); /* [মোশন-অটো] পুরোনো: শুধু "মোশন:" উপসর্গে মোশন মোড চালু হতো */
   const base=motion?MOTION_BASE.replace(/টপিক:\s*$/,''):BASE;
   return (base+rmHint(q)).replace(/বিষয়: $/,'গুরুত্বপূর্ণ: নিচের বিষয়টাই ভিডিওর কথা। বিষয়ের নিজের কথা, তথ্য ও দৃশ্য দিয়ে ভিডিও বানাও; "ভিডিও কীভাবে বানাতে হয়" বা কোনো নির্দেশনা/পরামর্শ লিখবে না। শুধু JSON।\nবিষয়: ')+rmTopic(q);
 }
@@ -3530,7 +3545,7 @@ function rmPrompt(q){
 function rmTopic(q){const t=q.replace(/\s*(সম্পর্কে|নিয়ে|বিষয়ে)?\s*(একটা|একটি)?\s*ভিডিও\s*(বানিয়ে দাও|বানাও|বানান|বানাবো|বানাব|তৈরি করো|তৈরি করুন|করো|করুন|দাও)\s*[।.!]*\s*$/u,'').trim();return t||q}
 function rmPrompt(q){const m=/^\s*(মোশন|motion)\s*[:：]/i.test(q);return ((m?MOTION_BASE:BASE)+rmHint(q)).replace(/বিষয়: $/,'গুরুত্বপূর্ণ: নিচের বিষয়টাই ভিডিওর কথা। বিষয়ের নিজের কথা, তথ্য ও দৃশ্য দিয়ে ভিডিও বানাও; "ভিডিও কীভাবে বানাতে হয়" বা কোনো নির্দেশনা/পরামর্শ লিখবে না। শুধু JSON।\nবিষয়: ')+rmTopic(q)}
 */
-$('gen').onclick=async()=>{const q=$('ask').value.trim();if(!q)return;$('gst').textContent=' বানাচ্ছি…';try{js.value=clean(await askAI(rmPrompt(q)/*পুরনো: ((/^\s*(মোশন|motion)\s*[:：]/i.test(q))?MOTION_BASE:BASE)+rmHint(q)+q*/)/* [কোয়ালিটি-ফিক্স] পুরনো: askAI(BASE+q) */);$('gst').textContent=' হয়েছে ✓';$('go').click()}catch(e){$('gst').textContent=' হয়নি';say(e.message)}};
+$('gen').onclick=async()=>{const q=$('ask').value.trim();if(!q)return;if(!pcfg().list.length&&pcfg().cl!==true){try{window.rmOpenSettings&&window.rmOpenSettings(true)}catch(e){}say('কোনো provider নেই — ⚙️ সেটিংসে key যোগ করুন');return} /* [key-নেই] পুরোনো: সরাসরি askAI ডাকত, নির্দেশনা/prompt বাক্স আসত */$('gst').textContent=' বানাচ্ছি…';try{js.value=clean(await askAI(rmPrompt(q)/*পুরনো: ((/^\s*(মোশন|motion)\s*[:：]/i.test(q))?MOTION_BASE:BASE)+rmHint(q)+q*/)/* [কোয়ালিটি-ফিক্স] পুরনো: askAI(BASE+q) */);$('gst').textContent=' হয়েছে ✓';$('go').click()}catch(e){$('gst').textContent=' হয়নি';say(e.message)}};
 /* পুরোনো vgen প্রম্পট (voice v3-তে বদলানো): নিচের কথাটা হুবহু রেখে ৪-৮ scene-এ ভাগ করো; প্রতি scene-এর voiceText-এ কথার একটা অংশ থাকবে, কিছু বদলাবে না: */
 $('vgen').onclick=async()=>{const q=$('vt').value.trim();if(!q)return say('আগে কথার লেখা দিন বা লিখুন');if(q.length<140&&rmTopic(q)!==q){$('ask').value=q;$('gen').click();return}$('aus').textContent=' ভিডিও বানাচ্ছি…';try{js.value=clean(await askAI(BASE+'নিচের কথাটা হুবহু রেখে ৪-৮ scene-এ ভাগ করো; প্রতি scene-এর voiceText-এ কথার একটা অংশ থাকবে, কিছু বদলাবে না। লেখায় "নাম:" বা [নাম] লেবেল থাকলে সেটা spk আর cast-এ বসাও (লেবেল voiceText-এ রাখবে না)। SRT হলে নম্বর ও সময় বাদ দাও। প্রতিটা বক্তার লাইন আলাদা scene হবে। প্রতি scene-এ spk ও emo দাও: '+q));$('go').click();if(lastFile&&data)$('au').onchange({target:{files:[lastFile]}});else $('aus').textContent=' ✓ ভিডিও তৈরি'}catch(e){$('aus').textContent='';say(e.message)}};
 pcount();prender();
