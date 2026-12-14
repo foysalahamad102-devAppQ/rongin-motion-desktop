@@ -1,0 +1,33 @@
+name: Publish desktop release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 49188717637
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts
+      - name: Publish release with installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          find artifacts -type f -print
+          mapfile -t files < <(find artifacts -type f \( -iname '*.exe' -o -iname '*.msi' -o -iname '*.dmg' -o -iname '*.deb' -o -iname '*.AppImage' -o -iname '*.rpm' \) | sort)
+          printf 'Installer: %s\n' "${files[@]}"
+          test "${#files[@]}" -ge 3
+          if gh release view desktop-v1.5.2 >/dev/null 2>&1; then
+            gh release upload desktop-v1.5.2 "${files[@]}" --clobber
+            gh release edit desktop-v1.5.2 --draft=false --latest
+          else
+            gh release create desktop-v1.5.2 "${files[@]}" --title "Rongin Motion Desktop v1.5.2" --notes "Rongin Motion Desktop v1.5.2 for Windows, macOS and Linux. Installer files from GitHub Actions run 49188717637."
+          fi
+          gh release view desktop-v1.5.2
