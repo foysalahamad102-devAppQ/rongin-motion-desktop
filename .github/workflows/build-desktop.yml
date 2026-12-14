@@ -11,16 +11,27 @@ permissions:
 
 jobs:
   build:
+    name: build (${{ matrix.label }})
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: windows-latest
+          - label: windows-latest
+            platform: windows-latest
             args: ''
-          - platform: macos-latest
+            rust_targets: ''
+          - label: windows-x86
+            platform: windows-latest
+            args: '--target i686-pc-windows-msvc'
+            rust_targets: 'i686-pc-windows-msvc'
+          - label: macos-latest
+            platform: macos-latest
             args: '--target universal-apple-darwin'
-          - platform: ubuntu-22.04
+            rust_targets: 'aarch64-apple-darwin,x86_64-apple-darwin'
+          - label: ubuntu-22.04
+            platform: ubuntu-22.04
             args: ''
+            rust_targets: ''
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +48,7 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ matrix.rust_targets }}
 
       - name: Install Tauri CLI
         run: npm install
@@ -48,7 +59,7 @@ jobs:
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
-          name: rongin-motion-${{ matrix.platform }}
+          name: rongin-motion-${{ matrix.label }}
           path: |
             src-tauri/target/**/bundle/**/*.exe
             src-tauri/target/**/bundle/**/*.msi
