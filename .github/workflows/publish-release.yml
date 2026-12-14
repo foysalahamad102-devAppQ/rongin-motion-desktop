@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           find artifacts -type f -print
-          mapfile -t files < <(find artifacts -type f \( -iname '*.exe' -o -iname '*.msi' -o -iname '*.dmg' -o -iname '*.deb' -o -iname '*.AppImage' -o -iname '*.rpm' \) | sort)
+          mapfile -t files < <(find artifacts -type f -not -path '*/tools/*' \( -iname '*.exe' -o -iname '*.msi' -o -iname '*.dmg' -o -iname '*.deb' -o -iname '*.AppImage' -o -iname '*.rpm' \) | sort)
           printf 'Installer: %s\n' "${files[@]}"
           test "${#files[@]}" -eq 8
           for pattern in '_x64-setup.exe' '_x64_en-US.msi' '_x86-setup.exe' '_x86_en-US.msi' '_universal.dmg' '_amd64.deb' '_amd64.AppImage' '.x86_64.rpm'; do
