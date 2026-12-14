@@ -27,11 +27,11 @@ jobs:
           for pattern in '_x64-setup.exe' '_x64_en-US.msi' '_x86-setup.exe' '_x86_en-US.msi' '_universal.dmg' '_amd64.deb' '_amd64.AppImage' '.x86_64.rpm'; do
             printf '%s\n' "${files[@]}" | grep -Fq -- "$pattern" || { echo "Missing installer matching $pattern" >&2; exit 1; }
           done
-          notes='Rongin Motion Desktop v1.5.3 for Windows (x64 and x86), macOS and Linux, with the Rongin Motion main logo icon. Installer files from verified Build Desktop run 49207088887.'
-          if gh release view desktop-v1.5.3 >/dev/null 2>&1; then
-            gh release upload desktop-v1.5.3 "${files[@]}" --clobber
-            gh release edit desktop-v1.5.3 --draft=false --latest --notes "$notes"
+          notes='Rongin Motion Desktop v1.5.4 for Windows (x64 and x86), macOS and Linux, with the Rongin Motion main logo icon. Installer files from verified Build Desktop run 49207088887.'
+          if gh release view desktop-v1.5.4 >/dev/null 2>&1; then
+            gh release upload desktop-v1.5.4 "${files[@]}" --clobber
+            gh release edit desktop-v1.5.4 --draft=false --latest --notes "$notes"
           else
-            gh release create desktop-v1.5.3 "${files[@]}" --title 'Rongin Motion Desktop v1.5.3' --notes "$notes" --latest
+            gh release create desktop-v1.5.4 "${files[@]}" --title 'Rongin Motion Desktop v1.5.4' --notes "$notes" --latest
           fi
-          gh release view desktop-v1.5.3
+          gh release view desktop-v1.5.4
