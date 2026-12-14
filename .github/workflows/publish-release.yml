@@ -11,7 +11,7 @@ jobs:
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
-          run-id: 49188717637
+          run-id: 49198712660
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: artifacts
       - name: Publish release with installers
@@ -23,11 +23,15 @@ jobs:
           find artifacts -type f -print
           mapfile -t files < <(find artifacts -type f \( -iname '*.exe' -o -iname '*.msi' -o -iname '*.dmg' -o -iname '*.deb' -o -iname '*.AppImage' -o -iname '*.rpm' \) | sort)
           printf 'Installer: %s\n' "${files[@]}"
-          test "${#files[@]}" -ge 3
+          test "${#files[@]}" -eq 8
+          for pattern in '_x64-setup.exe' '_x64_en-US.msi' '_x86-setup.exe' '_x86_en-US.msi' '_universal.dmg' '_amd64.deb' '_amd64.AppImage' '.x86_64.rpm'; do
+            printf '%s\n' "${files[@]}" | grep -Fq -- "$pattern" || { echo "Missing installer matching $pattern" >&2; exit 1; }
+          done
+          notes='Rongin Motion Desktop v1.5.2 for Windows (x64 and x86), macOS and Linux, with the Rongin Motion main logo icon. Installer files from GitHub Actions run 49198712660. Download the installer for your platform below.'
           if gh release view desktop-v1.5.2 >/dev/null 2>&1; then
             gh release upload desktop-v1.5.2 "${files[@]}" --clobber
-            gh release edit desktop-v1.5.2 --draft=false --latest
+            gh release edit desktop-v1.5.2 --draft=false --latest --notes "$notes"
           else
-            gh release create desktop-v1.5.2 "${files[@]}" --title "Rongin Motion Desktop v1.5.2" --notes "Rongin Motion Desktop v1.5.2 for Windows, macOS and Linux. Installer files from GitHub Actions run 49188717637."
+            gh release create desktop-v1.5.2 "${files[@]}" --title 'Rongin Motion Desktop v1.5.2' --notes "$notes"
           fi
           gh release view desktop-v1.5.2
