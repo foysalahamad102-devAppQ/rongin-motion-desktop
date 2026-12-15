@@ -116,6 +116,13 @@ summary,#splash{font-family:'RMModern','RMBangla','Hind Siliguri',system-ui,sans
 <div id="pvl" style="margin-top:10px"></div>
 <label><input type="checkbox" id="pcl" checked> সবশেষে Claude (এই পেজের ভেতরে) ব্যবহার করুন</label>
 <p><small>key শুধু এই ডিভাইসের ব্রাউজারে থাকে। বাইরের provider ডাকা claude.ai-তে খোলা পেজে ব্লক — ইনস্টল/হোস্ট করা অ্যাপে চলবে।</small></p></div></details>
+<details class="sopt" id="set-free"><summary>🆓 ফ্রি ফিচার (ঐচ্ছিক)</summary><div class="sbody">
+<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="rmFreeImg"><span><b>ফ্রি AI ছবির ব্যাকগ্রাউন্ড</b><br><small>চালু করলে দৃশ্যের পেছনে আসল AI ছবি আসবে (key লাগে না, ইন্টারনেট লাগবে)। বন্ধ থাকলে আগের আঁকা পটভূমি।</small></span></label>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="rmFreeTts"><span><b>ফ্রি ব্রাউজার ভয়েস (শোনা)</b><br><small>চালু করলে Voice কার্ডে শোনার বাটন আসবে — ফোনের নিজের গলায় লেখা পড়ে শোনাবে।</small></span></label>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="rmFreeVoiceExp"><span><b>ফ্রি ভয়েস ভিডিওতে (এক্সপোর্টসহ)</b><br><small>চালু করলে Voice কার্ডে বাটন আসবে — ফ্রি বাংলা গলা অডিও ফাইল হয়ে বসবে, এক্সপোর্ট করা ভিডিওতেও শোনা যাবে। ইন্টারনেট লাগবে, key লাগে না।</small></span></label>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="rmVoiceFull" checked><span><b>পুরো স্ক্রিপ্ট একসাথে AI ভয়েস</b><br><small>চালু থাকলে এক বক্তার পুরো লেখা একটানা বানাবে — শোনাতে স্বাভাবিক। বন্ধ করলে আগের মতো দৃশ্য ধরে ধরে। একাধিক বক্তা থাকলে নিজে আগের পথে যাবে।</small></span></label>
+<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="rmFreeUrl"><span><b>লিংক থেকে ভিডিও</b><br><small>চালু করলে স্টুডিওতে লিংক দেওয়ার বাক্স আসবে; লেখা টেনে আপনার provider দিয়েই JSON বানাবে।</small></span></label>
+</div></details>
 <details class="sopt" id="set-font"><summary>🔤 নিজের বাংলা ফন্ট</summary><div class="sbody">
 <div id="ufBox" style="margin-top:10px">
   <div style="font-weight:700;margin-bottom:6px">🔤 নিজের বাংলা ফন্ট যোগ করুন</div>
@@ -159,6 +166,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.style.dis
 <details id="pdet" style="margin-top:8px"><summary><small>নিজে Claude অ্যাপে দিতে চাইলে এই prompt</small></summary>
 <textarea id="pr" readonly></textarea><button class="s" id="cp">Copy prompt</button><div style="font-size:12px;opacity:.75;margin-top:4px">এই prompt AI আগে ২-৩ প্রশ্ন করবে; সরাসরি পেতে ওপরের 'বানাও' বোতাম ব্যবহার করুন।</div></details></div>
 
+<div class="card" id="rmFreeUrlCard" style="display:none"><b>🔗 লিংক থেকে ভিডিও</b><br><small>খবর/লেখার লিংক দিন — লেখা পড়ে ভিডিওর JSON বানিয়ে খুলে দেবে।</small>
+<input type="url" id="rmFreeUrlIn" placeholder="https://..." style="margin-top:8px">
+<button id="rmFreeUrlGo">🔗 এই লিংক থেকে ভিডিও বানাও</button><small id="rmFreeUrlSt"></small></div>
 <div class="card"><b>২. JSON Paste করুন</b>
 <textarea id="js" placeholder='{"scenes":[...]}'></textarea>
 <button id="go">▶ ভিডিও খুলুন</button><button class="s" id="pastb">📋 Paste</button><button class="s" id="clr">🗑 Clear</button><button class="s" id="smp">নমুনা</button><br><small id="jst">Paste চাপলে কপি করা JSON বসে ভিডিও নিজে খুলবে। Clear চাপলে বাক্স ও খোলা ভিডিও দুটোই মুছে নতুন করে শুরু।</small></div>
@@ -190,6 +200,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.style.dis
 <button id="rec">🔴 এখনই রেকর্ড করুন</button> <small>নিজের গলা রেকর্ড করে সরাসরি ভিডিও</small>
 <textarea id="vt" placeholder="আপনার কথার লেখা (রেকর্ডের সময় নিজে লেখা আসতে পারে, না এলে নিজে লিখুন)" style="height:70px;font:14px 'RMModern','RMBangla','Hind Siliguri',sans-serif"></textarea>
 <button id="vgen">✨ এই কথা থেকে ভিডিও বানাও</button><br>
+<button class="s" id="rmFreeTtsBtn" style="display:none">🔊 ফ্রি ভয়েসে শুনুন</button><small id="rmFreeTtsSt"></small><br>
+<button class="s" id="rmFreeVoiceExpBtn" style="display:none">🆓 ফ্রি ভয়েস বানাও (ভিডিওতে যাবে)</button><small id="rmFreeVoiceExpSt"></small><br>
+
 <input type="file" id="au" accept="audio/*" style="margin-top:8px"><small id="aus"></small>
 <br><button id="ex">⬇ ভিডিও Export (নিজে সেভ হবে)</button><small id="exs"></small><div id="exw"><div id="exp" role="progressbar" aria-label="Export" aria-valuemin="0" aria-valuemax="100"><div id="exf"></div></div><small id="exn"></small></div><div id="exr"></div></div></div>
 <div id="t-look" class="tab" style="display:none"><b>✨ Look</b><small id="lks"> ভিডিও খোলা থাকলে চাপলেই বসে যাবে</small><div id="lg" class="g" style="margin-top:10px"></div><button id="lnew">এই Look দিয়ে নতুন ভিডিও →</button></div>
@@ -3573,9 +3586,9 @@ async function aiCall(P,m,q,onData,limit,reg){
  const arm=(ms,w)=>{clearTimeout(tm);tm=setTimeout(()=>{why=w;ac2.abort()},ms)},hard=setTimeout(()=>{why='সময়সীমা শেষ';ac2.abort()},Math.min(18e4,limit));
  let url,head={'Content-Type':'application/json'},body;
  if(d.t==='g'){url='https://generativelanguage.googleapis.com/v1beta/models/'+m+':streamGenerateContent?alt=sse';head['x-goog-api-key']=P.key;/*পুরনো: ':streamGenerateContent?alt=sse&key='+encodeURIComponent(P.key);*/body={contents:[{parts:[{text:q}]}],generationConfig:{temperature:0.7,maxOutputTokens:16000,responseMimeType:'application/json'}}/* [কোয়ালিটি-ফিক্স] পুরনো: body={contents:[{parts:[{text:q}]}]} */}
- else if(d.t==='a'){url='https://api.anthropic.com/v1/messages';head=AH(P.key);body={model:m,max_tokens:8000,stream:true,messages:[{role:'user',content:q}]}}
- else{url=(P.url||d.u).replace(/\/$/,'')+'/chat/completions';head.Authorization='Bearer '+P.key;body={model:m,stream:true,max_tokens:8000,temperature:0.7,messages:[{role:'user',content:q}]}/* [কোয়ালিটি-ফিক্স] পুরনো: body={model:m,stream:true,messages:[{role:'user',content:q}]} */}
- if(/api\.openai\.com/.test(url)){body.response_format={type:'json_object'};body.max_completion_tokens=8000;delete body.max_tokens;delete body.temperature}
+ else if(d.t==='a'){url='https://api.anthropic.com/v1/messages';head=AH(P.key);body={model:m,max_tokens:16000/* [JSON-ফিক্স] পুরনো max_tokens:8000 */,stream:true,messages:[{role:'user',content:q}]}}
+ else{url=(P.url||d.u).replace(/\/$/,'')+'/chat/completions';head.Authorization='Bearer '+P.key;body={model:m,stream:true,max_tokens:16000/* [JSON-ফিক্স] পুরনো max_tokens:8000 */,temperature:0.7,messages:[{role:'user',content:q}]}/* [কোয়ালিটি-ফিক্স] পুরনো: body={model:m,stream:true,messages:[{role:'user',content:q}]} */}
+ if(/api\.openai\.com/.test(url)){body.response_format={type:'json_object'};body.max_completion_tokens=16000;/* [JSON-ফিক্স] পুরনো max_completion_tokens=8000; */delete body.max_tokens;delete body.temperature}
  const text=j=>d.t==='g'?((j.candidates&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||'').join('')
   :d.t==='a'?((j.delta&&j.delta.text)||(Array.isArray(j.content)?j.content.map(x=>x.text||'').join(''):''))
   :((j.choices&&j.choices[0]&&(j.choices[0].delta||j.choices[0].message))||{}).content||'';
@@ -3600,7 +3613,13 @@ askAI=async function(q){
  const c=pcfg(),errs=[],t0=Date.now(),END=t0+24e4;let wl=null,label='',size=0,stop=false,abort=()=>{};
  try{wl=await navigator.wakeLock.request('screen')}catch{}
  const btn=document.createElement('button');btn.textContent='✖ JSON বানানো বাতিল';btn.style.cssText='position:fixed;right:12px;bottom:90px;z-index:99998';btn.onclick=()=>{stop=true;abort()};document.body.append(btn);
- const iv=setInterval(()=>{if(label)say(label+' · '+Math.round((Date.now()-t0)/1000)+' সে.'+(size?' · '+size+' অক্ষর':''))},3000);
+ /* [JSON-ফিক্স] পুরনো: const iv=setInterval(()=>{if(label)say(label+' · '+Math.round((Date.now()-t0)/1000)+' সে.'+(size?' · '+size+' অক্ষর':''))},3000); */
+ const EST_CHARS=9000; /* [JSON-ফিক্স] সাধারণ পূর্ণ ভিডিও-স্ক্রিপ্টের আনুমানিক অক্ষরসংখ্যা — আন্দাজ মাত্র */
+ const iv=setInterval(()=>{
+   if(!label)return;
+   const pct=size?Math.min(95,Math.round(size/EST_CHARS*100)):0;
+   say(label+' · '+Math.round((Date.now()-t0)/1000)+' সে.'+(size?' · আনুমানিক '+pct+'%':''))
+ },3000);
  const good=t=>{try{return Array.isArray(JSON.parse(clean(t)).scenes)}catch{return false}};
  try{
   let last='';try{last=localStorage.getItem('rmlast')||''}catch{}
@@ -6914,7 +6933,7 @@ function engines(){
   const c=window.RM_VP2&&window.RM_VP2.migrate?window.RM_VP2.migrate():{list:[]};
   const list=c.list.slice();
   EXTRA.forEach(p=>{const key=typeof p.key==='function'?p.key():'-';if(key)list.push({p:p.id,key:key,extra:p})});
-  return list}
+  return list.filter(en=>!window.RM_VP_ON||window.RM_VP_ON.isOn(en.p))} /* আগের: return list} */
 async function synth(en,voiceId,seg,tune){
   if(!voiceId)throw err('voiceid',en.p+'-এর ডিফল্ট ভয়েস ঠিক করা নেই (সেটিংস → 🎯 ডিফল্ট ভয়েস)');
   const a=ADAPTERS[en.p];if(!a)throw err('voiceid',en.p+' provider-এর অ্যাডাপ্টার নেই');
@@ -7868,7 +7887,7 @@ function engines(){
   const c=window.RM_VP2&&window.RM_VP2.migrate?window.RM_VP2.migrate():{list:[]};
   const list=c.list.slice();
   EXTRA.forEach(p=>{const key=typeof p.key==='function'?p.key():'-';if(key)list.push({p:p.id,key:key,extra:p})});
-  return list}
+  return list.filter(en=>!window.RM_VP_ON||window.RM_VP_ON.isOn(en.p))} /* আগের: return list} */
 async function synth(en,voiceId,seg,tune){
   if(!voiceId)throw err('voiceid',en.p+'-এর ডিফল্ট ভয়েস ঠিক করা নেই (সেটিংস → 🎯 ডিফল্ট ভয়েস)');
   const a=ADAPTERS[en.p];if(!a)throw err('voiceid',en.p+' provider-এর অ্যাডাপ্টার নেই');
@@ -8304,4 +8323,1947 @@ window.BGX={topics:T,motifs:M,total:T.length*P.length*DRAW.length,apply};
 })();
 /* ===== [BGX-5000] END ===== */
 </script>
+
+<script>
+/* ===== [ফ্রি-ফিচার] ৩টা ঐচ্ছিক টগল: AI ছবি / ব্রাউজার ভয়েস / লিংক থেকে ভিডিও =====
+   সব বন্ধ থাকলে অ্যাপ আগের মতোই। পুরোনো কোড ছোঁয়া হয়নি, শুধু মোড়ক (wrapper) যোগ। */
+(function(){
+"use strict";
+var $id=function(i){return document.getElementById(i)};
+var KEY={img:'rm_free_img',tts:'rm_free_tts',url:'rm_free_url'};
+function on(k){try{return localStorage.getItem(KEY[k])==='1'}catch(e){return false}}
+function setOn(k,v){try{localStorage.setItem(KEY[k],v?'1':'0')}catch(e){}}
+
+/* --- টগল বাঁধাই --- */
+function paint(){
+  var a=$id('rmFreeImg'),b=$id('rmFreeTts'),u=$id('rmFreeUrl');
+  if(a)a.checked=on('img'); if(b)b.checked=on('tts'); if(u)u.checked=on('url');
+  var card=$id('rmFreeUrlCard'); if(card)card.style.display=on('url')?'':'none';
+  var btn=$id('rmFreeTtsBtn'); if(btn)btn.style.display=on('tts')?'':'none';
+}
+[['rmFreeImg','img'],['rmFreeTts','tts'],['rmFreeUrl','url']].forEach(function(pair){
+  var el=$id(pair[0]); if(!el)return;
+  el.addEventListener('change',function(){
+    setOn(pair[1],el.checked); paint();
+    if(pair[1]==='img'){ preload(); try{dirty();board()}catch(e){} }
+    if(pair[1]==='tts'&&!el.checked) stopTts();
+  });
+});
+paint();
+
+/* --- ১) ফ্রি AI ছবির ব্যাকগ্রাউন্ড --- */
+var KIND_EN={mosque:'beautiful mosque at golden hour',village:'green Bengali village, tin houses and pond',
+ classroom:'bright school classroom interior',kitchen:'cozy Bengali kitchen interior',field:'green paddy field under blue sky',
+ city:'busy South Asian city street',night:'quiet village night, moon and stars',rain:'monsoon rain over green village',
+ dining:'family dining room, warm light',hangout:'friends tea stall adda, evening',college:'college campus with students',
+ madrasa:'madrasa courtyard, peaceful morning',shop:'colorful bazaar shop front',hospital:'clean hospital building exterior',
+ wedding:'Bengali wedding stage decoration',eid:'Eid morning mosque celebration',busstand:'bus terminal with buses',
+ station:'railway station platform',rally:'public rally stage with crowd',mahfil:'waz mahfil gathering at night',
+ office:'office building exterior',road:'village road with rickshaw and trees',map:'aerial view of green Bangladesh countryside',
+ tech:'modern technology workspace',farm:'green farm with crops',river:'wide river in Bangladesh at sunset'};
+var cache=new Map();
+function hash(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%100000;return h}
+function promptFor(e,sc){
+  var p=(sc&&(sc.imgPrompt||sc.img))||(e&&e.imgPrompt)||'';
+  if(!p&&e&&KIND_EN[e.kind])p=KIND_EN[e.kind];
+  if(!p)return '';
+  return String(p).slice(0,220)+', cinematic, no text, no watermark';
+}
+function getImg(prompt,W,H){
+  var w=Math.max(640,Math.min(1280,Math.round(W))),h=Math.max(360,Math.min(1280,Math.round(H)));
+  var key=prompt+'|'+w+'x'+h, im=cache.get(key);
+  if(!im){
+    im=new Image(); im.crossOrigin='anonymous';
+    im.onload=function(){try{dirty();board()}catch(e){}};
+    im.onerror=function(){cache.delete(key)};
+    im.src='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt)
+      +'?width='+w+'&height='+h+'&nologo=true&seed='+(hash(prompt)%9973+1);
+    cache.set(key,im);
+  }
+  return (im.complete&&im.naturalWidth)?im:null;
+}
+function preload(){
+  if(!on('img')||typeof data==='undefined'||!data||!data.scenes)return;
+  var cv=$id('cv'),W=cv?cv.width:1280,H=cv?cv.height:720;
+  data.scenes.forEach(function(sc){
+    var sn=(sc.el||[]).find(function(e){return e.type==='scenery'});
+    var p=promptFor(sn||{},sc); if(p)getImg(p,W,H);
+  });
+}
+if(typeof drawScene==='function'){
+  var _drawScene=drawScene;
+  drawScene=function(e,q,lt,u,W,H,dur,dl){
+    if(on('img')&&e&&e.kind!=='map'){
+      var sc=(typeof RM_SC!=='undefined')?RM_SC:null;
+      var p=promptFor(e,sc), im=p?getImg(p,W,H):null;
+      if(im){
+        var s=Math.max(W/im.naturalWidth,H/im.naturalHeight);
+        var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
+        c.drawImage(im,(W-dw)/2,(H-dh)/2,dw,dh);
+        var g=c.createLinearGradient(0,H*.55,0,H);
+        g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.38)');
+        c.fillStyle=g;c.fillRect(0,0,W,H);
+        return [0,0];
+      }
+    }
+    return _drawScene.apply(this,arguments);
+  };
+}
+if(typeof load==='function'){
+  var _load=load;
+  load=function(d){var r=_load.apply(this,arguments);try{preload()}catch(e){}return r};
+}
+if(typeof rmPrompt==='function'){
+  var _rmPrompt=rmPrompt;
+  rmPrompt=function(q){
+    var r=_rmPrompt.apply(this,arguments);
+    if(on('img'))r+='\nপ্রতিটি scene-এ "imgPrompt" ঘরে ইংরেজিতে ছোট ছবির বর্ণনা দাও (জায়গা ও সময়, লেখা ছাড়া)।';
+    return r;
+  };
+}
+
+/* --- ২) ফ্রি ব্রাউজার ভয়েস (শোনা) --- */
+var speaking=false;
+function stopTts(){
+  speaking=false;
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  var b=$id('rmFreeTtsBtn'); if(b)b.textContent='🔊 ফ্রি ভয়েসে শুনুন';
+  var st=$id('rmFreeTtsSt'); if(st)st.textContent='';
+}
+function bnVoice(){
+  try{
+    var vs=speechSynthesis.getVoices()||[];
+    return vs.find(function(v){return /^bn/i.test(v.lang)})||
+           vs.find(function(v){return /bengali|bangla/i.test(v.name)})||null;
+  }catch(e){return null}
+}
+var ttsBtn=$id('rmFreeTtsBtn');
+if(ttsBtn)ttsBtn.addEventListener('click',function(){
+  if(speaking){stopTts();return}
+  if(!('speechSynthesis' in window)){say('এই ব্রাউজারে ভয়েস শোনা যাবে না');return}
+  var lines=[];
+  if(typeof data!=='undefined'&&data&&data.scenes)
+    lines=data.scenes.map(function(s){return String(s.voiceText||'').trim()}).filter(Boolean);
+  if(!lines.length){
+    var vt=$id('vt'); var t=vt?vt.value.trim():'';
+    if(t)lines=[t];
+  }
+  if(!lines.length){say('আগে ভিডিও খুলুন বা কথা লিখুন');return}
+  speaking=true; ttsBtn.textContent='⏹ থামান';
+  var st=$id('rmFreeTtsSt'); if(st)st.textContent=' পড়ে শোনাচ্ছি…';
+  var i=0;
+  (function next(){
+    if(!speaking)return;
+    if(i>=lines.length){stopTts();say('✓ শোনা শেষ');return}
+    var u=new SpeechSynthesisUtterance(lines[i++]);
+    u.lang='bn-BD'; var v=bnVoice(); if(v)u.voice=v; u.rate=.95;
+    u.onend=next; u.onerror=next;
+    speechSynthesis.speak(u);
+  })();
+});
+if(window.speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined)
+  speechSynthesis.onvoiceschanged=function(){};
+
+/* --- ৩) লিংক থেকে ভিডিও (নিজের provider দিয়েই) --- */
+function pageText(html){
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  Array.prototype.forEach.call(doc.querySelectorAll('script,style,nav,footer,header,aside,form'),function(x){x.remove()});
+  var main=doc.querySelector('article,main')||doc.body;
+  var t=(main?main.textContent:'').replace(/\s+/g,' ').trim();
+  var title=(doc.title||'').trim();
+  return (title?title+'\n':'')+t;
+}
+async function fetchText(url){
+  var routes=[
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(url),
+    'https://corsproxy.io/?url='+encodeURIComponent(url)
+  ];
+  for(var i=0;i<routes.length;i++){
+    try{
+      var r=await fetch(routes[i]);
+      if(!r.ok)continue;
+      var t=pageText(await r.text());
+      if(t.length>120)return t.slice(0,6000);
+    }catch(e){}
+  }
+  return null;
+}
+var urlGo=$id('rmFreeUrlGo');
+if(urlGo)urlGo.addEventListener('click',async function(){
+  var inp=$id('rmFreeUrlIn'),st=$id('rmFreeUrlSt');
+  var url=(inp?inp.value:'').trim();
+  if(!/^https?:\/\/\S+\.\S+/.test(url)){say('ঠিক লিংক দিন (https:// দিয়ে)');return}
+  try{
+    if(typeof pcfg==='function'&&!pcfg().list.length&&pcfg().cl!==true){
+      if(window.rmOpenSettings)window.rmOpenSettings(true);
+      say('কোনো provider নেই — ⚙️ সেটিংসে key যোগ করুন');return;
+    }
+  }catch(e){}
+  urlGo.disabled=true; if(st)st.textContent=' লেখা আনছি…';
+  try{
+    var text=await fetchText(url);
+    if(!text){if(st)st.textContent='';say('এই লিংক থেকে লেখা আনা যায়নি');return}
+    if(st)st.textContent=' ভিডিও বানাচ্ছি…';
+    var q='নিচের লেখার মূল কথা দিয়ে ভিডিও বানাও। লেখার বাইরের তথ্য বানাবে না:\n'+text;
+    var out=await askAI(rmPrompt(q));
+    $id('js').value=clean(out);
+    if(st)st.textContent=' হয়েছে ✓';
+    $id('go').click();
+  }catch(e){
+    if(st)st.textContent=''; say('হয়নি: '+((e&&e.message)||e));
+  }finally{urlGo.disabled=false}
+});
+window.rmFree={on:on,preload:preload,stopTts:stopTts};
+})();
+/* ===== [ফ্রি-ফিচার] END ===== */
+</script>
+
+<script>
+/* ===== [ভয়েস-কোয়ালিটি] পুরো স্ক্রিপ্ট একটানা AI ভয়েস (নিজের মোড়ক) =====
+   আগের per-scene পথ অক্ষত: টগল বন্ধ / একাধিক বক্তা / ফাঁকা দৃশ্য হলে সেটাই চলে।
+   এক বক্তা হলে পুরো লেখা ১টা (লম্বা হলে কয়েকটা বড়) কলে বানিয়ে
+   আগের আপলোড পথে পাঠায়, যেখানে voiceCut বিরতি শুনে দৃশ্যে ভাগ করে। */
+(function(){
+"use strict";
+var $id=function(i){return document.getElementById(i)};
+function fullOn(){try{return localStorage.getItem('rm_voice_full')!=='0'}catch(e){return true}}
+var box=$id('rmVoiceFull');
+if(box){box.checked=fullOn();
+  box.addEventListener('change',function(){
+    try{localStorage.setItem('rm_voice_full',box.checked?'1':'0')}catch(e){}});}
+
+function chunksOf(text,max){
+  var out=[],rest=text;
+  while(rest.length>max){
+    var cut=rest.lastIndexOf('।',max);
+    if(cut<max*.5)cut=rest.lastIndexOf(' ',max);
+    if(cut<max*.5)cut=max;
+    out.push(rest.slice(0,cut+1).trim()); rest=rest.slice(cut+1).trim();
+  }
+  if(rest)out.push(rest);
+  return out.filter(Boolean);
+}
+function wavBlob(bufs,sr){
+  var gap=Math.round(sr*.35),total=0;
+  bufs.forEach(function(b,i){total+=b.length+(i?gap:0)});
+  var out=new Float32Array(total),q=0;
+  bufs.forEach(function(b,i){if(i)q+=gap;out.set(b.getChannelData(0),q);q+=b.length});
+  var wb=new ArrayBuffer(44+out.length*2),v=new DataView(wb);
+  function w(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))}
+  w(0,'RIFF');v.setUint32(4,36+out.length*2,true);w(8,'WAVE');w(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);
+  v.setUint16(34,16,true);w(36,'data');v.setUint32(40,out.length*2,true);
+  for(var i=0,o=44;i<out.length;i++,o+=2){
+    var x=Math.max(-1,Math.min(1,out[i]));
+    v.setInt16(o,x<0?x*0x8000:x*0x7fff,true);
+  }
+  return new Blob([wb],{type:'audio/wav'});
+}
+var busy=false;
+async function runFull(orig){
+  var V=window.RM_V3, scenes=(typeof data!=='undefined'&&data&&data.scenes)||[];
+  if(!fullOn()||!V||!scenes.length)return orig();
+  if(scenes.some(function(s){return !String(s.voiceText||'').trim()}))return orig();
+  var speakers={},firstSeg=null;
+  try{
+    scenes.forEach(function(sc){
+      V.segmentsFor(sc,data).forEach(function(seg){
+        speakers[(seg.sp.id||'')+'|'+seg.sp.g+'|'+seg.sp.age]=seg.sp;
+        if(!firstSeg)firstSeg=seg;
+      });
+    });
+  }catch(e){return orig()}
+  var ids=Object.keys(speakers);
+  if(ids.length!==1||!firstSeg)return orig(); /* একাধিক বক্তা: আগের পথ */
+  var list=[];
+  try{list=(window.RM_VP2&&window.RM_VP2.migrate().list)||[]}catch(e){}
+  if(!list.length)return orig(); /* key নেই: আগের পথই বার্তা দেখাবে */
+  if(busy)return; busy=true;
+  var btn=$id('aiVoiceBtn'),aus=$id('aus'),old=btn?btn.textContent:'';
+  var AC=null;
+  try{
+    if(btn){btn.disabled=true;btn.textContent='⏳ পুরো ভয়েস বানাচ্ছি…'}
+    if(aus)aus.textContent=' পুরো স্ক্রিপ্ট একসাথে বানাচ্ছি…';
+    var full=scenes.map(function(s){return String(s.voiceText).trim()}).join('।   ');
+    var parts=chunksOf(full,2500);
+    var en=list[0],sp=speakers[ids[0]];
+    var as=await V.assignVoice(en,sp,data);
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    var bufs=[];
+    for(var i=0;i<parts.length;i++){
+      var seg={text:parts[i],tts:parts[i],sp:sp};
+      var tune=V.tuneOf(sp,{name:'neutral',level:1,why:''},seg);
+      bufs.push(await V.renderSeg(AC,en,as,seg,tune));
+      if(aus)aus.textContent=' পুরো ভয়েস '+(i+1)+'/'+parts.length+'…';
+    }
+    var file=new File([wavBlob(bufs,AC.sampleRate)],'ai-voice-full.wav',{type:'audio/wav'});
+    try{AC.close()}catch(e){} AC=null;
+    try{lastFile=file}catch(e){}
+    await $id('au').onchange({target:{files:[file]}}); /* voiceCut বিরতি ধরে ভাগ করবে */
+    say('✔ পুরো স্ক্রিপ্ট একসাথে ভয়েস বসেছে');
+  }catch(e){
+    if(aus)aus.textContent=' ভয়েস বানানো যায়নি — '+((e&&e.message)||'error');
+    say((e&&e.message)||'ভয়েস তৈরি হয়নি');
+  }finally{
+    busy=false;
+    if(AC)try{AC.close()}catch(e){}
+    if(btn){btn.disabled=false;btn.textContent=old||'🎙️ AI ভয়েস দিন'}
+  }
+}
+function wire(){
+  var b=$id('aiVoiceBtn'),V=window.RM_V3;
+  if(!b||!V||typeof V.run!=='function')return false;
+  if(b.dataset.rmVoiceFull)return true;
+  b.dataset.rmVoiceFull='1';
+  var orig=function(){return V.run()};
+  b.onclick=function(){runFull(orig)};
+  return true;
+}
+if(!wire()){var n=0,t=setInterval(function(){if(wire()||++n>20)clearInterval(t)},500)}
+window.rmVoiceFull={on:fullOn,chunksOf:chunksOf};
+})();
+/* ===== [ভয়েস-কোয়ালিটি] END ===== */
+</script>
+
+<script>
+/* ===== [ফ্রি-ভয়েস-এক্সপোর্ট] ফ্রি বাংলা গলা অডিও ফাইল হয়ে আগের audio পথে বসে,
+   তাই এক্সপোর্ট করা ভিডিওতেও গলা থাকে। টগল বন্ধ = আগের মতোই। পুরোনো কোড ছোঁয়া হয়নি। */
+(function(){
+"use strict";
+var $id=function(i){return document.getElementById(i)};
+function on(){try{return localStorage.getItem('rm_free_voice_exp')==='1'}catch(e){return false}}
+function paint(){
+  var c=$id('rmFreeVoiceExp'),b=$id('rmFreeVoiceExpBtn');
+  if(c)c.checked=on(); if(b)b.style.display=on()?'':'none';
+}
+var box=$id('rmFreeVoiceExp');
+if(box)box.addEventListener('change',function(){
+  try{localStorage.setItem('rm_free_voice_exp',box.checked?'1':'0')}catch(e){}
+  paint();
+});
+paint();
+
+function pieces(text,max){
+  var out=[],rest=String(text||'').trim();
+  while(rest.length>max){
+    var cut=Math.max(rest.lastIndexOf('।',max),rest.lastIndexOf('!',max),rest.lastIndexOf('?',max));
+    if(cut<max*.45)cut=rest.lastIndexOf(' ',max);
+    if(cut<max*.45)cut=max-1;
+    out.push(rest.slice(0,cut+1).trim()); rest=rest.slice(cut+1).trim();
+  }
+  if(rest)out.push(rest);
+  return out.filter(Boolean);
+}
+async function chunkAudio(text){
+  var src='https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q='+encodeURIComponent(text);
+  var routes=[
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(src),
+    'https://corsproxy.io/?url='+encodeURIComponent(src),
+    src
+  ];
+  for(var i=0;i<routes.length;i++){
+    try{
+      var r=await fetch(routes[i]);
+      if(!r.ok)continue;
+      var buf=await r.arrayBuffer();
+      if(buf.byteLength>800)return buf;
+    }catch(e){}
+  }
+  return null;
+}
+function wavFile(bufs,sr){
+  var gap=Math.round(sr*.45),total=0;
+  bufs.forEach(function(b,i){total+=b.length+(i?gap:0)});
+  var mix=new Float32Array(total),q=0;
+  bufs.forEach(function(b,i){
+    if(i)q+=gap;
+    var ch0=b.getChannelData(0),ch1=b.numberOfChannels>1?b.getChannelData(1):ch0;
+    for(var j=0;j<b.length;j++)mix[q+j]=(ch0[j]+ch1[j])/2;
+    q+=b.length;
+  });
+  var wb=new ArrayBuffer(44+mix.length*2),v=new DataView(wb);
+  function w(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))}
+  w(0,'RIFF');v.setUint32(4,36+mix.length*2,true);w(8,'WAVE');w(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);
+  v.setUint16(34,16,true);w(36,'data');v.setUint32(40,mix.length*2,true);
+  for(var i=0,o=44;i<mix.length;i++,o+=2){
+    var x=Math.max(-1,Math.min(1,mix[i]));
+    v.setInt16(o,x<0?x*0x8000:x*0x7fff,true);
+  }
+  return new File([new Blob([wb],{type:'audio/wav'})],'free-voice.wav',{type:'audio/wav'});
+}
+var busy=false;
+async function build(){
+  var btn=$id('rmFreeVoiceExpBtn'),st=$id('rmFreeVoiceExpSt');
+  if(busy)return;
+  var scenes=(typeof data!=='undefined'&&data&&data.scenes)||[];
+  var lines=scenes.map(function(s){return String(s.voiceText||'').trim()}).filter(Boolean);
+  if(!lines.length){
+    var vt=$id('vt'),t=vt?vt.value.trim():'';
+    if(t)lines=[t];
+  }
+  if(!lines.length){say('আগে ভিডিও খুলুন বা কথা লিখুন');return}
+  var jobs=[];
+  lines.forEach(function(line){pieces(line,180).forEach(function(p){jobs.push(p)})});
+  busy=true; if(btn)btn.disabled=true;
+  var AC=null;
+  try{
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    var bufs=[];
+    for(var i=0;i<jobs.length;i++){
+      if(st)st.textContent=' ফ্রি ভয়েস বানাচ্ছি… '+(i+1)+'/'+jobs.length;
+      var raw=await chunkAudio(jobs[i]);
+      if(!raw)throw new Error('ফ্রি ভয়েস সার্ভার এখন সাড়া দিচ্ছে না — একটু পরে আবার চেষ্টা করুন, বা নিজের অডিও আপলোড করুন');
+      bufs.push(await AC.decodeAudioData(raw.slice(0)));
+      await new Promise(function(r){setTimeout(r,200)});
+    }
+    var file=wavFile(bufs,AC.sampleRate);
+    try{AC.close()}catch(e){} AC=null;
+    try{lastFile=file}catch(e){}
+    await $id('au').onchange({target:{files:[file]}});
+    if(st)st.textContent=' ✓ ফ্রি ভয়েস বসেছে — এক্সপোর্টেও গলা থাকবে';
+    say('✓ ফ্রি ভয়েস বসেছে, এক্সপোর্টেও থাকবে');
+  }catch(e){
+    if(st)st.textContent=' '+(e&&e.message?e.message:'ফ্রি ভয়েস বানানো যায়নি');
+    say((e&&e.message)||'ফ্রি ভয়েস বানানো যায়নি');
+  }finally{
+    busy=false; if(btn)btn.disabled=false;
+    if(AC)try{AC.close()}catch(e){}
+  }
+}
+var btn=$id('rmFreeVoiceExpBtn');
+if(btn)btn.addEventListener('click',build);
+window.rmFreeVoiceExp={on:on,pieces:pieces,build:build};
+})();
+/* ===== [ফ্রি-ভয়েস-এক্সপোর্ট] END ===== */
+</script>
+<script>
+/* ===== [সিঙ্ক+ভয়েস ফিক্স v4] START =====
+   শুধু নতুন কোড — আগের কোনো লাইন বদলায়নি বা মোছা হয়নি।
+   ১) ক্যাপশন ও দৃশ্যের সীমা: voiceCut-এ লেখার দৈর্ঘ্য মিলিয়ে সঠিক বিরতি বাছা (আগে শুধু "সবচেয়ে বড় ফাঁক" ধরত)
+   ২) দৃশ্যের ভেতরে শব্দের সময়: বিরতির জায়গায় শব্দগুচ্ছ বসানো (capWordT)
+   ৩) AI ভয়েসের মাঝের আসল নীরবতা ধরে ক্যাপশনের সময় ঠিক করা
+   ৪) গলা স্বাভাবিক করা: কাঁপুনি (tremolo) বন্ধ, দৃশ্যের মাঝে সত্যিকারের বিরতি, Cartesia ৪৪.১kHz,
+      ElevenLabs v2-এর স্থিতিশীলতা কমানো, শেষে হালকা মাস্টারিং (rm_master=0 দিলে বন্ধ) */
+(function(){
+"use strict";
+if(window.__rmSyncV4)return; window.__rmSyncV4=1;
+var $id=function(i){return document.getElementById(i)};
+var warn=function(m,e){try{console.warn('[সিঙ্ক-v4] '+m,e||'')}catch(_){}};
+
+/* ---------- সাধারণ সাহায্যকারী ---------- */
+function plain(s){return String(s||'').replace(/\[[^\]]*\]/g,' ')}
+function wordW(w){ /* capWordT-এর হিসাবের সঙ্গে হুবহু এক */
+  var core=Array.from(String(w).replace(/[^ঀ-৿A-Za-z0-9]/g,'').replace(/[্।॥]/g,'')).length;
+  return Math.max(1.5,core)+.8}
+function sceneWeight(sc){
+  return plain(sc&&sc.voiceText).split(/\s+/).filter(Boolean).reduce(function(a,w){return a+wordW(w)},0)}
+
+/* ---------- ১) voiceCut: লেখার দৈর্ঘ্য মিলিয়ে দৃশ্যের সীমা বাছা ---------- */
+var origVoiceCut=window.voiceCut, origCapWordT=window.capWordT;
+function cfgVC(){var d={lead:.08,tail:.32,gap:.45,merge:.22,blip:.06};
+  try{if(typeof VC!=='undefined'&&VC)return VC}catch(_){} return d}
+
+function chooseCuts(segs,wts){
+  var K=segs.length,N=wts.length,G=K-1;
+  if(N<2||G<N-1)return null;
+  var Vc=[0],i,j,g,h;for(i=0;i<K;i++)Vc.push(Vc[i]+segs[i][1]-segs[i][0]);
+  var Vt=Vc[K],Wt=wts.reduce(function(a,b){return a+b},0);if(!(Wt>0)||!(Vt>0))return null;
+  var exp=wts.map(function(w){return w/Wt*Vt});
+  var rew=new Float64Array(G);for(g=0;g<G;g++)rew[g]=Math.min(segs[g+1][0]-segs[g][1],1)*3;
+  function pair(k,a,b){var e=exp[k],z=((b-a)-e)/(.22*e+.5);return z*z}
+  var f=[],arg=[];
+  f[0]=new Float64Array(G);arg[0]=new Int32Array(G).fill(-1);
+  for(g=0;g<G;g++)f[0][g]=pair(0,0,Vc[g+1])-rew[g];
+  for(j=1;j<N-1;j++){
+    f[j]=new Float64Array(G).fill(Infinity);arg[j]=new Int32Array(G).fill(-1);
+    for(g=j;g<G;g++){var best=Infinity,bi=-1;
+      for(h=j-1;h<g;h++){var c=f[j-1][h];if(c===Infinity)continue;c+=pair(j,Vc[h+1],Vc[g+1]);if(c<best){best=c;bi=h}}
+      if(bi>=0){f[j][g]=best-rew[g];arg[j][g]=bi}}}
+  var last=N-2,fin=Infinity,fg=-1;
+  for(g=last;g<G;g++){var v=f[last][g];if(v===Infinity)continue;v+=pair(N-1,Vc[g+1],Vt);if(v<fin){fin=v;fg=g}}
+  if(fg<0)return null;
+  var cuts=[];for(j=last;j>=0;j--){cuts.push(fg+1);fg=arg[j][fg]} /* নতুন দলের প্রথম seg-এর index */
+  return cuts.reverse()}
+
+function voiceCutV4(buf,N){
+  try{
+    var sc=(typeof data!=='undefined'&&data&&data.scenes)||null;
+    if(!sc||sc.length!==N||N<2||sc.some(function(s){return !plain(s.voiceText).trim()}))return origVoiceCut(buf,N);
+    var VCc=cfgVC(),sr=buf.sampleRate,nc=buf.numberOfChannels,len=buf.length,hop=Math.max(1,Math.floor(sr*.01)),n=Math.floor(len/hop),r=new Float32Array(n),D=[],mx=0,k,i;
+    for(k=0;k<nc;k++)D.push(buf.getChannelData(k));
+    for(i=0;i<n;i++){var q=0;for(k=0;k<nc;k++){var d=D[k];for(var jj=0;jj<hop;jj++){var v=d[i*hop+jj];q+=v*v}}r[i]=Math.sqrt(q/(hop*nc));if(r[i]>mx)mx=r[i]}
+    if(mx<1e-4)return origVoiceCut(buf,N);
+    var thr=Math.max(mx*.05,1e-4),hs=hop/sr,raw=[],st=-1;
+    for(i=0;i<=n;i++){var sp=i<n&&r[i]>=thr;if(sp&&st<0)st=i;if(!sp&&st>=0){raw.push([st*hs,i*hs]);st=-1}}
+    raw=raw.filter(function(x){return x[1]-x[0]>=VCc.blip});if(!raw.length)return origVoiceCut(buf,N);
+    var segs=[raw[0].slice()];for(i=1;i<raw.length;i++){var L=segs[segs.length-1];if(raw[i][0]-L[1]<VCc.merge)L[1]=raw[i][1];else segs.push(raw[i].slice())}
+    if(segs.length<N)return origVoiceCut(buf,N);
+    var cuts=chooseCuts(segs,sc.map(sceneWeight));
+    if(!cuts||cuts.length!==N-1)return origVoiceCut(buf,N);
+    var cutSet=new Set(cuts),groups=[[]];
+    segs.forEach(function(sg,ix){if(cutSet.has(ix))groups.push([]);groups[groups.length-1].push(sg)});
+    if(groups.length!==N)return origVoiceCut(buf,N);
+    /* এখান থেকে আগের voiceCut-এর কাটার নিয়মই (লেড/টেইল/বিরতি ≤ .45s) */
+    var dur=len/sr,out=[],bnd=[0],vsp=[],tot=0;
+    var slice=function(a,b){a=Math.max(0,a);b=Math.min(dur,b);if(b>a){out.push([a,b]);tot+=b-a}};
+    groups.forEach(function(G,gi){
+      var prevEnd=gi?groups[gi-1][groups[gi-1].length-1][1]:0,nextStart=gi<groups.length-1?groups[gi+1][0][0]:dur;
+      var V=[],s0=G[0][0],e0=G[G.length-1][1];
+      slice(s0-Math.min(VCc.lead,(s0-prevEnd)/2),s0);
+      G.forEach(function(sg,ix){var t0=tot;slice(sg[0],sg[1]);V.push([t0,tot]);
+        if(ix<G.length-1){var gp=G[ix+1][0]-sg[1],kk=Math.min(gp,VCc.gap)/2;slice(sg[1],sg[1]+kk);slice(G[ix+1][0]-kk,G[ix+1][0])}});
+      slice(e0,e0+Math.min(VCc.tail,(nextStart-e0)/2));
+      vsp.push(V.map(function(x){return[x[0]-bnd[gi],x[1]-bnd[gi]]}).filter(function(x){return x[1]-x[0]>.02}));
+      bnd.push(tot)});
+    var ol=Math.round(tot*sr),oc=[],p=0,F=Math.floor(sr*.004);
+    for(k=0;k<Math.min(2,nc);k++)oc.push(new Float32Array(ol));
+    out.forEach(function(ab){var a=ab[0],b=ab[1],i0=Math.floor(a*sr),m=Math.min(Math.round((b-a)*sr),ol-p);
+      for(var c=0;c<oc.length;c++){var dd=D[c],o=oc[c];for(var j2=0;j2<m;j2++){var vv=dd[i0+j2]||0;if(j2<F)vv*=j2/F;else if(j2>m-F)vv*=(m-j2)/F;o[p+j2]=vv}}p+=m});
+    var nb=bnd.slice();nb[nb.length-1]=ol/sr;
+    return{blob:window.wavBlob(oc,sr),dur:ol/sr,cut:dur-ol/sr,bnd:nb,vsp:vsp}
+  }catch(e){warn('voiceCut ফিরে গেল পুরোনোতে',e);return origVoiceCut(buf,N)}}
+if(typeof origVoiceCut==='function'&&typeof window.wavBlob==='function')window.voiceCut=voiceCutV4;
+
+/* ---------- ২) capWordT: বিরতির জায়গায় শব্দগুচ্ছ বসানো ---------- */
+function capWordTV4(sc,i,ws){
+  try{
+    var V=(typeof vsp!=='undefined'&&vsp&&vsp[i]&&vsp[i].length)?vsp[i]:null;
+    if(!V||V.length<2||!ws||ws.length<2)return origCapWordT(sc,i,ws);
+    var wt=ws.map(wordW),cw=[],S=0,k,q;
+    for(k=0;k<wt.length;k++){S+=wt[k];cw.push(S)}
+    var tv=V.reduce(function(a,s){return a+(s[1]-s[0])},0);if(!(tv>0))return origCapWordT(sc,i,ws);
+    var isEnd=ws.map(function(w){return /[,;:।!?…—]$|[।!?…]["')”’]?$|\.$/.test(String(w))});
+    var knots=[[0,0]],T=0,prevK=-1,tol=Math.max(S*.12,6);
+    for(q=0;q<V.length-1;q++){
+      T+=V[q][1]-V[q][0];
+      var X=T/tv*S,bk=-1,bd=Infinity;
+      for(k=prevK+1;k<ws.length-1;k++){if(!isEnd[k])continue;var dd=Math.abs(cw[k]-X);if(dd<bd){bd=dd;bk=k}}
+      var pos=(bk>=0&&bd<=tol)?cw[bk]:X;if(bk>=0&&bd<=tol)prevK=bk;
+      if(pos>knots[knots.length-1][0]+1e-6&&pos<S)knots.push([pos,T])}
+    knots.push([S,tv]);
+    function voicedAt(x){for(var a=1;a<knots.length;a++){if(x<=knots[a][0]||a===knots.length-1){
+      var p0=knots[a-1],p1=knots[a],span=p1[0]-p0[0];return span>0?p0[1]+(x-p0[0])/span*(p1[1]-p0[1]):p0[1]}}return 0}
+    return ws.map(function(w,idx){
+      var r=voicedAt(cw[idx]-wt[idx]);
+      for(var z=0;z<V.length;z++){var s=V[z],d=s[1]-s[0];if(r<d-1e-9||z===V.length-1)return s[0]+Math.min(Math.max(r,0),d);r-=d}
+      return V[0][0]})
+  }catch(e){warn('capWordT ফিরে গেল পুরোনোতে',e);return origCapWordT(sc,i,ws)}}
+if(typeof origCapWordT==='function')window.capWordT=capWordTV4;
+
+/* ---------- ৩+৪) অডিও বসার আগে: আসল নীরবতা ধরা + হালকা মাস্টারিং ---------- */
+function wav16(ch,sr){
+  var n=ch.length,B=new DataView(new ArrayBuffer(44+n*2)),w=function(o,t){for(var i=0;i<t.length;i++)B.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');B.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');B.setUint32(16,16,true);B.setUint16(20,1,true);B.setUint16(22,1,true);
+  B.setUint32(24,sr,true);B.setUint32(28,sr*2,true);B.setUint16(32,2,true);B.setUint16(34,16,true);w(36,'data');B.setUint32(40,n*2,true);
+  for(var i=0,o=44;i<n;i++,o+=2){var v=Math.max(-1,Math.min(1,ch[i]));B.setInt16(o,v<0?v*32768:v*32767,true)}
+  return new Blob([B],{type:'audio/wav'})}
+
+/* দৃশ্যের ভেতরের আসল নীরবতা খুঁজে vsp-কে একাধিক অংশে ভাঙা (শুধু যেখানে এখন ১টা অংশ) */
+function refineVsp(buf,kb){
+  var sr=buf.sampleRate,d=buf.getChannelData(0),hop=Math.max(1,Math.floor(sr*.01)),n=Math.floor(d.length/hop),r=new Float32Array(n),mx=0,i,j;
+  for(i=0;i<n;i++){var q=0;for(j=0;j<hop;j++){var v=d[i*hop+j];q+=v*v}r[i]=Math.sqrt(q/hop);if(r[i]>mx)mx=r[i]}
+  if(mx<1e-4)return;var thr=Math.max(mx*.045,1e-4),hs=hop/sr,N=kb.bnd.length-1;
+  for(var s=0;s<N;s++){
+    var V=kb.vsp[s];if(!V||V.length!==1)continue;
+    var a=kb.bnd[s]+V[0][0],b=kb.bnd[s]+V[0][1],ia=Math.max(0,Math.floor(a/hs)),ib=Math.min(n,Math.ceil(b/hs));
+    var spans=[],st=-1;
+    for(i=ia;i<=ib;i++){var on=i<ib&&r[i]>=thr;if(on&&st<0)st=i;if(!on&&st>=0){spans.push([st*hs,i*hs]);st=-1}}
+    spans=spans.filter(function(x){return x[1]-x[0]>=.06});if(!spans.length)continue;
+    var m=[spans[0].slice()];for(i=1;i<spans.length;i++){var Lm=m[m.length-1];if(spans[i][0]-Lm[1]<.22)Lm[1]=spans[i][1];else m.push(spans[i].slice())}
+    if(m.length>1)kb.vsp[s]=m.map(function(x){return[x[0]-kb.bnd[s],x[1]-kb.bnd[s]]})}}
+
+async function masterBuf(buf){
+  var sr=buf.sampleRate,off=new OfflineAudioContext(1,buf.length,sr),src=off.createBufferSource();src.buffer=buf;
+  var hp=off.createBiquadFilter();hp.type='highpass';hp.frequency.value=70;hp.Q.value=.7;
+  var pk=off.createBiquadFilter();pk.type='peaking';pk.frequency.value=3200;pk.Q.value=.9;pk.gain.value=1.5;
+  var cp=off.createDynamicsCompressor();cp.threshold.value=-24;cp.knee.value=18;cp.ratio.value=2.2;cp.attack.value=.012;cp.release.value=.22;
+  src.connect(hp);hp.connect(pk);pk.connect(cp);cp.connect(off.destination);src.start(0);
+  var out=await off.startRendering(),x=out.getChannelData(0),pkv=1e-6,i;
+  for(i=0;i<x.length;i++){var a=Math.abs(x[i]);if(a>pkv)pkv=a}
+  var g=Math.min(.9/pkv,4),y=new Float32Array(x.length);for(i=0;i<x.length;i++)y[i]=x[i]*g;
+  return y}
+function masterOn(){try{return localStorage.getItem('rm_master')!=='0'}catch(e){return true}}
+
+var au=$id('au'),origAu=au&&au.onchange;
+if(typeof origAu==='function'){
+  au.onchange=async function(e){
+    try{
+      var tg=e&&e.target,f=tg&&tg.files&&tg.files[0];
+      var plainObj=tg&&!(typeof HTMLInputElement!=='undefined'&&tg instanceof HTMLInputElement);
+      if(plainObj&&f&&/^ai-voice/i.test(f.name||'')){
+        var A=new(window.AudioContext||window.webkitAudioContext)();
+        var buf=await A.decodeAudioData(await f.arrayBuffer());try{A.close()}catch(_){}
+        if(tg.knownBounds&&tg.knownBounds.bnd&&tg.knownBounds.vsp)refineVsp(buf,tg.knownBounds);
+        if(masterOn()){
+          var y=await masterBuf(buf);
+          tg.files=[new File([wav16(y,buf.sampleRate)],f.name,{type:'audio/wav'})]}}
+    }catch(err){warn('অডিও প্রস্তুতিতে সমস্যা — আগের মতোই বসছে',err)}
+    return origAu.call(this,e)}}
+
+/* ---------- ৪) গলা: কাঁপুনি বন্ধ ---------- */
+function calm(){try{var E=window.RM_V3&&window.RM_V3.EMO;if(!E)return;
+  Object.keys(E).forEach(function(k){var o=E[k];if(o&&o.tr>0){if(o.__tr0==null)o.__tr0=o.tr;o.tr=0}})}catch(e){}}
+calm();setTimeout(calm,1500);setTimeout(calm,5000);
+document.addEventListener('click',function(ev){
+  try{if(ev.target&&ev.target.closest&&ev.target.closest('#aiVoiceBtn'))calm()}catch(_){}},true);
+
+/* ---------- ৪) provider-এর অনুরোধ: বিরতি, স্পষ্টতা, স্বাভাবিকতা ---------- */
+var JOIN_T=/।+ {3}/,JOIN=/।+ {3}/g; /* পুরো-স্ক্রিপ্ট পথে দৃশ্য জোড়ার চিহ্ন */
+function fixCartesia(o){
+  var j=JSON.parse(o.body),ch=false;
+  if(typeof j.transcript==='string'&&JOIN_T.test(j.transcript)){
+    j.transcript=j.transcript.replace(JOIN,'। <break time="700ms"/> ');ch=true}
+  if(j.output_format&&j.output_format.sample_rate===24000){j.output_format.sample_rate=44100;ch=true}
+  return ch?Object.assign({},o,{body:JSON.stringify(j)}):o}
+function fixEleven(o){
+  var j=JSON.parse(o.body),ch=false,m=String(j.model_id||''),tagged=/eleven_v3|eleven_v4/.test(m);
+  if(!tagged){
+    if(typeof j.text==='string'&&JOIN_T.test(j.text)){j.text=j.text.replace(JOIN,'। <break time="0.7s" /> ');ch=true}
+    var vs=j.voice_settings=j.voice_settings||{};
+    if(typeof vs.stability==='number'&&vs.stability>.45){vs.stability=.42;ch=true}
+    if(typeof vs.similarity_boost==='number'&&vs.similarity_boost<.8){vs.similarity_boost=.8;ch=true}
+    if(typeof vs.style==='number'&&vs.style<.12){vs.style=.12;ch=true}
+    if(vs.use_speaker_boost!==true){vs.use_speaker_boost=true;ch=true}}
+  return ch?Object.assign({},o,{body:JSON.stringify(j)}):o}
+var _fetch=window.fetch;
+if(typeof _fetch==='function'){
+  window.fetch=function(url,opts){
+    try{var u=String((url&&url.url)||url);
+      if(opts&&typeof opts.body==='string'&&String(opts.method||'').toUpperCase()==='POST'){
+        if(u.indexOf('api.cartesia.ai/tts')>=0)opts=fixCartesia(opts);
+        else if(u.indexOf('api.elevenlabs.io/v1/text-to-speech/')>=0)opts=fixEleven(opts)}}
+    catch(e){warn('অনুরোধ বদলানো গেল না — আগের মতোই যাচ্ছে',e)}
+    return _fetch.call(this,url,opts)}}
+
+
+/* ---------- ৫) ElevenLabs সবসময় v4 (নিজে না বদলালে) ---------- */
+(function(){try{
+  var c={};try{c=JSON.parse(localStorage.getItem('rm_v3')||'{}')||{}}catch(_){c={}}
+  if(c.elModel!=='eleven_v4'){c.elModel='eleven_v4';localStorage.setItem('rm_v3',JSON.stringify(c))}
+  var s=$id('v3Model');if(s)s.value='eleven_v4';
+}catch(e){warn('v4 ডিফল্ট বসানো গেল না',e)}})();
+
+window.RM_SYNC_V4={chooseCuts:chooseCuts,voiceCut:voiceCutV4,capWordT:capWordTV4,refineVsp:refineVsp,calm:calm};
+})();
+/* ===== [সিঙ্ক+ভয়েস ফিক্স v4] END ===== */
+</script>
+
+<script>
+/* ===== [VoiceLab provider] START =====
+   VoiceLab (voeicelab-ai.onrender.com) ভয়েস provider — additive, পুরোনো কোড অক্ষত।
+   POST /api/v1/tts, header x-api-key, body {text,language,voice_id,speed}।
+   key শুধু ফোনের localStorage-এ (rm_vp_voicelab_key), কোডে কোনো key নেই। */
+(function(){
+try{
+const $id=id=>document.getElementById(id);
+const DEF='vp_bn_1794905577684_a81f8b';
+const key=()=>{try{const c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+  if((c.list||[]).some(en=>en.p==='voicelab'))return '';
+  return (localStorage.getItem('rm_vp_voicelab_key')||'').trim()}catch(e){return ''}};
+const voiceId=()=>{try{return (localStorage.getItem('rm_vp_voicelab_voice')||'').trim()||DEF}catch(e){return DEF}};
+async function synth(text,vid,tune,en){
+  const k=(en&&en.key)||key();
+  if(!k){const e=new Error('VoiceLab key সেটিংসে বসান');e.code='auth';throw e}
+  let r;
+  try{r=await fetch('https://voeicelab-ai.onrender.com/api/v1/tts',{method:'POST',
+    headers:{'x-api-key':k,'Content-Type':'application/json','Accept':'audio/mpeg,audio/wav,audio/*,application/json'},
+    body:JSON.stringify({text:text,language:'bn',voice_id:vid||voiceId(),
+      characterVoiceId:vid||voiceId(),speed:tune&&tune.req?+Math.max(.6,Math.min(1.5,tune.req)).toFixed(2):1})})}
+  catch(e){const x=new Error('VoiceLab-এ সংযোগ হয়নি, ইন্টারনেট দেখুন');x.code='net';throw x}
+  const ct=(r.headers.get('content-type')||'').toLowerCase();
+  if(!r.ok){let d='';try{d=(await r.text()).slice(0,140)}catch(_){}
+    const x=new Error(r.status===401||r.status===403?'VoiceLab key ঠিক নেই বা অনুমতি নেই':'VoiceLab ভয়েস তৈরি হয়নি ('+r.status+')'+(d?' — '+d:''));
+    x.code=(r.status===401||r.status===403)?'auth':(r.status===429?'rate':'http');throw x}
+  if(ct.indexOf('application/json')>=0){
+    const j=await r.json();
+    const url=j.audioUrl||j.audio_url||j.url||j.mp3Url||j.wavUrl||(j.result&&(j.result.wavUrl||j.result.mp3Url||j.result.audioUrl));
+    if(url){const a=await fetch(url);if(!a.ok)throw new Error('VoiceLab অডিও আনা যায়নি');return a.arrayBuffer()}
+    const b64=j.audio||j.audioBase64||j.base64;
+    if(b64){const bin=atob(String(b64).replace(/^data:[^,]+,/,'')),u=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+    throw new Error('VoiceLab উত্তর বোঝা যায়নি')}
+  return r.arrayBuffer();
+}
+function register(){
+  if(window.RM_FEEL&&window.RM_FEEL.addProvider){
+    window.RM_FEEL.addProvider({id:'voicelab',name:'VoiceLab',synth:synth,key:key,
+      voices:{male:DEF,female:DEF}});
+    return true}
+  return false}
+register();
+let tries=0;const iv=setInterval(function(){if(register()||++tries>20)clearInterval(iv)},500);
+window.RM_VOICELAB={synth:synth,key:key,voiceId:voiceId,DEF:DEF};
+}catch(e){try{console.warn('[VoiceLab]',e)}catch(_){}}
+})();
+/* ===== [VoiceLab provider] END ===== */
+</script>
+
+<script>
+/* ===== [গতি ফিক্স v5] START =====
+   শুধু নতুন কোড। সিঙ্ক ফিক্স v4 ব্লকের পরে বসবে (v4 না থাকলেও চলে, তবে v4 থাকলে ভালো)।
+   ১) কথা খুব দ্রুত হলে দৃশ্য ধরে ধরে স্বাভাবিক গতিতে ধীর করা (শব্দ-দৈর্ঘ্যের মডেল দিয়ে, পিচ না বদলিয়ে)
+   ২) provider-কে শুরুতেই একটু ধীরে বলতে বলা (Cartesia, ElevenLabs v2)
+   ৩) দৃশ্যের মাঝের বিরতি আর আগে-পরের ফাঁক বাড়ানো, যাতে কথা কেটে না যায়
+   ৪) চরিত্রের আবেগে "দ্রুত" হওয়ার ঝোঁক কমানো
+   নিয়ন্ত্রণ: localStorage 'rm_pace' = 0 → বন্ধ; ০.৮৫ → আরও দ্রুত; ১.০৫ → আরও ধীর (ডিফল্ট ০.৯২) */
+(function(){
+"use strict";
+if(window.__rmPaceV5)return; window.__rmPaceV5=1;
+var $id=function(i){return document.getElementById(i)};
+var warn=function(m,e){try{console.warn('[গতি-v5] '+m,e||'')}catch(_){}};
+function paceOn(){try{return localStorage.getItem('rm_pace')!=='0'}catch(e){return true}}
+function paceK(){try{var v=parseFloat(localStorage.getItem('rm_pace'));return(v>=.5&&v<=2)?v:.92}catch(e){return .92}}
+var MAXS=1.3; /* এক দৃশ্য সর্বোচ্চ ৩০% ধীর হবে, এর বেশি হলে গলা অস্বাভাবিক শোনায় */
+
+function plain(s){return String(s||'').replace(/\[[^\]]*\]/g,' ')}
+/* একটা শব্দ স্বাভাবিকভাবে কত সেকেন্ডে বলা হয় — অ্যাপের নিজের capTimes-এর শব্দ-অংশের মডেল (বিরতি বাদে) */
+function wordSec(w){
+  var core=Array.from(String(w).replace(/[^ঀ-৿A-Za-z0-9]/g,'').replace(/[্।॥]/g,'')).length;
+  return Math.min(.62,Math.max(.22,.16+.05*core))}
+function targetV(sc){
+  return paceK()*plain(sc&&sc.voiceText).split(/\s+/).filter(Boolean).reduce(function(a,w){return a+wordSec(w)},0)}
+function isAI(){try{return typeof lastFile!=='undefined'&&lastFile&&/^(ai-voice|free-voice)/i.test(lastFile.name||'')}catch(e){return false}}
+
+/* ---------- WSOLA: গতি বদলায়, স্বর বদলায় না। s ≥ 1 মানে s গুণ লম্বা ---------- */
+function wsola(x,sr,s){
+  var W=Math.round(sr*.034)&~1,H=W>>1,D=Math.round(sr*.012),n=x.length,outLen=Math.round(n*s);
+  if(n<W*4||!(s>1.001))return x;
+  var win=new Float32Array(W),i,o,k,c;for(i=0;i<W;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/W);
+  var y=new Float32Array(outLen+W),prev=0,maxS=n-W-1;
+  for(o=0,k=0;o<outLen;o+=H,k++){
+    var best,nom=Math.min(maxS,Math.round(o/s));
+    if(k===0)best=0;
+    else{
+      var want=prev+H,from=Math.max(0,nom-D),to=Math.min(maxS,nom+D),top=-Infinity;best=Math.max(0,Math.min(maxS,nom));
+      if(want+H<n){
+        for(c=from;c<=to;c+=2){var dot=0,en=1e-9;
+          for(i=0;i<H;i+=4){var a=x[c+i];dot+=a*x[want+i];en+=a*a}
+          var sc=dot/Math.sqrt(en);if(sc>top){top=sc;best=c}}}}
+    for(i=0;i<W&&o+i<y.length;i++)y[o+i]+=x[best+i]*((k===0&&i<H)?1:win[i]);
+    prev=best}
+  return y.subarray(0,outLen)}
+
+/* দৃশ্যের কথা খুব দ্রুত হলে ধীর করা। ফেরত: {y,bnd,vsp} বা null (কিছু বদলানোর নেই) */
+function paceFix(y,sr,bnd,vsp,sc){
+  var N=sc.length;
+  if(!bnd||bnd.length!==N+1||!vsp||vsp.length!==N)return null;
+  var ss=[],any=false,i;
+  for(i=0;i<N;i++){
+    var V=vsp[i],act=V?V.reduce(function(a,s){return a+(s[1]-s[0])},0):0,tg=targetV(sc[i]),s=(act>.3&&tg>0)?tg/act:1;
+    s=Math.min(MAXS,s);if(s<1.04)s=1;else any=true;ss.push(s)}
+  if(!any)return null;
+  var parts=[],nb=[0],nv=[],tot=0;
+  for(i=0;i<N;i++){
+    var a=Math.max(0,Math.round(bnd[i]*sr)),b=Math.min(y.length,Math.round(bnd[i+1]*sr)),sl=y.subarray(a,Math.max(a,b));
+    var p=ss[i]>1?wsola(sl,sr,ss[i]):sl,ratio=sl.length?p.length/sl.length:1;
+    parts.push(p);tot+=p.length;nb.push(tot/sr);
+    nv.push((vsp[i]||[]).map(function(sp){return[sp[0]*ratio,sp[1]*ratio]}))}
+  var out=new Float32Array(tot),q=0;parts.forEach(function(p){out.set(p,q);q+=p.length});
+  return{y:out,bnd:nb,vsp:nv,scale:ss}}
+
+function wav16(ch,sr){
+  var n=ch.length,B=new DataView(new ArrayBuffer(44+n*2)),w=function(o,t){for(var i=0;i<t.length;i++)B.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');B.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');B.setUint32(16,16,true);B.setUint16(20,1,true);B.setUint16(22,1,true);
+  B.setUint32(24,sr,true);B.setUint32(28,sr*2,true);B.setUint16(32,2,true);B.setUint16(34,16,true);w(36,'data');B.setUint32(40,n*2,true);
+  for(var i=0,o=44;i<n;i++,o+=2){var v=Math.max(-1,Math.min(1,ch[i]));B.setInt16(o,v<0?v*32768:v*32767,true)}
+  return new Blob([B],{type:'audio/wav'})}
+
+/* ---------- ৩) বিরতি: কথা যেন কেটে না যায় ---------- */
+try{if(typeof VC!=='undefined'&&VC&&!VC.__v5){VC.__v5=1;
+  VC.lead=Math.max(VC.lead,.14);VC.tail=Math.max(VC.tail,.45);VC.gap=Math.max(VC.gap,.7)}}catch(e){warn('VC বদলানো গেল না',e)}
+try{var c3={};try{c3=JSON.parse(localStorage.getItem('rm_v3')||'{}')||{}}catch(_){c3={}}
+  if(!(c3.tail>=.45)){c3.tail=.45;localStorage.setItem('rm_v3',JSON.stringify(c3))}}catch(e){}
+
+/* ---------- ১) পুরো-স্ক্রিপ্ট/আপলোড পথ: voiceCut-এর ফলের ওপর গতি ঠিক করা ---------- */
+var prevVC=window.voiceCut,realWav=window.wavBlob;
+if(typeof prevVC==='function'&&typeof realWav==='function'){
+  window.voiceCut=function(buf,N){
+    var cap=null,R;
+    window.wavBlob=function(ch,sr){cap={ch:ch,sr:sr};return realWav(ch,sr)};
+    try{R=prevVC(buf,N)}finally{window.wavBlob=realWav}
+    try{
+      if(R&&R.bnd&&R.vsp&&cap&&cap.ch.length===1&&paceOn()&&isAI()){
+        var sc=(typeof data!=='undefined'&&data&&data.scenes)||[],r=paceFix(cap.ch[0],cap.sr,R.bnd,R.vsp,sc);
+        if(r){var nd=r.y.length/cap.sr;R.blob=realWav([r.y],cap.sr);R.cut=R.cut-(nd-R.dur);R.dur=nd;R.bnd=r.bnd;R.vsp=r.vsp}}
+    }catch(e){warn('গতি ঠিক করা গেল না — আগের মতোই বসছে',e)}
+    return R}}
+
+/* ---------- ১) দৃশ্য-ধরে-ধরে পথ (knownBounds আছে): অডিও বসার আগে ---------- */
+var au=$id('au'),inner=au&&au.onchange;
+if(typeof inner==='function'){
+  au.onchange=async function(e){
+    try{
+      var tg=e&&e.target,f=tg&&tg.files&&tg.files[0],kb=tg&&tg.knownBounds;
+      var plainObj=tg&&!(typeof HTMLInputElement!=='undefined'&&tg instanceof HTMLInputElement);
+      if(plainObj&&f&&kb&&kb.bnd&&kb.vsp&&/^ai-voice/i.test(f.name||'')&&paceOn()){
+        var A=new(window.AudioContext||window.webkitAudioContext)();
+        var buf=await A.decodeAudioData(await f.arrayBuffer());try{A.close()}catch(_){}
+        try{if(window.RM_SYNC_V4&&window.RM_SYNC_V4.refineVsp)window.RM_SYNC_V4.refineVsp(buf,kb)}catch(_){}
+        var sc=(typeof data!=='undefined'&&data&&data.scenes)||[],r=paceFix(buf.getChannelData(0),buf.sampleRate,kb.bnd,kb.vsp,sc);
+        if(r){tg.files=[new File([wav16(r.y,buf.sampleRate)],f.name,{type:'audio/wav'})];tg.knownBounds={bnd:r.bnd,vsp:r.vsp}}}
+    }catch(err){warn('গতি ঠিক করা গেল না — আগের মতোই বসছে',err)}
+    return inner.call(this,e)}}
+
+/* ---------- ২) provider-কে শুরুতেই একটু ধীরে বলানো ---------- */
+function slowCartesia(o){
+  var j=JSON.parse(o.body),g=j.generation_config=j.generation_config||{},sp=(typeof g.speed==='number')?g.speed:1;
+  g.speed=+Math.max(.6,sp*.92).toFixed(3);return Object.assign({},o,{body:JSON.stringify(j)})}
+function slowEleven(o){
+  var j=JSON.parse(o.body);if(/eleven_v3|eleven_v4/.test(String(j.model_id||'')))return o; /* v3/v4 গতির সেটিং নেয় না: সেখানে ১ নম্বর কাজ করে */
+  var vs=j.voice_settings;if(!vs||typeof vs.speed!=='number')return o;
+  vs.speed=+Math.max(.7,vs.speed*.94).toFixed(3);return Object.assign({},o,{body:JSON.stringify(j)})}
+var _f=window.fetch;
+if(typeof _f==='function'){
+  window.fetch=function(url,opts){
+    try{if(paceOn()&&opts&&typeof opts.body==='string'&&String(opts.method||'').toUpperCase()==='POST'){
+      var u=String((url&&url.url)||url);
+      if(u.indexOf('api.cartesia.ai/tts')>=0)opts=slowCartesia(opts);
+      else if(u.indexOf('api.elevenlabs.io/v1/text-to-speech/')>=0)opts=slowEleven(opts)}}
+    catch(e){warn('গতির অনুরোধ বদলানো গেল না',e)}
+    return _f.call(this,url,opts)}}
+
+/* ---------- ৪) আবেগে "দ্রুত" হওয়ার ঝোঁক ৬৫% কমানো (ধীর হওয়ার ঝোঁক আগের মতোই) ---------- */
+function calmSpeed(){try{var E=window.RM_V3&&window.RM_V3.EMO;if(!E)return;
+  Object.keys(E).forEach(function(k){var o=E[k];if(o&&o.s>1){if(o.__s0==null)o.__s0=o.s;o.s=1+(o.__s0-1)*.35}})}catch(e){}}
+calmSpeed();setTimeout(calmSpeed,1500);setTimeout(calmSpeed,5000);
+document.addEventListener('click',function(ev){
+  try{if(ev.target&&ev.target.closest&&ev.target.closest('#aiVoiceBtn'))calmSpeed()}catch(_){}},true);
+
+window.RM_PACE_V5={wsola:wsola,paceFix:paceFix,targetV:targetV};
+})();
+/* ===== [গতি ফিক্স v5] END ===== */
+</script>
+
+<script>
+/* ===== [VoiceLab dropdown] START =====
+   VoiceLab আলাদা কার্ড নেই — শুধু বিদ্যমান provider dropdown-এ (Auto/Cartesia/
+   ElevenLabs/Azure-এর পাশে VoiceLab)। vl_live_ key অটো চেনে। যোগ হলে
+   rm_vp2 তালিকায় entry থাকে, AI ভয়েস পথে RM_VOICELAB.synth চলবে। */
+(function(){
+try{
+const $id=id=>document.getElementById(id);
+const msg=t=>{try{say(t)}catch(e){}};
+const DEF=(window.RM_VOICELAB&&window.RM_VOICELAB.DEF)||'vp_bn_1794905577684_a81f8b';
+const isVL=k=>/^vl_live_/i.test((k||'').trim());
+function cfg(){try{const c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');c.list=Array.isArray(c.list)?c.list:[];return c}catch(e){return{list:[]}}}
+function save(c){try{localStorage.setItem('rm_vp2',JSON.stringify(c))}catch(e){}}
+function entry(key){return{p:'voicelab',key:key,region:'',
+  voices:[{id:DEF,name:'VoiceLab বাংলা (পুরুষ)',gender:'male',age:''},
+          {id:DEF,name:'VoiceLab বাংলা (নারী)',gender:'female',age:''}],
+  on:[DEF],map:{}}}
+function patchNames(){ /* vp2render-এর নাম-তালিকায় voicelab নেই বলে undefined আসে */
+  document.querySelectorAll('#vp2List .vp2-hd b').forEach(function(b){
+    if(/undefined/.test(b.textContent))b.textContent=b.textContent.replace('undefined','VoiceLab');});}
+function render(){if(window.RM_VP2&&window.RM_VP2.render)window.RM_VP2.render();patchNames()}
+function migrateOld(){ /* আগের আলাদা কার্ডে বসানো key থাকলে dropdown তালিকায় নিয়ে আসা */
+  try{const k=(localStorage.getItem('rm_vp_voicelab_key')||'').trim();if(!k)return;
+    const c=cfg();if(c.list.some(en=>en.p==='voicelab'&&en.key===k))return;
+    c.list.push(entry(k));save(c);render();
+  }catch(e){}}
+async function addVL(btn){
+  const keyEl=$id('vp2Key'),key=keyEl?keyEl.value.trim():'';
+  if(!key)return msg('আগে key বসান');
+  const old=btn.textContent;btn.disabled=true;btn.textContent='⏳ যাচাই হচ্ছে...';
+  let note='';
+  try{
+    try{const r=await fetch('https://voeicelab-ai.onrender.com/api/v1/voices',{headers:{'x-api-key':key}});
+      if(r.status===401||r.status===403){msg('VoiceLab-এর key ঠিক নেই বা অনুমতি নেই');return}
+      if(!r.ok)note=' (যাচাই করা যায়নি, তবু যোগ হয়েছে)';
+    }catch(e){note=' (যাচাই করা যায়নি, তবু যোগ হয়েছে)'}
+    const c=cfg();c.list=c.list.filter(x=>!(x.p==='voicelab'&&x.key===key));
+    c.list.push(entry(key));save(c);
+    try{localStorage.setItem('rm_vp_voicelab_key',key)}catch(e){}
+    if(keyEl)keyEl.value='';render();
+    msg('✔ VoiceLab যোগ হয়েছে'+note);
+  }finally{if(btn.isConnected){btn.disabled=false;btn.textContent=old}}
+}
+function build(){
+  const prov=$id('vp2Prov'),keyEl=$id('vp2Key');
+  if(!prov||!keyEl)return false;
+  if(!prov.querySelector('option[value="voicelab"]')){
+    const o=document.createElement('option');o.value='voicelab';o.textContent='VoiceLab';
+    prov.appendChild(o);}
+  if(!keyEl.dataset.vl){
+    keyEl.dataset.vl='1';
+    keyEl.addEventListener('input',function(){
+      if(isVL(keyEl.value)){
+        const st=$id('vp2St');if(st)st.textContent='চিনেছি: VoiceLab (ভুল হলে তালিকা থেকে বদলান)';
+        const rw=$id('vp2RegionWrap');if(rw)rw.style.display='none';}});
+  }
+  migrateOld();patchNames();
+  return true;
+}
+document.addEventListener('click',function(ev){
+  const btn=ev.target&&ev.target.closest?ev.target.closest('#vp2Add'):null;
+  if(!btn)return;
+  const prov=$id('vp2Prov'),keyEl=$id('vp2Key');
+  const p=prov?prov.value:'',key=keyEl?keyEl.value.trim():'';
+  if(p==='voicelab'||(p==='auto'&&isVL(key))){
+    ev.preventDefault();ev.stopPropagation();addVL(btn);}
+},true);
+const list=$id('vp2List');
+if(list)new MutationObserver(patchNames).observe(list,{childList:true});
+build();
+let tries=0;const iv=setInterval(function(){if(build()||++tries>20)clearInterval(iv)},500);
+window.RM_VOICELAB_DROPDOWN={isVL:isVL,add:addVL};
+}catch(e){try{console.warn('[VoiceLab dropdown]',e)}catch(_){}}
+})();
+/* ===== [VoiceLab dropdown] END ===== */
+</script>
+<script>
+/* ===== [অটো আবেগ v6] START =====
+   শুধু নতুন কোড। আগের কোনো লাইন বদলায়নি বা মোছা হয়নি। v4 আর v5 ব্লকের পরে বসবে।
+   আগে: ভাষ্যকারের স্বর সবসময় "স্বাভাবিক" লক করা ছিল আর পুরো-স্ক্রিপ্ট পথেও সব স্বাভাবিক যেত,
+         তাই ৭০০ আবেগ থাকলেও বাস্তবে কাজ করত না। ড্রপডাউন শুধু শুনে দেখার প্রিভিউ।
+   এখন: প্রতিটা দৃশ্যের স্ক্রিপ্ট পড়ে আবেগ নিজে ঠিক হয়।
+     • ভাষ্যকারের লক খোলা (আবেগের মাত্রা স্লাইডারই জোর ঠিক করে; ০ দিলে আগের মতো সব স্বাভাবিক)
+     • AI ডিরেক্টর বন্ধ থাকলে অ্যাপের নিজের ৭০০-আবেগের শব্দ-তালিকা আর বলার ভঙ্গি ধরে বাছাই
+     • ElevenLabs v3/v4-এ পুরো-স্ক্রিপ্ট পথেও প্রতিটা দৃশ্যের আগে সেই দৃশ্যের আবেগের ট্যাগ বসে
+     • Cartesia/ElevenLabs v2/Azure-এ আবেগ ধরতে দৃশ্য-ধরে-ধরে পথে যায় (সেখানে গতি, স্বর, জোর দিয়ে আবেগ)
+     • ড্রপডাউনের প্রথম বিকল্প "অটো", এটাই ডিফল্ট
+   বন্ধ করতে: localStorage.setItem('rm_auto_emo','0') */
+(function(){
+"use strict";
+if(window.__rmAutoEmoV6)return; window.__rmAutoEmoV6=1;
+var $id=function(i){return document.getElementById(i)};
+var warn=function(m,e){try{console.warn('[অটো-আবেগ] '+m,e||'')}catch(_){}};
+function on(){try{return localStorage.getItem('rm_auto_emo')!=='0'}catch(e){return true}}
+function V(){return window.RM_V3||null}
+function plain(s){return String(s||'').replace(/\[[^\]]*\]/g,' ').replace(/\s+/g,' ').trim()}
+
+/* ---------- ১) ভাষ্যকারের লক খোলা ---------- */
+function setLock(unlocked){
+  try{var c={};try{c=JSON.parse(localStorage.getItem('rm_v3')||'{}')||{}}catch(_){c={}}
+    var want=unlocked?false:true;if(c.lockNarr!==want){c.lockNarr=want;localStorage.setItem('rm_v3',JSON.stringify(c))}}catch(e){warn('লক বদলানো গেল না',e)}}
+setLock(on());
+
+/* ---------- ২) স্ক্রিপ্ট দেখে আবেগ বাছা ---------- */
+function sceneSegs(sc){try{return V().segmentsFor(sc,data)||[]}catch(e){return[]}}
+function autoPick(sc,prevText){
+  var Vv=V();if(!Vv)return'';
+  var segs=sceneSegs(sc);if(segs.length!==1)return''; /* একাধিক বক্তার দৃশ্যে প্রতি লাইন আগের নিয়মেই বাছা হয় */
+  var seg=segs[0];seg.prevText=prevText||'';
+  var id='';
+  try{id=(Vv.freeFeel&&Vv.freeFeel(seg))||''}catch(_){}
+  if(!id){ /* ভাষ্যকারের লাইনও চরিত্রের লাইনের মতো শব্দ-তালিকায় মেলানো */
+    try{var fake={text:seg.text,emoRaw:'',emoUser:'',prevText:prevText||'',sp:Object.assign({},seg.sp,{narrator:false})};
+      var r=Vv.detectEmotion(fake,data);if(r&&r.name&&r.name!=='neutral')id=r.name}catch(_){}}
+  /* ভাষ্যকার ঘটনা বর্ণনা করে, নিজে হাসে/কাঁদে/চেঁচায় না: শব্দ-ঘটিত আবেগ নরম রূপে */
+  if(seg.sp&&seg.sp.narrator){var SOFT={laugh:'happy',crying:'sad',sobbing:'sad',shout:'angry',furious:'angry',whisper:'calm',terrified:'scared'};
+    if(SOFT[id])id=SOFT[id]}
+  return(id&&Vv.EMO[id])?id:''}
+
+/* সব দৃশ্যের চূড়ান্ত আবেগ (ব্যবহারকারীর দেওয়া vemo/emo থাকলে সেটাই) */
+function finalNames(){
+  var sc=(typeof data!=='undefined'&&data&&data.scenes)||[],Vv=V(),out=[];
+  sc.forEach(function(s){var n='neutral';
+    try{var segs=sceneSegs(s);if(segs.length===1){var r=Vv.detectEmotion(segs[0],data);if(r&&r.name)n=r.name}}catch(_){}
+    out.push(n)});
+  return out}
+
+function prepare(){
+  var sc=(typeof data!=='undefined'&&data&&data.scenes)||[];if(!sc.length||!V())return null;
+  var dirOn=false;try{dirOn=!!V().cfg().dirOn}catch(_){}
+  /* আগের বার অটো যা বসেছিল, সেটা মুছে নতুন করে হিসাব */
+  sc.forEach(function(s){if(s&&s.__autoVemo){delete s.vemo;delete s.__autoVemo}});
+  if(!dirOn){ /* ডিরেক্টর চালু থাকলে সেই-ই লাইন ধরে ঠিক করে, তার সিদ্ধান্তে হাত দিই না */
+    var prev='';
+    sc.forEach(function(s){
+      if(!s.vemo&&!s.emo){var id=autoPick(s,prev);if(id){s.vemo=id;s.__autoVemo=1}}
+      prev=String(s.voiceText||'')})}
+  var names=finalNames();
+  window.__rmAutoNames=names;
+  return names}
+
+/* ---------- ৩) কোন provider-এ পুরো-স্ক্রিপ্ট পথে আবেগ যায়, কোনটায় যায় না ---------- */
+function taggedEleven(){
+  try{var l=(window.RM_VP2&&window.RM_VP2.migrate&&window.RM_VP2.migrate().list)||[],en=l[0];
+    return !!(en&&en.p==='elevenlabs'&&/eleven_v3|eleven_v4/.test(String(V().cfg().elModel||'')))}catch(e){return false}}
+
+document.addEventListener('click',function(ev){
+  try{
+    if(!on())return;
+    var b=ev.target&&ev.target.closest&&ev.target.closest('#aiVoiceBtn');if(!b)return;
+    var names=prepare();if(!names)return;
+    var k=0;try{k=+V().cfg().emo||0}catch(_){}
+    var any=names.some(function(n){return n&&n!=='neutral'});
+    window.__rmAutoTagsOn=any&&k>0;
+    /* ডিরেক্টর-ছাড়া ফলের তালিকা দেখানো */
+    try{var el=$id('v3Dir');if(el&&any)el.textContent='অটো আবেগ (স্ক্রিপ্ট অনুযায়ী):\n'+names.map(function(n,i){var e=V().EMO[n];return (i+1)+'. '+(e?e.bn:'স্বাভাবিক')}).join('\n')}catch(_){}
+    /* আবেগ যে provider পুরো-স্ক্রিপ্টে ধরে না, সেখানে এই চাপের জন্য দৃশ্য-ধরে-ধরে পথ */
+    if(any&&k>0&&!taggedEleven()){
+      var old=null;try{old=localStorage.getItem('rm_voice_full')}catch(_){}
+      try{localStorage.setItem('rm_voice_full','0')}catch(_){}
+      setTimeout(function(){try{if(old===null)localStorage.removeItem('rm_voice_full');else localStorage.setItem('rm_voice_full',old)}catch(_){}},0)}
+  }catch(e){warn('প্রস্তুতি ব্যর্থ — আগের মতোই চলবে',e)}},true);
+
+/* ---------- ৪) ElevenLabs v3/v4, পুরো-স্ক্রিপ্ট: দৃশ্যের আগে আবেগের ট্যাগ ---------- */
+var JOIN_T=/।+ {3}/,JOIN_S=/।+ {3}/;
+function injectTags(o){
+  var j=JSON.parse(o.body);
+  if(!window.__rmAutoTagsOn||!/eleven_v3|eleven_v4/.test(String(j.model_id||''))||typeof j.text!=='string'||!JOIN_T.test(j.text))return o;
+  var sc=(typeof data!=='undefined'&&data&&data.scenes)||[],names=window.__rmAutoNames||[],E=V().EMO;
+  var starts=sc.map(function(s){return plain(s.voiceText).slice(0,14)});
+  var pieces=j.text.split(JOIN_S),ch=false;
+  pieces=pieces.map(function(p){
+    var head=plain(p).slice(0,14),i=head?starts.indexOf(head):-1;
+    if(i<0)return p;var n=names[i],e=n&&E[n];
+    if(!e||!e.t||n==='neutral'||p.indexOf(e.t)===0)return p;
+    ch=true;return e.t+' '+p});
+  if(!ch)return o;j.text=pieces.join('।   ');
+  return Object.assign({},o,{body:JSON.stringify(j)})}
+var _f=window.fetch;
+if(typeof _f==='function'){
+  window.fetch=function(url,opts){
+    try{if(on()&&opts&&typeof opts.body==='string'&&String(opts.method||'').toUpperCase()==='POST'&&String((url&&url.url)||url).indexOf('api.elevenlabs.io/v1/text-to-speech/')>=0)opts=injectTags(opts)}
+    catch(e){warn('ট্যাগ বসানো গেল না — আগের মতোই যাচ্ছে',e)}
+    return _f.call(this,url,opts)}}
+
+/* ---------- ৫) ড্রপডাউনে "অটো" ---------- */
+function addAutoOption(){
+  var s=$id('v3Try');if(!s||s.querySelector('option[value="__auto"]'))return!!s;
+  var o=document.createElement('option');o.value='__auto';o.textContent='🤖 অটো (স্ক্রিপ্ট অনুযায়ী)';
+  s.insertBefore(o,s.firstChild);s.value='__auto';
+  var n=document.createElement('div');n.className='vp-note';
+  n.textContent='"অটো" থাকলে ভয়েস বানানোর সময় প্রতিটা দৃশ্যের আবেগ স্ক্রিপ্ট দেখে নিজে ঠিক হয়। নিচের তালিকা থেকে নির্দিষ্ট আবেগ বাছলে শুধু ▶ প্রিভিউয়ে শোনা যায়, ভিডিওর ভয়েসে কিছু বদলায় না।';
+  (s.parentNode&&s.parentNode.parentNode)?s.parentNode.parentNode.insertBefore(n,s.parentNode.nextSibling):0;
+  return true}
+(function wait(n){if(!addAutoOption()&&n<60)setTimeout(function(){wait(n+1)},500)})(0);
+
+/* ▶ বাটন: "অটো" বাছা থাকলে স্ক্রিপ্টের প্রথম আবেগওয়ালা দৃশ্যের আবেগ শোনানো */
+document.addEventListener('click',function(ev){
+  try{
+    var bt=ev.target&&ev.target.closest&&ev.target.closest('#v3TryBtn');if(!bt)return;
+    var s=$id('v3Try');if(!s||s.value!=='__auto')return;
+    var names=(typeof data!=='undefined'&&data&&data.scenes)?(prepare()||[]):[],id=names.filter(function(n){return n&&n!=='neutral'})[0];
+    if(!id){ev.stopImmediatePropagation();ev.preventDefault();
+      var m=$id('v3Dir');if(m)m.textContent='অটো: স্ক্রিপ্টে এখনো কোনো আবেগ পাওয়া যায়নি (বা ভিডিও খোলা নেই)। নির্দিষ্ট আবেগ বেছে ▶ চাপলে শোনা যাবে।';return}
+    s.value=id;setTimeout(function(){s.value='__auto'},60)
+  }catch(e){warn('প্রিভিউ',e)}},true);
+
+window.RM_AUTO_V6={prepare:prepare,autoPick:autoPick,finalNames:finalNames,injectTags:injectTags};
+})();
+/* ===== [অটো আবেগ v6] END ===== */
+</script>
+
+<script>
+/* ===== [VoiceLab built-in] START =====
+   সব ইউজারের জন্য VoiceLab ডিফল্ট চালু — key অ্যাপে বসানো নেই।
+   নিজের key থাকলে আগের পথ (/api/v1/tts + x-api-key);
+   key না থাকলে সার্ভারের key-ছাড়া ঠিকানা POST /api/app/tts
+   (key সার্ভারেই থাকে, সার্ভার সীমা বেঁধে অডিও ফেরত দেয়)।
+   পুরোনো কোড অক্ষত, শুধু provider আবার register করা হয়েছে। */
+(function(){
+try{
+var DEF=(window.RM_VOICELAB&&window.RM_VOICELAB.DEF)||'vp_bn_1794905577684_a81f8b';
+var origSynth=window.RM_VOICELAB&&window.RM_VOICELAB.synth;
+var origKey=window.RM_VOICELAB&&window.RM_VOICELAB.key;
+function listHasVL(){
+  try{var c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+    return (c.list||[]).some(function(en){return en.p==='voicelab'&&(en.key||'').trim()});
+  }catch(e){return false}}
+function realKey(en){
+  var k=en&&en.key?String(en.key).trim():'';
+  if(k&&k!=='__builtin__')return k;
+  try{k=(localStorage.getItem('rm_vp_voicelab_key')||'').trim()}catch(e){k=''}
+  return k||'';
+}
+/* engines() যাতে key ছাড়াও VoiceLab-কে তালিকায় রাখে: sentinel মান।
+   তালিকায় নিজের key-ওয়ালা VoiceLab থাকলে duplicate আটকাতে খালি। */
+function keyFn(){
+  if(listHasVL())return '';
+  var k='';try{k=origKey?origKey():''}catch(e){}
+  return k||'__builtin__';
+}
+async function audioFrom(r){
+  var ct=(r.headers.get('content-type')||'').toLowerCase();
+  if(ct.indexOf('application/json')<0)return r.arrayBuffer();
+  var j=await r.json();
+  var url=j.audioUrl||j.audio_url||j.url||j.mp3Url||j.wavUrl||
+    (j.result&&(j.result.wavUrl||j.result.mp3Url||j.result.audioUrl));
+  if(url){var a=await fetch(url);if(!a.ok)throw new Error('VoiceLab অডিও আনা যায়নি');return a.arrayBuffer()}
+  var b64=j.audio||j.audioBase64||j.base64;
+  if(b64){var bin=atob(String(b64).replace(/^data:[^,]+,/,'')),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+  if(j.jobId){ /* সার্ভার async হলে: GET /api/app/tts/jobs/<id> ধরে অপেক্ষা */
+    for(var t=0;t<90;t++){
+      await new Promise(function(res){setTimeout(res,2000)});
+      var pr=await fetch('https://voeicelab-ai.onrender.com/api/app/tts/jobs/'+encodeURIComponent(j.jobId),
+        {headers:{'Accept':'audio/mpeg,audio/wav,audio/*,application/json'}});
+      if(pr.status===202)continue;
+      if(!pr.ok)break;
+      var pct=(pr.headers.get('content-type')||'').toLowerCase();
+      if(pct.indexOf('application/json')<0)return pr.arrayBuffer();
+      var pj=await pr.clone().json().catch(function(){return{}});
+      if(pj.status==='pending'||pj.status==='running'||pj.status==='queued')continue;
+      return audioFrom(pr);
+    }
+    throw new Error('VoiceLab ভয়েস তৈরি হতে দেরি হচ্ছে, আবার চাপুন');
+  }
+  throw new Error('VoiceLab উত্তর বোঝা যায়নি');
+}
+async function synth(text,vid,tune,en){
+  var k=realKey(en);
+  if(k){ /* নিজের key: আগের পথ হুবহু */
+    if(origSynth)return origSynth(text,vid,tune,{key:k});
+    var e0=new Error('VoiceLab provider পাওয়া যায়নি');e0.code='http';throw e0;
+  }
+  /* built-in: key ছাড়া সার্ভারের ঠিকানা, কোনো key header যাবে না */
+  var r;
+  try{r=await fetch('https://voeicelab-ai.onrender.com/api/app/tts',{method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'audio/mpeg,audio/wav,audio/*,application/json'},
+    body:JSON.stringify({text:text,language:'bn',voice_id:vid||DEF,characterVoiceId:vid||DEF,
+      speed:tune&&tune.req?+Math.max(.6,Math.min(1.5,tune.req)).toFixed(2):1})})}
+  catch(e){var x=new Error('VoiceLab-এ সংযোগ হয়নি, ইন্টারনেট দেখুন');x.code='net';throw x}
+  if(!r.ok){
+    var d='';try{d=(await r.text()).slice(0,140)}catch(_){}
+    var msg=r.status===404?'VoiceLab built-in সার্ভার-ঠিকানা এখনো চালু হয়নি — সেটিংসে নিজের key বসালে এখনই চলবে'
+      :r.status===429?'VoiceLab-এর সীমা শেষ, একটু পরে আবার চাপুন'
+      :'VoiceLab ভয়েস তৈরি হয়নি ('+r.status+')'+(d?' — '+d:'');
+    var x2=new Error(msg);x2.code=(r.status===429?'rate':'http');throw x2;
+  }
+  return audioFrom(r);
+}
+function register(){
+  if(window.RM_FEEL&&window.RM_FEEL.addProvider){
+    window.RM_FEEL.addProvider({id:'voicelab',name:'VoiceLab',synth:synth,key:keyFn,
+      voices:{male:DEF,female:DEF}});
+    return true}
+  return false}
+register();
+var tries=0,iv=setInterval(function(){if(register()||++tries>20)clearInterval(iv)},500);
+/* সেটিংসে ছোট নোট: key না বসালেও VoiceLab চালু */
+function note(){
+  var list=document.getElementById('vp2List');
+  if(!list||document.getElementById('rmVlBuiltinNote'))return !!list;
+  var n=document.createElement('div');n.id='rmVlBuiltinNote';n.className='vp-note';
+  n.textContent='✔ VoiceLab built-in চালু আছে — key না বসালেও ভয়েস হবে। নিজের key বসালে সেটাই চলবে।';
+  list.parentNode.insertBefore(n,list.nextSibling);
+  return true}
+if(!note()){var n2=0,t2=setInterval(function(){if(note()||++n2>20)clearInterval(t2)},500)}
+window.RM_VOICELAB_BUILTIN={synth:synth,key:keyFn,endpoint:'https://voeicelab-ai.onrender.com/api/app/tts'};
+}catch(e){try{console.warn('[VoiceLab built-in]',e)}catch(_){}}
+})();
+/* ===== [VoiceLab built-in] END ===== */
+</script>
+
+<script>
+/* ===== [VoiceLab নাম লুকানো + provider দেখানো] START =====
+   বিল্ট-ইন ভয়েস স্থায়ী, তাই provider dropdown/তালিকায় তার নাম দেখানোর
+   দরকার নেই — নাম লুকানো, ভিতরে আগের মতোই চলবে (নিজের key বসালে সেটাও)।
+   আর ভয়েস তৈরির সময় কোন provider বানাচ্ছে সেটা বাটন/স্ট্যাটাসে দেখাবে:
+   Cartesia / ElevenLabs / Azure / বিল্ট-ইন ভয়েস। পুরোনো কোড অক্ষত। */
+(function(){
+try{
+var $id=function(i){return document.getElementById(i)};
+var NAMES={cartesia:'Cartesia',elevenlabs:'ElevenLabs',azure:'Azure',voicelab:'বিল্ট-ইন ভয়েস'};
+function generic(t){
+  return String(t||'')
+    .replace(/VoiceLab built-in/g,'বিল্ট-ইন ভয়েস')
+    .replace(/VoiceLab-এর/g,'বিল্ট-ইন ভয়েসের')
+    .replace(/VoiceLab-এ/g,'বিল্ট-ইন ভয়েসে')
+    .replace(/VoiceLab/g,'বিল্ট-ইন ভয়েস')
+    .replace(/voicelab/g,'বিল্ট-ইন ভয়েস');
+}
+function cfgList(){
+  try{var c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+    return Array.isArray(c.list)?c.list:[]}catch(e){return[]}
+}
+function cleanUI(){
+  /* ১) dropdown থেকে নাম সরানো (আগের ব্লক আবার বসালে observer আবার সরাবে) */
+  var prov=$id('vp2Prov');
+  if(prov){
+    var o=prov.querySelector('option[value="voicelab"]');
+    if(o)o.remove();
+    if(prov.value==='voicelab')prov.value='auto';
+  }
+  /* ২) বিল্ট-ইন নোট: নাম ছাড়া */
+  var note=$id('rmVlBuiltinNote');
+  if(note&&/VoiceLab/.test(note.textContent))
+    note.textContent='✔ বিল্ট-ইন ভয়েস চালু আছে — key না বসালেও ভয়েস হবে। নিজের key বসালে সেটাই চলবে।';
+  /* ৩) key চেনার লাইন: নাম ছাড়া */
+  var st=$id('vp2St');
+  if(st&&/VoiceLab/.test(st.textContent))st.textContent=generic(st.textContent);
+  /* ৪) provider তালিকা: বিল্ট-ইন কার্ড লুকানো, বাকিগুলো ঠিক নামে নতুন ক্রমে */
+  var list=$id('vp2List');
+  if(list){
+    var cards=list.querySelectorAll('.vp2-card'),entries=cfgList(),seen=0;
+    cards.forEach(function(card,i){
+      var en=entries[i];
+      if(en&&en.p==='voicelab'){
+        if(card.style.display!=='none')card.style.display='none';
+        card.querySelectorAll('b,label').forEach(function(el){
+          if(/VoiceLab/.test(el.textContent))el.textContent=generic(el.textContent)});
+        return}
+      if(card.style.display)card.style.display='';
+      seen++;
+      var b=card.querySelector('.vp2-hd b');
+      var want=(en&&NAMES[en.p])?seen+'. '+NAMES[en.p]:null;
+      if(b&&want&&b.textContent!==want)b.textContent=want;
+      else if(b&&/VoiceLab|undefined/.test(b.textContent))b.textContent=generic(b.textContent);
+    });
+  }
+  /* ৫) টোস্ট/স্ট্যাটাসে নাম এলে (ভুলের বার্তাসহ) সাধারণ নামে বদলানো */
+  ['toast','aus'].forEach(function(id){
+    var el=$id(id);
+    if(el&&/VoiceLab/.test(el.textContent))el.textContent=generic(el.textContent);
+  });
+}
+/* ---------- ভয়েস তৈরির সময় কোন provider বানাচ্ছে দেখানো ---------- */
+function providerOf(url){
+  var u=String((url&&url.url)||url||'');
+  if(u.indexOf('api.cartesia.ai')>=0)return 'cartesia';
+  if(u.indexOf('api.elevenlabs.io')>=0)return 'elevenlabs';
+  if(u.indexOf('.tts.speech.microsoft.com')>=0)return 'azure';
+  if(u.indexOf('voeicelab-ai.onrender.com')>=0)return 'voicelab';
+  return '';
+}
+function showProvider(p){
+  var name=NAMES[p];if(!name)return;
+  var btn=$id('aiVoiceBtn'),aus=$id('aus');
+  var generating=(btn&&btn.disabled)||
+    (aus&&/ভয়েস হচ্ছে|ভয়েস বানাচ্ছি|ভয়েস তৈরি হচ্ছে|পুরো ভয়েস|পুরো স্ক্রিপ্ট/.test(aus.textContent||''));
+  if(!generating)return; /* key যাচাই/প্রিভিউতে লেবেল বদলাবে না */
+  [btn,aus].forEach(function(el){
+    if(!el)return;
+    var t=String(el.textContent||'').trim();
+    if(!t)return;
+    t=t.replace(/\s*·\s*(Cartesia|ElevenLabs|Azure|VoiceLab|cartesia|elevenlabs|azure|voicelab|বিল্ট-ইন ভয়েস)\s*$/,'');
+    el.textContent=(el===aus?' ':'')+t+' · '+name;
+  });
+  window.__rmVoiceProviderNow=p;
+}
+var _fetch=window.fetch;
+if(typeof _fetch==='function'&&!window.__rmProvShowFetch){
+  window.__rmProvShowFetch=1;
+  window.fetch=function(url,opts){
+    try{var p=providerOf(url);if(p)showProvider(p)}catch(e){}
+    return _fetch.call(this,url,opts);
+  };
+}
+/* ---------- চালু রাখা: আগের ব্লকগুলো পরে বসালেও নাম লুকানো থাকবে ---------- */
+cleanUI();
+var tries=0,iv=setInterval(function(){cleanUI();if(++tries>30)clearInterval(iv)},500);
+try{
+  var mo=new MutationObserver(function(){cleanUI()});
+  ['vp2Prov','vp2List','vp2St','toast','aus'].forEach(function(id){
+    var el=$id(id);if(el)mo.observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  /* vp2Box পরে তৈরি হলে সেটাও ধরা */
+  var col=$id('voiceProvCol');
+  if(col)new MutationObserver(function(){
+    cleanUI();
+    ['vp2Prov','vp2List','vp2St'].forEach(function(id){
+      var el=$id(id);if(el&&!el.dataset.rmHideObs){el.dataset.rmHideObs='1';
+        mo.observe(el,{childList:true,characterData:true,subtree:true})}
+    });
+  }).observe(col,{childList:true,subtree:false});
+}catch(e){}
+window.RM_HIDE_VL_NAME={clean:cleanUI,showProvider:showProvider,names:NAMES};
+}catch(e){try{console.warn('[নাম লুকানো]',e)}catch(_){}}
+})();
+/* ===== [VoiceLab নাম লুকানো + provider দেখানো] END ===== */
+</script>
+<script>
+/* ===== [প্রোভাইডার অন/অফ] START =====
+   প্রতিটা ভয়েস provider আলাদা চালু/বন্ধ। বন্ধটা generation-এ বাদ (engines ফিল্টার)।
+   সংরক্ষণ: localStorage 'rm_vp_on'। কোনো key এখানে নেই। */
+(function(){
+"use strict";
+if(window.__rmVpOnOff)return; window.__rmVpOnOff=1;
+var $id=function(id){return document.getElementById(id)};
+var NAMES={voicelab:'🧠 AI ভয়েস (built-in)',cartesia:'Cartesia',elevenlabs:'ElevenLabs',azure:'Azure'};
+function onMap(){try{return JSON.parse(localStorage.getItem('rm_vp_on')||'{}')}catch(e){return{}}}
+function isOn(p){return onMap()[p]!==false}
+function setOn(p,v){var m=onMap();m[p]=!!v;try{localStorage.setItem('rm_vp_on',JSON.stringify(m))}catch(e){}}
+window.RM_VP_ON={isOn:isOn,setOn:setOn};
+function build(){
+  var col=$id('voiceProvCol');if(!col)return false;
+  if($id('vpOnOffBox'))return true;
+  var b=document.createElement('div');b.id='vpOnOffBox';
+  b.innerHTML='<div class="prov-title" style="margin-top:12px">🔌 কোন provider চালু থাকবে</div>'
+    +Object.keys(NAMES).map(function(p){
+      return '<label class="vp-lbl" style="display:flex;align-items:center;gap:8px">'
+        +'<input type="checkbox" data-vp-on="'+p+'" '+(isOn(p)?'checked':'')+'> '+NAMES[p]+'</label>';
+    }).join('');
+  col.appendChild(b);
+  b.querySelectorAll('[data-vp-on]').forEach(function(cb){
+    cb.addEventListener('change',function(){setOn(this.dataset.vpOn,this.checked)});
+  });
+  return true;
+}
+build();
+var tries=0;var iv=setInterval(function(){if(build()||++tries>40)clearInterval(iv)},500);
+})();
+/* ===== [প্রোভাইডার অন/অফ] END ===== */
+</script>
+
+<script>
+/* ===== [বিল্ট-ইন সংযোগ ফিক্স] START =====
+   "বিল্ট-ইন ভয়েসে সংযোগ হয়নি" কমাতে: সার্ভার ঘুম থেকে উঠতে দেরি/502-503
+   হলে অপেক্ষা করে আবার চেষ্টা; CORS preflight আটকালে simple request;
+   key-ছাড়া ঠিকানা সার্ভারে না থাকলে এই সেশনে ১০ মিনিট বিল্ট-ইন বাদ,
+   যাতে অন্য চালু provider দিয়ে ভয়েস হয়ে যায়। কোনো key এখানে নেই —
+   নিজের key থাকলে আগের পথই চলবে। পুরোনো কোড অক্ষত। */
+(function(){
+try{
+if(window.RM_VL_CONN_FIX)return;
+var DEF=(window.RM_VOICELAB&&window.RM_VOICELAB.DEF)||'vp_bn_1794905577684_a81f8b';
+var URL='https://voeicelab-ai.onrender.com/api/app/tts';
+var DOWN_KEY='rm_vl_builtin_down_until';
+function downUntil(){try{return +sessionStorage.getItem(DOWN_KEY)||0}catch(e){return 0}}
+function markDown(){try{sessionStorage.setItem(DOWN_KEY,String(Date.now()+10*60*1000))}catch(e){}}
+function clearDown(){try{sessionStorage.removeItem(DOWN_KEY)}catch(e){}}
+function realKey(en){
+  var k=en&&en.key?String(en.key).trim():'';
+  if(k&&k!=='__builtin__')return k;
+  try{k=(localStorage.getItem('rm_vp_voicelab_key')||'').trim()}catch(e){k=''}
+  return k||'';
+}
+function listHasVL(){
+  try{var c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+    return (c.list||[]).some(function(en){return en.p==='voicelab'&&(en.key||'').trim()});
+  }catch(e){return false}}
+function keyFn(){
+  if(listHasVL())return '';
+  if(realKey(null))return realKey(null);
+  if(downUntil()>Date.now())return ''; /* ঠিকানা নেই জানা: এই সেশনে বাদ */
+  return '__builtin__';
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function post(body,simple){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var tm=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},180000):0;
+  try{
+    return await fetch(URL,{method:'POST',
+      headers:simple?{'Content-Type':'text/plain;charset=UTF-8'}
+                     :{'Content-Type':'application/json','Accept':'audio/mpeg,audio/wav,audio/*,application/json'},
+      body:body,signal:ctl?ctl.signal:undefined});
+  }finally{if(tm)clearTimeout(tm)}
+}
+async function audioFrom(r){
+  var ct=(r.headers.get('content-type')||'').toLowerCase();
+  if(ct.indexOf('application/json')<0)return r.arrayBuffer();
+  var j=await r.json();
+  var url=j.audioUrl||j.audio_url||j.url||j.mp3Url||j.wavUrl||
+    (j.result&&(j.result.wavUrl||j.result.mp3Url||j.result.audioUrl));
+  if(url){var a=await fetch(url);if(!a.ok)throw new Error('বিল্ট-ইন ভয়েসের অডিও আনা যায়নি');return a.arrayBuffer()}
+  var b64=j.audio||j.audioBase64||j.base64;
+  if(b64){var bin=atob(String(b64).replace(/^data:[^,]+,/,'')),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+  throw new Error('বিল্ট-ইন ভয়েসের উত্তর বোঝা যায়নি');
+}
+async function synth(text,vid,tune,en){
+  var k=realKey(en);
+  if(k){ /* নিজের key: আগের পথ হুবহু */
+    if(window.RM_VOICELAB&&window.RM_VOICELAB.synth)
+      return window.RM_VOICELAB.synth(text,vid,tune,{key:k});
+    var e0=new Error('বিল্ট-ইন ভয়েস provider পাওয়া যায়নি');e0.code='http';throw e0;
+  }
+  var body=JSON.stringify({text:text,language:'bn',voice_id:vid||DEF,characterVoiceId:vid||DEF,
+    speed:tune&&tune.req?+Math.max(.6,Math.min(1.5,tune.req)).toFixed(2):1});
+  var lastErr=null;
+  for(var attempt=0;attempt<3;attempt++){
+    var r=null;
+    try{r=await post(body,false)}
+    catch(e){ /* নেট/CORS: simple request দিয়ে একবার */
+      try{r=await post(body,true)}catch(e2){lastErr=e2}
+    }
+    if(r){
+      if(r.ok){clearDown();return audioFrom(r)}
+      if(r.status===404||r.status===403){
+        markDown();
+        var x=new Error('বিল্ট-ইন ভয়েসের সার্ভার-ঠিকানা এখনো চালু হয়নি — অন্য চালু provider দিয়ে চেষ্টা হচ্ছে, নয়তো সেটিংসে নিজের key বসান');
+        x.code='net';throw x;
+      }
+      if(r.status===429){
+        var x2=new Error('বিল্ট-ইন ভয়েসের সীমা শেষ, একটু পরে আবার চাপুন');x2.code='rate';throw x2;
+      }
+      if(r.status===502||r.status===503||r.status===504){
+        lastErr=new Error('সার্ভার জাগছে ('+r.status+')');
+      }else{
+        var d='';try{d=(await r.text()).slice(0,140)}catch(_){}
+        var x3=new Error('বিল্ট-ইন ভয়েস তৈরি হয়নি ('+r.status+')'+(d?' — '+d:''));x3.code='http';throw x3;
+      }
+    }
+    if(attempt<2)await sleep(4000*(attempt+1)); /* Render ঘুম থেকে ওঠার সময় */
+  }
+  var xe=new Error('বিল্ট-ইন ভয়েসে সংযোগ হয়নি — সার্ভার সাড়া দিচ্ছে না, অন্য চালু provider দিয়ে চেষ্টা হচ্ছে');
+  xe.code='net';throw xe;
+}
+function register(){
+  if(window.RM_FEEL&&window.RM_FEEL.addProvider){
+    window.RM_FEEL.addProvider({id:'voicelab',name:'বিল্ট-ইন ভয়েস',synth:synth,key:keyFn,
+      voices:{male:DEF,female:DEF}});
+    return true}
+  return false}
+register();
+var tries=0,iv=setInterval(function(){if(register()||++tries>20)clearInterval(iv)},500);
+/* নোটের লেখা সত্যি অবস্থা অনুযায়ী */
+function note(){
+  var n=document.getElementById('rmVlBuiltinNote');if(!n)return false;
+  n.textContent='✔ বিল্ট-ইন ভয়েস চালু আছে — সার্ভারের ঠিকানা সাড়া না দিলে অন্য চালু provider দিয়ে হবে। নিজের key বসালে সেটাই চলবে।';
+  return true}
+if(!note()){var n2=0,t2=setInterval(function(){if(note()||++n2>20)clearInterval(t2)},500)}
+window.RM_VL_CONN_FIX={synth:synth,key:keyFn,reset:clearDown,endpoint:URL};
+}catch(e){try{console.warn('[বিল্ট-ইন সংযোগ ফিক্স]',e)}catch(_){}}
+})();
+/* ===== [বিল্ট-ইন সংযোগ ফিক্স] END ===== */
+</script>
+
+<script>
+/* ===== [বিল্ট-ইন লম্বা-স্ক্রিপ্ট ফিক্স] START =====
+   সার্ভারের key-ছাড়া ঠিকানা একবারে সর্বোচ্চ ৫০০ অক্ষর নেয়, কিন্তু পুরো
+   স্ক্রিপ্টের ভয়েস একবারে তার চেয়ে অনেক লম্বা লেখা পাঠায় — ফোনে তখন
+   "সংযোগ হয়নি" ধরনের বার্তা আসত। এই ব্লক লেখাকে বাক্য ধরে ছোট ছোট
+   অংশে (<=৪২০ অক্ষর) ভাগ করে একে একে আনে, প্রতিটি MP3 ডিকোড করে
+   একটানা একটা WAV বানিয়ে ফেরত দেয় (ডাকার জায়গা আগের মতোই
+   ArrayBuffer ডিকোড করে)। চালু হওয়ার আগের পুরোনো down-mark মুছে
+   দেওয়া হয়। নিজের key থাকলে আগের পথই চলবে। পুরোনো কোড অক্ষত,
+   কোনো key এখানে নেই। */
+(function(){
+try{
+if(window.RM_VL_CHUNK_FIX)return;
+var DEF=(window.RM_VOICELAB&&window.RM_VOICELAB.DEF)||'vp_bn_1794905577684_a81f8b';
+var URL='https://voeicelab-ai.onrender.com/api/app/tts';
+var DOWN_KEY='rm_vl_builtin_down_until_v2';
+try{sessionStorage.removeItem('rm_vl_builtin_down_until')}catch(e){}
+function downUntil(){try{return +sessionStorage.getItem(DOWN_KEY)||0}catch(e){return 0}}
+function markDown(){try{sessionStorage.setItem(DOWN_KEY,String(Date.now()+2*60*1000))}catch(e){}}
+function clearDown(){try{sessionStorage.removeItem(DOWN_KEY);sessionStorage.removeItem('rm_vl_builtin_down_until')}catch(e){}}
+function realKey(en){
+  var k=en&&en.key?String(en.key).trim():'';
+  if(k&&k!=='__builtin__')return k;
+  try{k=(localStorage.getItem('rm_vp_voicelab_key')||'').trim()}catch(e){k=''}
+  return k||'';
+}
+function listHasVL(){
+  try{var c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+    return (c.list||[]).some(function(en){return en.p==='voicelab'&&(en.key||'').trim()});
+  }catch(e){return false}}
+function keyFn(){
+  if(listHasVL())return '';
+  if(realKey(null))return realKey(null);
+  if(downUntil()>Date.now())return '';
+  return '__builtin__';
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function chunkText(text,max){
+  max=max||420;
+  var t=String(text||'').replace(/\s+/g,' ').trim();
+  if(!t)return [];
+  if(t.length<=max)return [t];
+  var parts=t.match(/[^।.!?\n]+[।.!?]+["'”’)]*\s*|[^।.!?\n]+$/g)||[t];
+  var out=[],cur='';
+  function pushCur(){if(cur.trim())out.push(cur.trim());cur=''}
+  function addLong(piece){
+    piece=piece.trim();
+    while(piece.length>max){
+      var cut=piece.lastIndexOf(' ',max);
+      if(cut<max*0.4)cut=piece.lastIndexOf(',',max);
+      if(cut<max*0.4)cut=max;
+      out.push(piece.slice(0,cut).trim());
+      piece=piece.slice(cut).trim();
+    }
+    if(piece)cur=piece;
+  }
+  parts.forEach(function(part){
+    part=part.trim();if(!part)return;
+    if(part.length>max){pushCur();addLong(part);return}
+    if(cur&&cur.length+1+part.length>max)pushCur();
+    cur=cur?cur+' '+part:part;
+  });
+  pushCur();
+  return out.filter(Boolean);
+}
+var hits=[];
+async function pace(){
+  var now=Date.now();
+  hits=hits.filter(function(t){return now-t<60000});
+  if(hits.length>=9){
+    var wait=60000-(now-hits[0])+500;
+    if(wait>0)await sleep(wait);
+    now=Date.now();hits=hits.filter(function(t){return now-t<60000});
+  }
+  hits.push(Date.now());
+}
+async function post(body,simple){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var tm=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},180000):0;
+  try{
+    return await fetch(URL,{method:'POST',
+      headers:simple?{'Content-Type':'text/plain;charset=UTF-8'}
+                     :{'Content-Type':'application/json','Accept':'audio/mpeg,audio/wav,audio/*,application/json'},
+      body:body,signal:ctl?ctl.signal:undefined});
+  }finally{if(tm)clearTimeout(tm)}
+}
+async function audioFrom(r){
+  var ct=(r.headers.get('content-type')||'').toLowerCase();
+  if(ct.indexOf('application/json')<0)return r.arrayBuffer();
+  var j=await r.json();
+  var url=j.audioUrl||j.audio_url||j.url||j.mp3Url||j.wavUrl||
+    (j.result&&(j.result.wavUrl||j.result.mp3Url||j.result.audioUrl));
+  if(url){var a=await fetch(url);if(!a.ok)throw new Error('বিল্ট-ইন ভয়েসের অডিও আনা যায়নি');return a.arrayBuffer()}
+  var b64=j.audio||j.audioBase64||j.base64;
+  if(b64){var bin=atob(String(b64).replace(/^data:[^,]+,/,'')),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+  throw new Error('বিল্ট-ইন ভয়েসের উত্তর বোঝা যায়নি');
+}
+async function fetchChunk(text,vid,tune,depth){
+  var body=JSON.stringify({text:text,language:'bn',voice_id:vid||DEF,characterVoiceId:vid||DEF,
+    speed:tune&&tune.req?+Math.max(.6,Math.min(1.5,tune.req)).toFixed(2):1});
+  var lastErr=null;
+  for(var attempt=0;attempt<4;attempt++){
+    var r=null;
+    await pace();
+    try{r=await post(body,false)}
+    catch(e){
+      try{r=await post(body,true)}catch(e2){lastErr=e2}
+    }
+    if(r){
+      if(r.ok){clearDown();return audioFrom(r)}
+      if(r.status===400&&text.length>120&&(depth||0)<3){
+        var half=chunkText(text,Math.max(120,Math.floor(text.length/2)));
+        if(half.length>1){
+          var bufs=[];
+          for(var i=0;i<half.length;i++)bufs.push(await fetchChunk(half[i],vid,tune,(depth||0)+1));
+          return joinAudio(bufs);
+        }
+      }
+      if(r.status===404||r.status===403){
+        markDown();
+        var x=new Error('বিল্ট-ইন ভয়েসে এখন সংযোগ হচ্ছে না — অন্য চালু provider দিয়ে চেষ্টা হচ্ছে');
+        x.code='net';throw x;
+      }
+      if(r.status===429){
+        if(attempt<3){await sleep(15000*(attempt+1));continue}
+        var x2=new Error('বিল্ট-ইন ভয়েসের সীমা শেষ, একটু পরে আবার চাপুন');x2.code='rate';throw x2;
+      }
+      if(r.status===502||r.status===503||r.status===504){
+        lastErr=new Error('সার্ভার জাগছে ('+r.status+')');
+      }else{
+        var d='';try{d=(await r.text()).slice(0,140)}catch(_){}
+        var x3=new Error('বিল্ট-ইন ভয়েস তৈরি হয়নি ('+r.status+')'+(d?' — '+d:''));x3.code='http';throw x3;
+      }
+    }
+    if(attempt<3)await sleep(4000*(attempt+1));
+  }
+  var xe=new Error('বিল্ট-ইন ভয়েসে সংযোগ হয়নি — সার্ভার সাড়া দিচ্ছে না, অন্য চালু provider দিয়ে চেষ্টা হচ্ছে');
+  xe.code='net';throw xe;
+}
+async function joinAudio(rawBufs){
+  var OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var ctx=OAC?new OAC(1,1,44100):new AC();
+  var bufs=[];
+  for(var i=0;i<rawBufs.length;i++)bufs.push(await ctx.decodeAudioData(rawBufs[i].slice(0)));
+  if(ctx.close&&!OAC){try{ctx.close()}catch(e){}}
+  var sr=bufs[0].sampleRate,gap=Math.round(sr*0.12),total=0;
+  bufs.forEach(function(b,i){total+=b.length+(i?gap:0)});
+  var mix=new Float32Array(total),q=0;
+  bufs.forEach(function(b,i){
+    if(i)q+=gap;
+    var ch0=b.getChannelData(0),ch1=b.numberOfChannels>1?b.getChannelData(1):ch0;
+    for(var j=0;j<b.length;j++)mix[q+j]=(ch0[j]+ch1[j])/2;
+    q+=b.length;
+  });
+  var wb=new ArrayBuffer(44+mix.length*2),v=new DataView(wb);
+  function w(o,t){for(var i2=0;i2<t.length;i2++)v.setUint8(o+i2,t.charCodeAt(i2))}
+  w(0,'RIFF');v.setUint32(4,36+mix.length*2,true);w(8,'WAVE');w(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);
+  v.setUint16(34,16,true);w(36,'data');v.setUint32(40,mix.length*2,true);
+  for(var k=0,o=44;k<mix.length;k++,o+=2){
+    var x=Math.max(-1,Math.min(1,mix[k]));
+    v.setInt16(o,x<0?x*0x8000:x*0x7fff,true);
+  }
+  return wb;
+}
+async function synth(text,vid,tune,en){
+  var k=realKey(en);
+  if(k){
+    if(window.RM_VOICELAB&&window.RM_VOICELAB.synth)
+      return window.RM_VOICELAB.synth(text,vid,tune,{key:k});
+    var e0=new Error('বিল্ট-ইন ভয়েস provider পাওয়া যায়নি');e0.code='http';throw e0;
+  }
+  var chunks=chunkText(text,240); /* ছোট অংশ: সার্ভার ধীর, একবারে বড় লেখায় সময়/সংযোগ ঝুঁকি */
+  if(!chunks.length)throw new Error('ভয়েসের লেখা খালি');
+  if(chunks.length===1)return fetchChunk(chunks[0],vid,tune,0);
+  var raw=new Array(chunks.length),next=0;
+  async function worker(){
+    while(next<chunks.length){var i=next++;raw[i]=await fetchChunk(chunks[i],vid,tune,0)}
+  }
+  await Promise.all([worker(),worker(),worker()]); /* ৩টা একসাথে: মোট অপেক্ষা কম */
+  return joinAudio(raw);
+}
+function register(){
+  if(window.RM_FEEL&&window.RM_FEEL.addProvider){
+    window.RM_FEEL.addProvider({id:'voicelab',name:'বিল্ট-ইন ভয়েস',synth:synth,key:keyFn,
+      voices:{male:DEF,female:DEF}});
+    return true}
+  return false}
+register();
+var tries=0,iv=setInterval(function(){if(register()||++tries>20)clearInterval(iv)},500);
+window.RM_VL_CHUNK_FIX={synth:synth,key:keyFn,reset:clearDown,chunkText:chunkText,joinAudio:joinAudio,endpoint:URL};
+}catch(e){try{console.warn('[বিল্ট-ইন লম্বা-স্ক্রিপ্ট ফিক্স]',e)}catch(_){}}
+})();
+/* ===== [বিল্ট-ইন লম্বা-স্ক্রিপ্ট ফিক্স] END ===== */
+</script>
+<script>
+/* ===== [বিল্ট-ইন নিজের-key ফিক্স] START =====
+   ফোনে নিজের key সেভ থাকলে আগের chunk ব্লক পুরোনো RM_VOICELAB.synth-এ
+   পাঠিয়ে দিত — একবারে পুরো লেখা, fallback নেই — তাই ফোনে
+   "বিল্ট-ইন ভয়েসে সংযোগ হয়নি, ইন্টারনেট দেখুন" আসত, অথচ key-ছাড়া
+   ব্রাউজার টেস্ট পাস করত। এই ব্লক সবার শেষে register হয় (addProvider
+   একই id-তে আগেরটা বদলে দেয়), তাই এটাই চলবে:
+   ১) নিজের key থাকলেও লেখা <=২৪০ অক্ষরের অংশে ভাগ, ৩টা একসাথে,
+      ডিকোড করে একটানা WAV।
+   ২) নিজের key-এর পথে নেট/CORS/401/403/404/429/5xx যেকোনো ব্যর্থতায়
+      key-ছাড়া /api/app/tts chunked পথে fallback — গলা হবেই।
+   পুরোনো কোড অক্ষত, কোনো key এখানে নেই। */
+(function(){
+try{
+if(window.RM_VL_OWNKEY_FIX)return;
+var DEF=(window.RM_VOICELAB&&window.RM_VOICELAB.DEF)||'vp_bn_1794905577684_a81f8b';
+var APP_URL='https://voeicelab-ai.onrender.com/api/app/tts';
+var V1_URL='https://voeicelab-ai.onrender.com/api/v1/tts';
+var chunkText=(window.RM_VL_CHUNK_FIX&&window.RM_VL_CHUNK_FIX.chunkText)||function(t,max){
+  max=max||240;var s=String(t||'').replace(/\s+/g,' ').trim(),out=[];
+  while(s.length>max){var c=s.lastIndexOf(' ',max);if(c<max*0.4)c=max;out.push(s.slice(0,c).trim());s=s.slice(c).trim()}
+  if(s)out.push(s);return out};
+var joinAudio=(window.RM_VL_CHUNK_FIX&&window.RM_VL_CHUNK_FIX.joinAudio)||null;
+function realKey(en){
+  var k=en&&en.key?String(en.key).trim():'';
+  if(k&&k!=='__builtin__')return k;
+  try{k=(localStorage.getItem('rm_vp_voicelab_key')||'').trim()}catch(e){k=''}
+  if(k)return k;
+  try{var c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+    var hit=(c.list||[]).filter(function(x){return x.p==='voicelab'&&(x.key||'').trim()})[0];
+    if(hit)return String(hit.key).trim();
+  }catch(e){}
+  return '';
+}
+function listHasVL(){
+  try{var c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+    return (c.list||[]).some(function(en){return en.p==='voicelab'&&(en.key||'').trim()});
+  }catch(e){return false}}
+function keyFn(){
+  if(listHasVL())return '';
+  var k=realKey(null);
+  return k||'__builtin__';
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var hits=[];
+async function pace(){
+  var now=Date.now();
+  hits=hits.filter(function(t){return now-t<60000});
+  if(hits.length>=9){
+    var wait=60000-(now-hits[0])+500;
+    if(wait>0)await sleep(wait);
+    now=Date.now();hits=hits.filter(function(t){return now-t<60000});
+  }
+  hits.push(Date.now());
+}
+async function post(url,headers,body){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var tm=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},180000):0;
+  try{
+    return await fetch(url,{method:'POST',headers:headers,body:body,
+      signal:ctl?ctl.signal:undefined});
+  }finally{if(tm)clearTimeout(tm)}
+}
+async function audioFrom(r){
+  var ct=(r.headers.get('content-type')||'').toLowerCase();
+  if(ct.indexOf('application/json')<0)return r.arrayBuffer();
+  var j=await r.json();
+  var url=j.audioUrl||j.audio_url||j.url||j.mp3Url||j.wavUrl||
+    (j.result&&(j.result.wavUrl||j.result.mp3Url||j.result.audioUrl));
+  if(url){var a=await fetch(url);if(!a.ok)throw new Error('বিল্ট-ইন ভয়েসের অডিও আনা যায়নি');return a.arrayBuffer()}
+  var b64=j.audio||j.audioBase64||j.base64;
+  if(b64){var bin=atob(String(b64).replace(/^data:[^,]+,/,'')),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+  throw new Error('বিল্ট-ইন ভয়েসের উত্তর বোঝা যায়নি');
+}
+function bodyOf(text,vid,tune){
+  return JSON.stringify({text:text,language:'bn',voice_id:vid||DEF,characterVoiceId:vid||DEF,
+    speed:tune&&tune.req?+Math.max(.6,Math.min(1.5,tune.req)).toFixed(2):1});
+}
+async function fetchOwn(text,vid,tune,k){
+  var r=await post(V1_URL,{'x-api-key':k,'Content-Type':'application/json',
+    'Accept':'audio/mpeg,audio/wav,audio/*,application/json'},bodyOf(text,vid,tune));
+  if(!r.ok){var d='';try{d=(await r.text()).slice(0,140)}catch(_){}
+    var x=new Error('নিজের key-তে ভয়েস হয়নি ('+r.status+')'+(d?' — '+d:''));
+    x.code=(r.status===401||r.status===403)?'auth':(r.status===429?'rate':'http');
+    x.status=r.status;throw x}
+  return audioFrom(r);
+}
+async function fetchApp(text,vid,tune,depth){
+  var body=bodyOf(text,vid,tune),lastErr=null;
+  for(var attempt=0;attempt<4;attempt++){
+    var r=null;
+    await pace();
+    try{r=await post(APP_URL,{'Content-Type':'application/json',
+      'Accept':'audio/mpeg,audio/wav,audio/*,application/json'},body)}
+    catch(e){
+      try{r=await post(APP_URL,{'Content-Type':'text/plain;charset=UTF-8'},body)}
+      catch(e2){lastErr=e2}
+    }
+    if(r){
+      if(r.ok)return audioFrom(r);
+      if(r.status===400&&text.length>120&&(depth||0)<3){
+        var half=chunkText(text,Math.max(120,Math.floor(text.length/2)));
+        if(half.length>1){
+          var bufs=[];
+          for(var i=0;i<half.length;i++)bufs.push(await fetchApp(half[i],vid,tune,(depth||0)+1));
+          return joinAudio?joinAudio(bufs):bufs[0];
+        }
+      }
+      if(r.status===429){
+        if(attempt<3){await sleep(15000*(attempt+1));continue}
+        var x2=new Error('বিল্ট-ইন ভয়েসের সীমা শেষ, একটু পরে আবার চাপুন');x2.code='rate';throw x2;
+      }
+      if(r.status===502||r.status===503||r.status===504){
+        lastErr=new Error('সার্ভার জাগছে ('+r.status+')');
+      }else{
+        var d='';try{d=(await r.text()).slice(0,140)}catch(_){}
+        var x3=new Error('বিল্ট-ইন ভয়েস তৈরি হয়নি ('+r.status+')'+(d?' — '+d:''));
+        x3.code='http';x3.status=r.status;throw x3;
+      }
+    }
+    if(attempt<3)await sleep(4000*(attempt+1));
+  }
+  var xe=new Error('বিল্ট-ইন ভয়েসে সংযোগ হয়নি — সার্ভার সাড়া দিচ্ছে না, অন্য চালু provider দিয়ে চেষ্টা হচ্ছে');
+  xe.code='net';throw xe;
+}
+async function runChunks(chunks,fn){
+  if(chunks.length===1)return fn(chunks[0]);
+  var raw=new Array(chunks.length),next=0;
+  async function worker(){
+    while(next<chunks.length){var i=next++;raw[i]=await fn(chunks[i])}
+  }
+  await Promise.all([worker(),worker(),worker()]);
+  return joinAudio?raw&&joinAudio(raw):raw[0];
+}
+async function synth(text,vid,tune,en){
+  var chunks=chunkText(text,240);
+  if(!chunks.length)throw new Error('ভয়েসের লেখা খালি');
+  var k=realKey(en);
+  if(k){
+    try{
+      return await runChunks(chunks,function(c){return fetchOwn(c,vid,tune,k)});
+    }catch(e){
+      try{console.warn('[বিল্ট-ইন] নিজের key-তে হয়নি, key-ছাড়া পথে যাচ্ছি',e&&e.message)}catch(_){}
+      /* নেট/CORS/401/403/404/429/5xx — সব ব্যর্থতাতেই key-ছাড়া fallback */
+    }
+  }
+  return runChunks(chunks,function(c){return fetchApp(c,vid,tune,0)});
+}
+function register(){
+  if(window.RM_FEEL&&window.RM_FEEL.addProvider){
+    window.RM_FEEL.addProvider({id:'voicelab',name:'বিল্ট-ইন ভয়েস',synth:synth,key:keyFn,
+      voices:{male:DEF,female:DEF}});
+    return true}
+  return false}
+register();
+/* দেরিতে register হওয়া পুরোনো ব্লক যেন এটাকে ঢেকে না দেয় */
+var tries=0,iv=setInterval(function(){register();if(++tries>20)clearInterval(iv)},500);
+if(window.RM_VOICELAB&&!window.RM_VOICELAB.synthOrig){
+  window.RM_VOICELAB.synthOrig=window.RM_VOICELAB.synth;
+  window.RM_VOICELAB.synth=synth;
+}
+window.RM_VL_OWNKEY_FIX={synth:synth,key:keyFn,endpoint:APP_URL};
+}catch(e){try{console.warn('[বিল্ট-ইন নিজের-key ফিক্স]',e)}catch(_){}}
+})();
+/* ===== [বিল্ট-ইন নিজের-key ফিক্স] END ===== */
+</script>
+<script>
+/* ===== [বিল্ট-ইন গতি ফিক্স] START =====
+   কারণ (2026-12-15 মেপে দেখা): গলা বাইরের ফ্রি সার্ভিসের লাইনে বানানো হয়,
+   একটা করে নেয়। আগের ব্লক ৩টা অংশ একসাথে পাঠাত — লাইন জট পাকিয়ে
+   ৩টাই ২৭০ সেকেন্ডে ভেঙে গেছে, আবার চেষ্টায় আরও দেরি।
+   এই ব্লক সবার শেষে register হয় (addProvider একই id-তে আগেরটা বদলে দেয়):
+   ১) অংশ একটা করে (sequential), <=২৪০ অক্ষর, WAV জোড়া আগের মতোই।
+   ২) প্রতি অংশে ৩০০ সেকেন্ড সীমা; timeout হলে ছোট অংশে মাত্র একবার আবার।
+   ৩) নিজের key ব্যর্থ হলে key-ছাড়া fallback আগের মতোই।
+   ৪) অগ্রগতি: বোতামে "অংশ ১/৫" দেখায়।
+   পুরোনো কোড অক্ষত, কোনো key এখানে নেই। */
+(function(){
+try{
+if(window.RM_VL_SPEED_FIX)return;
+var DEF=(window.RM_VOICELAB&&window.RM_VOICELAB.DEF)||'vp_bn_1794905577684_a81f8b';
+var APP_URL='https://voeicelab-ai.onrender.com/api/app/tts';
+var V1_URL='https://voeicelab-ai.onrender.com/api/v1/tts';
+var TIMEOUT=300000;
+var chunkText=(window.RM_VL_CHUNK_FIX&&window.RM_VL_CHUNK_FIX.chunkText)||function(t,max){
+  max=max||240;var s=String(t||'').replace(/\s+/g,' ').trim(),out=[];
+  while(s.length>max){var c=s.lastIndexOf(' ',max);if(c<max*0.4)c=max;out.push(s.slice(0,c).trim());s=s.slice(c).trim()}
+  if(s)out.push(s);return out};
+var joinAudio=(window.RM_VL_CHUNK_FIX&&window.RM_VL_CHUNK_FIX.joinAudio)||null;
+function realKey(en){
+  var k=en&&en.key?String(en.key).trim():'';
+  if(k&&k!=='__builtin__')return k;
+  try{k=(localStorage.getItem('rm_vp_voicelab_key')||'').trim()}catch(e){k=''}
+  if(k)return k;
+  try{var c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+    var hit=(c.list||[]).filter(function(x){return x.p==='voicelab'&&(x.key||'').trim()})[0];
+    if(hit)return String(hit.key).trim();
+  }catch(e){}
+  return '';
+}
+function listHasVL(){
+  try{var c=JSON.parse(localStorage.getItem('rm_vp2')||'{}');
+    return (c.list||[]).some(function(en){return en.p==='voicelab'&&(en.key||'').trim()});
+  }catch(e){return false}}
+function keyFn(){
+  if(listHasVL())return '';
+  var k=realKey(null);
+  return k||'__builtin__';
+}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function progress(i,n){
+  try{
+    var t='⏳ বিল্ট-ইন ভয়েস · অংশ '+(i+1)+'/'+n+'…';
+    var btn=document.getElementById('aiVoiceBtn');
+    if(btn&&btn.disabled)btn.textContent=t;
+    var aus=document.getElementById('aus');
+    if(aus)aus.textContent=' '+t;
+  }catch(e){}
+}
+var hits=[];
+async function pace(){
+  var now=Date.now();
+  hits=hits.filter(function(t){return now-t<60000});
+  if(hits.length>=9){
+    var wait=60000-(now-hits[0])+500;
+    if(wait>0)await sleep(wait);
+    now=Date.now();hits=hits.filter(function(t){return now-t<60000});
+  }
+  hits.push(Date.now());
+}
+async function post(url,headers,body){
+  var ctl=('AbortController' in window)?new AbortController():null;
+  var tm=ctl?setTimeout(function(){try{ctl.abort()}catch(e){}},TIMEOUT):0;
+  try{
+    return await fetch(url,{method:'POST',headers:headers,body:body,
+      signal:ctl?ctl.signal:undefined});
+  }finally{if(tm)clearTimeout(tm)}
+}
+async function audioFrom(r){
+  var ct=(r.headers.get('content-type')||'').toLowerCase();
+  if(ct.indexOf('application/json')<0)return r.arrayBuffer();
+  var j=await r.json();
+  var url=j.audioUrl||j.audio_url||j.url||j.mp3Url||j.wavUrl||
+    (j.result&&(j.result.wavUrl||j.result.mp3Url||j.result.audioUrl));
+  if(url){var a=await fetch(url);if(!a.ok)throw new Error('বিল্ট-ইন ভয়েসের অডিও আনা যায়নি');return a.arrayBuffer()}
+  var b64=j.audio||j.audioBase64||j.base64;
+  if(b64){var bin=atob(String(b64).replace(/^data:[^,]+,/,'')),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+  throw new Error('বিল্ট-ইন ভয়েসের উত্তর বোঝা যায়নি');
+}
+function bodyOf(text,vid,tune){
+  return JSON.stringify({text:text,language:'bn',voice_id:vid||DEF,characterVoiceId:vid||DEF,
+    speed:tune&&tune.req?+Math.max(.6,Math.min(1.5,tune.req)).toFixed(2):1});
+}
+function isAbort(e){return e&&(e.name==='AbortError'||/abort/i.test(String(e.message||e)))}
+async function fetchOwn(text,vid,tune,k){
+  var r=await post(V1_URL,{'x-api-key':k,'Content-Type':'application/json',
+    'Accept':'audio/mpeg,audio/wav,audio/*,application/json'},bodyOf(text,vid,tune));
+  if(!r.ok){var d='';try{d=(await r.text()).slice(0,140)}catch(_){}
+    var x=new Error('নিজের key-তে ভয়েস হয়নি ('+r.status+')'+(d?' — '+d:''));
+    x.code=(r.status===401||r.status===403)?'auth':(r.status===429?'rate':'http');
+    x.status=r.status;throw x}
+  return audioFrom(r);
+}
+async function fetchApp(text,vid,tune,depth){
+  var body=bodyOf(text,vid,tune),lastErr=null;
+  /* আগের মতো ৪ বার নয়: লাইনে জট এড়াতে সর্বোচ্চ ২ বার, timeout-এ ছোট অংশে ১ বার */
+  for(var attempt=0;attempt<2;attempt++){
+    var r=null;
+    await pace();
+    try{r=await post(APP_URL,{'Content-Type':'application/json',
+      'Accept':'audio/mpeg,audio/wav,audio/*,application/json'},body)}
+    catch(e){
+      if(isAbort(e)&&(depth||0)<1&&text.length>120){
+        var halfT=chunkText(text,Math.max(120,Math.floor(text.length/2)));
+        if(halfT.length>1){
+          var bufsT=[];
+          for(var ti=0;ti<halfT.length;ti++)bufsT.push(await fetchApp(halfT[ti],vid,tune,(depth||0)+1));
+          return joinAudio?joinAudio(bufsT):bufsT[0];
+        }
+      }
+      try{r=await post(APP_URL,{'Content-Type':'text/plain;charset=UTF-8'},body)}
+      catch(e2){lastErr=e2}
+    }
+    if(r){
+      if(r.ok)return audioFrom(r);
+      if(r.status===400&&text.length>120&&(depth||0)<3){
+        var half=chunkText(text,Math.max(120,Math.floor(text.length/2)));
+        if(half.length>1){
+          var bufs=[];
+          for(var i=0;i<half.length;i++)bufs.push(await fetchApp(half[i],vid,tune,(depth||0)+1));
+          return joinAudio?joinAudio(bufs):bufs[0];
+        }
+      }
+      if(r.status===429){
+        if(attempt<1){await sleep(20000);continue}
+        var x2=new Error('বিল্ট-ইন ভয়েসের সীমা শেষ, একটু পরে আবার চাপুন');x2.code='rate';throw x2;
+      }
+      if(r.status===502||r.status===503||r.status===504){
+        lastErr=new Error('সার্ভার জাগছে ('+r.status+')');
+      }else{
+        var d='';try{d=(await r.text()).slice(0,140)}catch(_){}
+        var x3=new Error('বিল্ট-ইন ভয়েস তৈরি হয়নি ('+r.status+')'+(d?' — '+d:''));
+        x3.code='http';x3.status=r.status;throw x3;
+      }
+    }
+    if(attempt<1)await sleep(6000);
+  }
+  var xe=new Error('বিল্ট-ইন ভয়েসে সংযোগ হয়নি — সার্ভার সাড়া দিচ্ছে না, অন্য চালু provider দিয়ে চেষ্টা হচ্ছে');
+  xe.code='net';throw xe;
+}
+async function runChunks(chunks,fn){
+  /* একটা করে: ফ্রি সার্ভিসের লাইন একটা করে নেয়, একসাথে পাঠালে ভেঙে যায় */
+  if(chunks.length===1){progress(0,1);return fn(chunks[0])}
+  var raw=[];
+  for(var i=0;i<chunks.length;i++){
+    progress(i,chunks.length);
+    raw.push(await fn(chunks[i]));
+  }
+  return joinAudio?joinAudio(raw):raw[0];
+}
+async function synth(text,vid,tune,en){
+  var chunks=chunkText(text,240);
+  if(!chunks.length)throw new Error('ভয়েসের লেখা খালি');
+  var k=realKey(en);
+  if(k){
+    try{
+      return await runChunks(chunks,function(c){return fetchOwn(c,vid,tune,k)});
+    }catch(e){
+      try{console.warn('[বিল্ট-ইন] নিজের key-তে হয়নি, key-ছাড়া পথে যাচ্ছি',e&&e.message)}catch(_){}
+    }
+  }
+  return runChunks(chunks,function(c){return fetchApp(c,vid,tune,0)});
+}
+function register(){
+  if(window.RM_FEEL&&window.RM_FEEL.addProvider){
+    window.RM_FEEL.addProvider({id:'voicelab',name:'বিল্ট-ইন ভয়েস',synth:synth,key:keyFn,
+      voices:{male:DEF,female:DEF}});
+    return true}
+  return false}
+register();
+/* দেরিতে register হওয়া পুরোনো ব্লক যেন এটাকে ঢেকে না দেয় */
+var tries=0,iv=setInterval(function(){register();if(++tries>20)clearInterval(iv)},500);
+if(window.RM_VOICELAB){
+  if(!window.RM_VOICELAB.synthOrig)window.RM_VOICELAB.synthOrig=window.RM_VOICELAB.synth;
+  window.RM_VOICELAB.synth=synth;
+}
+window.RM_VL_SPEED_FIX={synth:synth,key:keyFn,endpoint:APP_URL,timeout:TIMEOUT,sequential:true};
+}catch(e){try{console.warn('[বিল্ট-ইন গতি ফিক্স]',e)}catch(_){}}
+})();
+/* ===== [বিল্ট-ইন গতি ফিক্স] END ===== */
+</script>
+<script src="update-check.js"></script>
 </body></html>

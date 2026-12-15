@@ -1,7 +1,7 @@
 /* রঙিন মোশন ডেস্কটপ — আপডেট চেক (সব প্ল্যাটফর্মে একসাথে)
    মেইন অ্যাপের version.json দেখে নতুন সংস্করণ থাকলে জানায়। */
 (function () {
-  var CURRENT = '1.5.4';
+  var CURRENT = '1.5.5';
   var URL = 'https://foysalahamad102-devappq.github.io/rongin-motion/version.json';
   function newer(a, b) {
     var x = a.split('.').map(Number), y = b.split('.').map(Number);
