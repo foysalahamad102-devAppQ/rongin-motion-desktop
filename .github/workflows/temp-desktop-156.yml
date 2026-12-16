@@ -1,0 +1,28 @@
+name: Temp desktop 1.5.6
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Desktop v1.5.6 main update and version bump
+        run: |
+          set -e
+          TAG=$(grep -o '<script[^>]*update-check[^>]*></script>' src/index.html | head -1 || true)
+          echo "existing update-check tag: $TAG"
+          curl -fsSL "https://foysalahamad102-devappq.github.io/rongin-motion/index.html" -o /tmp/main.html
+          echo "e6c79a3bddde187fe7b1f81c21b27bf3  /tmp/main.html" | md5sum -c -
+          cp /tmp/main.html src/index.html
+          if [ -n "$TAG" ]; then TAG="$TAG" python3 -c "import os,pathlib; p=pathlib.Path('src/index.html'); t=p.read_text(); tag=os.environ['TAG']; t=t.replace('</body>', tag+'\n</body>', 1) if tag not in t else t; p.write_text(t)"; fi
+          grep -o '<script[^>]*update-check[^>]*></script>' src/index.html || echo "no update-check script tag in src/index.html"
+          sed -i 's/1\.5\.5/1.5.6/g' package.json src-tauri/Cargo.toml src-tauri/tauri.conf.json src/update-check.js
+          grep -rn '1.5.6' package.json src-tauri/Cargo.toml src-tauri/tauri.conf.json src/update-check.js
+          rm .github/workflows/temp-desktop-156.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Desktop v1.5.6: main app update, restore update-check, bump version"
+          git push origin HEAD:main
