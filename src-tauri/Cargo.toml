@@ -1,6 +1,6 @@
 [package]
 name = "rongin-motion-desktop"
-version = "1.5.5"
+version = "1.5.6"
 description = "Rongin Motion desktop"
 authors = ["Foysal"]
 edition = "2021"
