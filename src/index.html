@@ -230,7 +230,17 @@ window.claude = window.claude || { use: async function(){ return null; } };
 /* ===== Firebase সেটিং: Firebase Console → Project settings → Your apps → Web app থেকে এই দুটি মান বসান। ফাঁকা থাকলে অফলাইন লাইসেন্স চলবে ===== */
 window.RM_FB=window.RM_FB||{apiKey:"AIzaSyBk0aVKTY4IUWFBJkEXnfNDQuSXEnTzAJI",projectId:"rongin-motion",offlineGraceDays:3};
 </script><script>
-const BASE=`শুধু JSON দাও (backtick বা ব্যাখ্যা ছাড়া)। বাংলা লেখা, ৫-১১টি scene।
+/* [আগের ভাষ্যকার-নিয়ম, রেখে দেওয়া]
+বাংলা লেখা, ৫-১১টি scene।
+"বাচ্চা", "ভাষ্যকার")
+প্রতি scene-এ একজন বক্তা, voiceText-এ শুধু তার কথা। ভাষ্যকার নারী হলে JSON-এর উপরে "narrator":"f" দাও।
+দেওয়া গল্প, সংলাপ, উপভাষা বদলাবে না।
+ভাষ্যকার char নয়: তার জন্য আলাদা char বা voice দেবে না, শুধু voiceText-এ ঘটনা/জায়গা বলবে (এমন দৃশ্যে কোনো char-এ talk দেবে না), কে কী বলল তা কখনো নয়। ব্যবহারকারী নিজে গল্প বা কথা দিলে তা হুবহু রাখবে, ওপরের বর্ণনা-নিয়মে কিছু বদলাবে না।
+, যেমন "মা", অথবা "narrator")।
+ভাষ্যকারের লাইনেও আবেগ থাকলে (দুঃখ, রহস্য, মজা) emo দাও।
+motion বা ad হলে: চরিত্রের কণ্ঠ/vt নয়
+*/
+const BASE=`শুধু JSON দাও (backtick বা ব্যাখ্যা ছাড়া)। বাংলা লেখা, ৫-১১টি scene (cartoon-এ সংলাপের জন্য ১৬টি পর্যন্ত)।
 {"theme":{"hero":"#ff5a1f","acc":"#ffd24a"},"scenes":[{"bg":"#10182b","bg2":"#1b2540","dur":4,"fx":"cut|wipe|push|zoom","voiceText":"বাংলা narration","el":[...]}]}
 Motion-ডিজাইনের নিয়ম (মানতেই হবে):
 ১. theme.hero একটাই মূল রং; এক scene-এ hero রং/ঝলমলে রং মাত্র ১টা element-এ। বাকি সাদা/ধূসর/গাঢ়। একরঙা bg নয় — bg2 দিয়ে gradient দাও।
@@ -249,7 +259,7 @@ x,y = ক্যানভাসের % (০-১০০; text/pill/counter-এ x,y
 {"type":"counter","to":50,"suffix":"% ছাড়","x":50,"y":60,"size":12,"color":"#fff","delay":0.6}
 ২D কার্টুন চরিত্র (গল্প/ফানি ভিডিওর জন্য):
 {"type":"char","kind":"human|cat|dog|cow|goat|hen|bird|rooster|duck|crow|rabbit|fish|monkey|elephant|tiger|lion|horse|mouse|butterfly","x":30,"y":60,"size":36,"color":"#f2c28b","shirt":"#3a6ea5","pants":"#2c3654","hair":"#2b1a10","hairStyle":"short|long","gender":"m|f","age":"child|teen|young|old","action":"idle|walk|run|jump|wave|shock|sleep|dance|sneak|chair(চেয়ারে বসা)|lie(শুয়ে থাকা)|clap(হাততালি)|scratch(মাথা চুলকানো)|roll(হেসে লুটোপুটি)|call(ফোনে কথা)|fall(দৌড়ে পড়ে যাওয়া: toX দাও, moveDur ১.১ সেকেন্ড; পড়ে শুয়ে থাকে)|stomp(রাগে পা দাপানো)|nod(মাথা নেড়ে হ্যাঁ)|shake(মাথা নেড়ে না)|point(আঙুল দিয়ে দেখানো)|pointup(আঙুল তুলে সতর্ক)|eat(মানুষের খাওয়া, "food":"#রং")|read(বই পড়া)|qiyam|ruku|sajda|tashahhud|namaz","face":"normal|happy|sad|angry|shock|sleep|fear(ভয়, কাঁপে)|annoyed(বিরক্ত)|drowsy(ঘুম ঘুম)","talk":true,"toX":70,"moveDur":2,"flip":false,"say":"ছোট সংলাপ","sayDelay":0.4,"delay":0.1}
-char-এর ঘরে "voice" (ঐচ্ছিক, ছোট টেক্সট, যেমন "মা", "বাচ্চা", "ভাষ্যকার") দাও — একই চরিত্রের voice পুরো ভিডিওতে একই রাখবে, আলাদা চরিত্রের voice আলাদা রাখবে (ডাবিং-এ আলাদা কণ্ঠ বসানোর জন্য)। চরিত্রে "gender":"m|f" অবশ্যই দাও (নারী/মেয়ে=f, পুরুষ/ছেলে=m) আর "age":"child|teen|young|old" — ভয়েস বাছাই এ দিয়েই হয়। দাদু/নানা/বুড়ো/বৃদ্ধ=old+m, দাদি/নানি/বুড়ি=old+f, খোকা/বাচ্চা ছেলে=child+m, খুকি/বাচ্চা মেয়ে=child+f। প্রতি scene-এ একজন বক্তা, voiceText-এ শুধু তার কথা। ভাষ্যকার নারী হলে JSON-এর উপরে "narrator":"f" দাও।
+char-এর ঘরে "voice" (ঐচ্ছিক, ছোট টেক্সট, যেমন "মা", "বাচ্চা") দাও — একই চরিত্রের voice পুরো ভিডিওতে একই রাখবে, আলাদা চরিত্রের voice আলাদা রাখবে (ডাবিং-এ আলাদা কণ্ঠ বসানোর জন্য)। চরিত্রে "gender":"m|f" অবশ্যই দাও (নারী/মেয়ে=f, পুরুষ/ছেলে=m) আর "age":"child|teen|young|old" — ভয়েস বাছাই এ দিয়েই হয়। দাদু/নানা/বুড়ো/বৃদ্ধ=old+m, দাদি/নানি/বুড়ি=old+f, খোকা/বাচ্চা ছেলে=child+m, খুকি/বাচ্চা মেয়ে=child+f। প্রতি scene-এ একজন বক্তা, voiceText-এ শুধু তার নিজের মুখের কথা। বর্ণনাকারী/ভাষ্যকার নেই, "narrator" ঘরও দেবে না।
 দৃশ্য ভাঙার নিয়ম: গল্পে কেউ নতুন কিছু বললেই (সংলাপের প্রতিটা লাইনে) সেটাকে নতুন scene ("fx":"cut", dur ১.৫-৩ সেকেন্ড, voiceText শুধু ওই একটা লাইন) হিসেবে দাও। একজন একটানা অনেকক্ষণ কথা বলে এমন একটা বড় scene বানাবে না — প্রতিটা সংলাপ-বিনিময়ে আলাদা দৃশ্য আসবে। যে বলছে না তারও action/face বদলাবে (idle/react/শোনা), পুরো দৃশ্যে সব চরিত্র স্থির দাঁড়িয়ে থাকবে না।
 চরিত্রের নিয়ম: এক scene-এ ১-২টা char, পুরো ভিডিওতে একই চরিত্রের রং/পোশাক একই রাখো। যে চরিত্র কথা বলছে তাতে "talk":true। হাঁটা/দৌড়/চুপিচুপিতে "toX" দাও, moveDur ২-৩ সেকেন্ড (পৌঁছে নিজে থামে, মুখ গন্তব্যের দিকে নিজে ঘোরে)। "say" ৪-৫ শব্দের বেশি নয়। char-এর y ৪৫-৭০, size ৩০-৪৫। char-এর গায়ে hero রং দিও না; hero রং থাকবে একটা লেখা বা pill-এ। মেঝে/টেবিল দরকার হলে গাঢ় rect দাও। char থাকলে emoji icon লাগবে না।
 বয়স ("age", শুধু human): "child"=শিশু (ছোট শরীর, বড় মাথা), "teen"=কিশোর/কিশোরী, "young"=যুবক/যুবতী (স্বাভাবিক), "old"=বৃদ্ধ/বৃদ্ধা (সামনে ঝুঁকে ধীরে হাঁটে, পাকা ভুরু-চুল)। মেয়ে/মহিলা বোঝাতে "hairStyle":"long" দাও। একই চরিত্রের "age" পুরো ভিডিওতে একই রাখো; না দিলে যুবক/যুবতী ধরা হয়।
@@ -285,13 +295,14 @@ scene-এ নির্দিষ্ট সময়ে সাউন্ড: "sfx":
 ময়মনসিংহ ম্যাপে যানবাহন (map scene-এ নিজে থেকেই রাস্তা, রেললাইন আর চালকসহ নামলেখা যানবাহন চলে): যানবাহন লুকাতে "traffic":false, নাম লুকাতে "vnames":false, শুধু কিছু ধরন দেখাতে "vehicles":["bike","auto","rick","cng","bus","truck","car","van","train"] (এই ৯টা ধরনই আছে: মোটরসাইকেল, অটোরিকশা, রিকশা, সিএনজি, বাস, ট্রাক, প্রাইভেট কার, ভ্যান, ট্রেন)। দর্শক নিজে চালাতে চাইলে map-এর element-এ "drive":"cng" (বা যেকোনো একটা ধরন), তখন আঙুল চেপে টেনে চালানো যায়।
 ময়মনসিংহের রাস্তা (scenery kind "road", চোখের উচ্চতায় চওড়া শট): {"type":"scenery","kind":"road","place":"ত্রিশাল","signs":["ত্রিশাল বাজার","ময়মনসিংহ ৩০ কিমি"],"school":"ত্রিশাল উচ্চ বিদ্যালয়","river":true,"vehicles":["bus","rickshaw","truck"],"delay":0}। পেছনে আকাশ-গাছ, "river":true দিলে নদী; মাঝে দোকান ("shops":["নাম"], না দিলে নিজে বসে), খুঁটিতে সাইনবোর্ড ("signs" সর্বোচ্চ ৩টা; "কিমি" থাকলে সবুজ হাইওয়ে বোর্ড), ভবন ("school"/"madrasa"/"college"-এ বাংলা নাম, সর্বোচ্চ ২টা); সামনে রাস্তায় গাড়ি ("vehicles": bus|truck|car|bike|rickshaw|van|cng, না দিলে নিজে বসে) আর ফুটপাতে হাঁটা মানুষ ("people" সংখ্যা; না দিলে গ্রামে ৪, বাজারে ৯ — "বাজার"/"হাট" লেখা থাকলে বা "market":true দিলে বাজার ধরে)। "pan":0.04 দিলে ক্যামেরা রাস্তা ধরে ধীরে সরে (দোকান আর মাঝের ড্যাশও চলে); না দিলে স্থির ক্যামেরা, শুধু গাড়ি-মানুষ চলে। road-এ char-এর y আগের মতো ৪৫-৭০ (সামনের ফুটপাতে দাঁড়ায়)। লেখা সাদা হলে pill-এ দাও।
 চরিত্রের নড়াচড়া (roll, stomp, jump, dance, clap, আর toX ছাড়া walk/run/sneak) অল্প সময় পরে নিজে থামে। বেশি বা কম সময় লাগলে char-এ "actDur": সেকেন্ড দাও, কথা আর মুড অনুযায়ী।
-গল্পের গঠন: প্রথম ১-৩ সেকেন্ডে গল্পের সাথে মানানসই হুক, তারপর শুরু, সমস্যা, কাজ, ফল, শিক্ষা। প্রতি ২-৫ সেকেন্ডে অর্থপূর্ণ নতুন কিছু দেখাও। দেওয়া গল্প, সংলাপ, উপভাষা বদলাবে না।
+গল্পের গঠন: প্রথম ১-৩ সেকেন্ডে গল্পের সাথে মানানসই হুক, তারপর শুরু, সমস্যা, কাজ, ফল, শিক্ষা। প্রতি ২-৫ সেকেন্ডে অর্থপূর্ণ নতুন কিছু দেখাও। দেওয়া গল্পের ঘটনা, সংলাপ, উপভাষা বদলাবে না (শুধু বর্ণনার অংশ চরিত্রের মুখের কথায় যাবে)।
 চরিত্র: JSON-এর উপরে "cast":{"mina":{"kind":"human","shirt":"#c0392b","hairStyle":"long"}} দাও, scene-এ শুধু "who":"mina"। প্রধান চরিত্রদের চেহারা, বয়স, পোশাকে স্পষ্ট তফাত রাখো। সবাইকে একসাথে নাড়াবে না।
 ভিডিওর ধরন: JSON-এর একদম উপরে "type" দাও — গল্প/কার্টুন হলে "cartoon", মোশন গ্রাফিক্স হলে "motion", বিজ্ঞাপন হলে "ad"। টপিক দেখে নিজে ঠিক করো।
-কণ্ঠ (cartoon হলে): "cast"-এ প্রতিটা চরিত্রে "voice" (নাম, যেমন "মা") আর "vt" (গলার স্থায়ী ধরন, ৩-৫ শব্দ, যেমন "নরম, ধীর, আদর করে বলে") একবার দাও; scene-এ "who" দিলে সব দৃশ্যে একই voice/vt বসবে। vt-তে রাগ/কান্না/খুশির মতো সাময়িক আবেগ লিখবে না। একই চরিত্রের vt কখনো বদলাবে না, আলাদা চরিত্রের vt আলাদা হবে। সংলাপে সরাসরি চরিত্রই কথা বলবে: voiceText-এ শুধু ওই চরিত্রের নিজের মুখের কথা, "মা বলল"/"তারপর সে বলল" ধরনের বর্ণনা নয়। ভাষ্যকার char নয়: তার জন্য আলাদা char বা voice দেবে না, শুধু voiceText-এ ঘটনা/জায়গা বলবে (এমন দৃশ্যে কোনো char-এ talk দেবে না), কে কী বলল তা কখনো নয়। ব্যবহারকারী নিজে গল্প বা কথা দিলে তা হুবহু রাখবে, ওপরের বর্ণনা-নিয়মে কিছু বদলাবে না।
+কণ্ঠ (cartoon হলে): "cast"-এ প্রতিটা চরিত্রে "voice" (নাম, যেমন "মা") আর "vt" (গলার স্থায়ী ধরন, ৩-৫ শব্দ, যেমন "নরম, ধীর, আদর করে বলে") একবার দাও; scene-এ "who" দিলে সব দৃশ্যে একই voice/vt বসবে। vt-তে রাগ/কান্না/খুশির মতো সাময়িক আবেগ লিখবে না। একই চরিত্রের vt কখনো বদলাবে না, আলাদা চরিত্রের vt আলাদা হবে। সংলাপে সরাসরি চরিত্রই কথা বলবে: voiceText-এ শুধু ওই চরিত্রের নিজের মুখের কথা, "মা বলল"/"তারপর সে বলল" ধরনের বর্ণনা নয়। ভাষ্যকার/বর্ণনাকারী কখনো নেই: তার জন্য char, voice বা scene কিছুই দেবে না। ব্যবহারকারী নিজে গল্প দিলে ঘটনা, চরিত্র আর ক্রম বদলাবে না, তবে বর্ণনার অংশ চরিত্রের মুখের কথায় বদলে নেবে; সরাসরি সংলাপ দিলে তা হুবহু রাখবে।
 আবেগ (কণ্ঠে): চরিত্র সবসময় একরকম নয়। যে লাইনে আবেগ আলাদা (রাগ, কান্না, খুশি, ভয়), সেই char-এ (cast-এ নয়) "emo" দাও, ২-৩ শব্দে, যেমন "রাগী, গলা চড়ানো", "কাঁদো কাঁদো", "খুশিতে হাসছে"। সাধারণ লাইনে emo দেবে না। মুখের "face" আর "emo" মিলিয়ে রাখো। (scene-এর "mood" শুধু সাউন্ডের জন্য, কণ্ঠের জন্য নয়।)
 
-বক্তা ও আবেগ (প্রতি scene): cartoon-এ প্রতিটা scene-এ "spk" দাও (voiceText কে বলছে: cast-এর key, যেমন "মা", অথবা "narrator")। প্রতিটা scene-এ "emo"-ও দাও (ওই লাইনের আবেগ ১-৩ শব্দে, নিরপেক্ষ হলে বাদ), যেমন "রাগী, গলা চড়ানো", "কাঁদো কাঁদো", "ভয়ে কাঁপছে", "খুশিতে হাসছে", "অবাক"। ভাষ্যকারের লাইনেও আবেগ থাকলে (দুঃখ, রহস্য, মজা) emo দাও। cast-এর প্রতিটা চরিত্রে "gender":"m|f" আর "age":"child|teen|young|old" অবশ্যই দাও। আলাদা চরিত্র হলে আলাদা cast entry রাখো। ব্যবহারকারীর স্ক্রিপ্টে "মা:" বা "[দাদু]" ধরনের লেবেল থাকলে সেটাই spk হবে, আর লেবেল voiceText-এ রাখবে না।
+বক্তা ও আবেগ (প্রতি scene): cartoon-এ প্রতিটা scene-এ "spk" দাও (voiceText কে বলছে: cast-এর key, যেমন "মা"; "narrator" কখনো নয়)। প্রতিটা scene-এ "emo"-ও দাও (ওই লাইনের আবেগ ১-৩ শব্দে, নিরপেক্ষ হলে বাদ), যেমন "রাগী, গলা চড়ানো", "কাঁদো কাঁদো", "ভয়ে কাঁপছে", "খুশিতে হাসছে", "অবাক"। কান্না, ভয়, রাগ, হাসির মতো ভাব সরাসরি emo-তে দাও। cast-এর প্রতিটা চরিত্রে "gender":"m|f" আর "age":"child|teen|young|old" অবশ্যই দাও। আলাদা চরিত্র হলে আলাদা cast entry রাখো। ব্যবহারকারীর স্ক্রিপ্টে "মা:" বা "[দাদু]" ধরনের লেবেল থাকলে সেটাই spk হবে, আর লেবেল voiceText-এ রাখবে না।
+সংলাপ-ভিত্তিক গল্প (শুধু cartoon/গল্পে স্থায়ী নিয়ম; motion/ad-এ নয়): বর্ণনাকারী নেই, তৃতীয় ব্যক্তি গল্প বলবে না। গল্প পুরোটাই চরিত্রদের সংলাপে হবে। প্রতিটা scene-এর voiceText মানে ওই scene-এর "spk" চরিত্রের নিজের মুখের কথা, আর সেই চরিত্রের char-এ "talk":true দাও। বর্ণনা চরিত্রের কথায় বদলে নাও: "সে কাঁদতে লাগল" না লিখে চরিত্র নিজে বলবে "আমি আর সহ্য করতে পারছি না", আর emo-তে "কাঁদতে কাঁদতে"। দুজনের কথাবার্তা হলে প্রতিটা লাইন আলাদা ছোট scene (২-৪ সেকেন্ড), প্রতিটায় একজন বক্তা। voiceText-এ চরিত্রের নাম, "মা বলল" বা [নাম] বসাবে না, নাম শুধু "spk"-এ যাবে (অ্যাপ নিজে নাম বসায়)। একই চরিত্র সব scene-এ একই নামে (cast-এর key), আলাদা চরিত্র আলাদা নামে। ব্যবহারকারী স্পষ্ট করে "ভাষ্যকার/narrator দাও" না বললে কখনো বর্ণনাকারী যোগ করবে না; স্পষ্ট বললে তবেই JSON-এর উপরে "allowNarrator":true দাও আর সেই scene-এ "spk":"narrator" দাও।
 motion বা ad হলে: চরিত্রের কণ্ঠ/vt নয়; voiceText হবে একজন ঘোষকের প্রচারের সুরে।
 ক্যামেরা: scene-এ "cam":{"type":"push|close|pan|shake","x":50,"y":55,"at":0}। উপলব্ধিতে push, আবেগে close, কিছু প্রকাশে pan, ধাক্কা বা মজায় shake। বেশিরভাগ দৃশ্যে cam লাগবে না। close দৃশ্যে লেখা কম ও উপরে রাখো।
 সাউন্ড: প্রতিটা sfx-এর দৃশ্যমান কারণ থাকবে, এক ঘটনায় একটাই। দুঃখে হালকা বা নীরবতা, মজায় অল্প, চমকে একটা, শান্ত দৃশ্যে প্রায় নীরব।
@@ -2033,10 +2044,17 @@ function smartLayout(sc,W,H,u,i){
   if(shift){wx=W*.7;if(e.y==null)wy=H*(.35+n*.16)}
   const fit=(m,wrapW)=>{const M=slMeasure(e,u,wrapW/(t.base*m)),k=Math.min(t.base*m,(W-2*mx-2*pad)/M.w);return{k,w:M.w*k+2*pad,h:M.h*k+pad,lines:M.lines}};
   const done=(x,y,f)=>{R.set(e,{x,y,k:f.k,lines:f.lines,plate:pad>0});O.push({b:slBox(x,y,f.w,f.h),t:3});P.push({ey:wy,y})};
-  if(e.lock){const f=fit(1,W*.89);let ly=t.y;/*[ক্যাপশন-স্টিকার] lock লেখা স্টিকারের সংরক্ষিত জায়গা এড়িয়ে নিচে/উপরে সরে যাবে; পুরোনো: done(t.x,t.y,fit(1,W*.89))*/
+/* [আগের কোড, রেখে দেওয়া]   if(e.lock){const f=fit(1,W*.89);let ly=t.y;/*[ক্যাপশন-স্টিকার] lock লেখা স্টিকারের সংরক্ষিত জায়গা এড়িয়ে নিচে/উপরে সরে যাবে; পুরোনো: done(t.x,t.y,fit(1,W*.89))* /
    const hitY=yy=>{const bx=slBox(t.x,yy,f.w,f.h);return O.some(q=>q.t>=2&&slHit(bx,q.b,g))};
    if(hitY(ly)){const cand=[];for(let yy=top+f.h/2;yy<=bot-f.h/2;yy+=H*.01)if(!hitY(yy))cand.push(yy);
     const below=cand.filter(yy=>yy>ly);ly=below.length?below[0]:(cand.length?cand[cand.length-1]:ly)}
+   done(t.x,ly,f);return} */
+  if(e.lock){let f=fit(1,W*.89),ly=t.y;/*[ক্যাপশন-ফিক্স] পুরোনো: শুধু t>=2 (মাথা/স্টিকার) এড়াত, পা-শরীর (t:1) এড়াত না; জায়গা না পেলে ওভারল্যাপেই থেকে যেত*/
+   const hitAt=(yy,ff)=>{const bx=slBox(t.x,yy,ff.w,ff.h);return O.some(q=>q.t>=1&&slHit(bx,q.b,g*.5))};
+   for(const m of [1,.9,.8,.7]){const ff=m===1?f:fit(m,W*.89);
+    if(!hitAt(ly,ff)){f=ff;break}
+    const cand=[];for(let yy=top+ff.h/2;yy<=bot-ff.h/2;yy+=H*.01)if(!hitAt(yy,ff))cand.push(yy);
+    if(cand.length){cand.sort((a,b)=>Math.abs(a-t.y)-Math.abs(b-t.y));ly=cand[0];f=ff;break}}
    done(t.x,ly,f);return}
   const xs=[wx,W/2,W*.27,W*.73],wr=e.type==='text'?[.86,.58,.42]:[.86];
   const scan=(m,tier)=>{let best=null;wr.forEach((r,ri)=>{const f=fit(m,W*r);if(f.h>bot-top)return;
@@ -2047,8 +2065,10 @@ function smartLayout(sc,W,H,u,i){
      if(P.some(p=>(wy-p.ey)*(y-p.y)<0))cost+=.3;
      if(!best||cost<best.cost)best={x,y,f,cost}}})});return best};
   let b=null;
-  for(const [tier,ms] of [[1,[1,.88,.76]],[2,[1,.88,.76,.64]],[1,[.64,.52]],[3,[1,.8,.64,.5,.4,.3]]]){for(const m of ms){b=scan(m,tier);if(b)break}if(b)break}
-  if(b)done(b.x,b.y,b.f);else{const f=fit(.3,W*.86);done(W/2,top+f.h/2,f)}});
+  for(const [tier,ms] of [[1,[1,.88,.76]],[2,[1,.88,.76,.64]],[1,[.64,.52]],/* [আগের কোড, রেখে দেওয়া] [3,[1,.8,.64,.5,.4,.3]] */
+[3,[1,.8,.64,.5]]]){for(const m of ms){b=scan(m,tier);if(b)break}if(b)break}
+  if(b)done(b.x,b.y,b.f);/* [আগের কোড, রেখে দেওয়া] else{const f=fit(.3,W*.86);done(W/2,top+f.h/2,f)} */
+else{const f=fit(.5,W*.86);done(W/2,top+f.h/2,f)}});
  /* [স্টিকার-স্লট] ২) লেখা বসে যাওয়ার পর: সংরক্ষিত জায়গা বা তার সবচেয়ে কাছের খালি জায়গায় স্টিকার বসাও; না আঁটলে ছোট করো; তাও না আঁটলে লুকাও */
  if(ST.length&&SR){const obs=O.filter(q=>!q.rsv&&q.t>=1),ok=(x,y,h)=>{const b=slBox(x,y,2.24*h,2.24*h);return b[0]>=mx&&b[2]<=W-mx&&b[1]>=top&&b[3]<=bot&&!obs.some(q=>slHit(b,q.b,g*.5))};
   let pos=null;
@@ -2335,8 +2355,11 @@ c.fillText(A,x0,yy);c.fillStyle=rmHlBar(e,x0+wa,yy,wh,sz,q)||hlSafe(e);/*পু�
 // if(o.sub&&sc.voiceText){const ws=sc.voiceText.split(/\s+/).filter(Boolean),n=ws.length;const CT=capTimes(sc.voiceText),aud=!!(bnd||audioDur),lead=aud?.1:.25,room=Math.max(.5,(durs[i]||4)-lead-.3),sk=aud?room/CT.T:Math.min(1,room/CT.T);let kk=0;for(let k=1;k<n;k++){if(lt>=lead+CT.st[k]*sk)kk=k;else break}
 brandBox(W,u); if(o.sub&&sc.voiceText){const ws=sc.voiceText.split(/\s+/).filter(Boolean),n=ws.length;const WT=capWordT(sc,i,ws);let kk=0;for(let k=1;k<n;k++){if(lt>=WT[k]-.05)kk=k;else break}
   /*[ভিডিও-ফিক্স] পুরোনো: ৫ শব্দ, sz 3.4u/.038*/const from=Math.floor(kk/4)*4,ch=ws.slice(from,from+4),sz=Math.max(5.2*u,Math.min(W,H)*.06);c.font=`600 ${sz}px ${FONT}`;c.textAlign='left';const sp=c.measureText(' ').width,ww=ch.map(x=>c.measureText(x).width),tw=ww.reduce((a,b)=>a+b,0)+sp*(ch.length-1);
-  c.save();const _sk=Math.min(1,W*.94/(tw+sz*1.4));if(_sk<1){c.translate(W/2,H*.9);c.scale(_sk,_sk);c.translate(-W/2,-H*.9)} // [SMART] সাবটাইটেল কাটবে না
-  const _cc=capCol(sc);c.fillStyle=_cc.box;/*পুরোনো:c.fillStyle='rgba(0,0,0,.62)';*/rr(W/2-tw/2-sz*.7,H*.9-sz,tw+sz*1.4,sz*2,sz*.5);let xx=W/2-tw/2;ch.forEach((x,j)=>{c.fillStyle=from+j===kk?_cc.hl:_cc.txt;/*পুরোনো:c.fillStyle=from+j===kk?TH.acc:'#fff';*/c.fillText(x,xx,H*.9);xx+=ww[j]+sp});c.restore()}}
+  /* [আগের কোড, রেখে দেওয়া] c.save();const _sk=Math.min(1,W*.94/(tw+sz*1.4));if(_sk<1){c.translate(W/2,H*.9);c.scale(_sk,_sk);c.translate(-W/2,-H*.9)} */
+c.save();const _sk=Math.min(1,W*.94/(tw+sz*1.4)),_cy=window.rmCapY?window.rmCapY(sc,W,H,sz,tw*_sk,lt):H*.9;if(_sk<1){c.translate(W/2,_cy);c.scale(_sk,_sk);c.translate(-W/2,-_cy)} // [SMART] সাবটাইটেল কাটবে না
+  const _cc=capCol(sc);c.fillStyle=_cc.box;/*পুরোনো:c.fillStyle='rgba(0,0,0,.62)';*//* [আগের কোড, রেখে দেওয়া] rr(W/2-tw/2-sz*.7,H*.9-sz,tw+sz*1.4,sz*2,sz*.5); */
+rr(W/2-tw/2-sz*.7,_cy-sz,tw+sz*1.4,sz*2,sz*.5);let xx=W/2-tw/2;ch.forEach((x,j)=>{c.fillStyle=from+j===kk?_cc.hl:_cc.txt;/*পুরোনো:c.fillStyle=from+j===kk?TH.acc:'#fff';*//* [আগের কোড, রেখে দেওয়া] c.fillText(x,xx,H*.9);xx+=ww[j]+sp});c.restore()}} */
+c.fillText(x,xx,_cy);xx+=ww[j]+sp});c.restore()}}
 
 // ===== [নতুন ৯ ইফেক্ট] =====
 // --- ট্রানজিশন: whip pan / scale-through / mask wipe ---
@@ -2781,6 +2804,86 @@ mo(g,'📢 জরুরি ঘোষণা','#dc2626',[
  M('#1e293b','#0f172a','আগামীকাল কয়েক ঘণ্টা পানি সরবরাহ বন্ধ থাকবে।',[I('🚰',50,26,22),T('আগামীকাল\nপানি বন্ধ থাকবে',54,9,{hl:'বন্ধ',hlColor:'#facc15',fx:'rise'}),P('সময়: এখানে লিখুন',74,'#334155')],{fx:'wipe'}),
  M('#dc2626','#b91c1c','আগে থেকেই পানি সংরক্ষণ করে রাখুন।',[I('🪣',34,34,18,{fx:'left'}),I('🪣',66,34,18,{fx:'right'}),T('পানি জমিয়ে রাখুন',58,9,{fx:'back'}),P('সবাইকে জানিয়ে দিন',76,'#fff',{color:'#7f1d1d'})])]);
 L.forEach(x=>SAMPLES.push(x));
+/* [সংলাপ-নিয়ম] নমুনার বর্ণনা-লাইন → চরিত্রের সংলাপ (শুধু cartoon নমুনা)। পুরোনো লাইনগুলো অক্ষত; লোডের সময় এই তালিকা দেখে বদলায়। */
+(function(){
+const DLG={
+  'দাদু, এই ছোট্ট চারাটা লাগিয়ে কী হবে?':['দাদু, এই ছোট্ট চারাটা লাগিয়ে কী হবে?','খোকা'],
+  'দাদু বললেন, আজকের চারাই কালকের ছায়া।':['আজকের এই চারাই কালকের ছায়া, দাদুভাই।','দাদু'],
+  'চলো সবাই অন্তত একটি করে গাছ লাগাই।':['চলো সবাই অন্তত একটি করে গাছ লাগাই।','খোকা'],
+  'রাফি মোবাইল দেখতে দেখতে রাস্তা পার হচ্ছিল।':['ফোনে মেসেজটা একটু দেখে নিই, রাস্তা তো ফাঁকাই।','কিশোর ছেলে'],
+  'হর্ন শুনে সে চমকে পিছিয়ে এল!':['ওরে বাবা! হর্ন! আরেকটু হলেই গাড়ির নিচে পড়তাম!','কিশোর ছেলে'],
+  'রাস্তা পার হওয়ার সময় ফোন নয়, দুই পাশ দেখুন।':['আজ থেকে ফোন নয়, রাস্তা পার হব দুই পাশ দেখে!','কিশোর ছেলে'],
+  'কলার খোসাটা রাস্তায় ফেলে দিল মিতু।':['এইটুকু খোসা রাস্তায় ফেললে আর কী হবে!','কিশোরী মেয়ে'],
+  'আর সেই খোসাতেই পিছলে পড়লেন এক চাচা!':['হায় হায়! কে ফেলেছে এই কলার খোসা!','বুড়ো চাচা'],
+  'ময়লা ফেলুন ঝুড়িতে, এলাকা থাকবে পরিষ্কার।':['আর কখনো না চাচা, এখন থেকে সব ময়লা ঝুড়িতেই ফেলব।','কিশোরী মেয়ে'],
+  'হাসপাতালে এক মায়ের জন্য জরুরি রক্ত দরকার।':['ডাক্তার সাহেব, আমার মায়ের জন্য এখনই রক্ত লাগবে!','ভাই'],
+  'খবর পেয়ে ছুটে এল অচেনা এক তরুণ।':['আমার রক্তের গ্রুপ মিলেছে, আমি রক্ত দেব!','আপু'],
+  'আপনার রক্তে বাঁচতে পারে একটি জীবন।':['আপনার একটু রক্তে বেঁচে যেতে পারে একটা জীবন, আপনিও রক্ত দিন।','আপু'],
+  'সকাল আটটা বাজে, বল্টু তখনও ঘুমে।':['আর পাঁচ মিনিট মা… এখনো তো সকালই হয়নি…','কিশোর ছেলে'],
+  'মা এসে বললেন, স্কুল কি তোর বাড়িতে আসবে?':['ওঠ বল্টু! আটটা বাজে, স্কুল কি তোর বাড়িতে আসবে?','মা'],
+  'বল্টু বলল, আজ তো শুক্রবার মা!':['আজ তো শুক্রবার মা, আজ স্কুল বন্ধ!','কিশোর ছেলে'],
+  'পুরো বাসা ব্যস্ত যার যার ফোনে।':['একটু দাঁড়াও, আমার রিলসটা আগে শেষ হোক।','কিশোর ছেলে'],
+  'হঠাৎ ওয়াইফাই গেল, বাসায় নেমে এল শোক।':['নেট নাই! ওয়াইফাই চলে গেছে! এখন আমরা বাঁচব কীভাবে!','কিশোর ছেলে'],
+  'তখনই সবাই টের পেল, বাসায় আরও মানুষ থাকে!':['আরে দাদু, আপনিও এই বাসায় থাকেন নাকি! এতদিন খেয়ালই করিনি!','কিশোর ছেলে'],
+  'করিম চাচা গেলেন ইলিশ কিনতে।':['ভাই, ইলিশের কেজি কত করে?','বুড়ো চাচা'],
+  'দাম শুনে চাচার চোখ কপালে!':['ও বাবা! এত দাম! আরে ভাই, তাজা মাল বললেই কি এত দাম হয়?','বুড়ো চাচা'],
+  'শেষে চাচা ইলিশের ছবি তুলে বাড়ি ফিরলেন।':['কিনতে তো পারলাম না, অন্তত একটা ছবি তুলে নিই, বাড়ি গিয়ে দেখাব।','বুড়ো চাচা'],
+  'সারা বছর খেলে, আজ রাতে বই খুলল টিটু।':['সারা বছর তো খেলেই কাটালাম, এখন এত সিলেবাস কীভাবে শেষ করব!','কিশোর ছেলে'],
+  'পড়তে পড়তে চোখ দুটো লেগে এল।':['শুধু এক মিনিট চোখটা বন্ধ করি… আঁ… ঘুম পাচ্ছে…','কিশোর ছেলে'],
+  'চোখ খুলে দেখে, সকাল হয়ে পরীক্ষা শুরু!':['হায় আল্লাহ! সকাল হয়ে গেছে! আমার পরীক্ষা তো শুরু হয়ে গেল!','কিশোর ছেলে'],
+  'রান্নাঘরে চুপিচুপি ঢুকল মিনি বিড়াল।':['মিঁয়াও… কেউ দেখেনি তো? আজ এই মাছটা আমারই!','খুকি'],
+  'খালা দেখতেই হাতে তুলে নিলেন ঝাড়ু!':['ওই বিড়াল! আমার মাছ! দাঁড়া, ঝাড়ুটা নিয়ে আসছি!','খালা'],
+  'বিড়াল পালাল, তবে মাছটা নিয়েই!':['আবার সেই মিনি! মাছটা নিয়েই পালাল! কাল দেখাচ্ছি মজা!','খালা'],
+  'উঠানে বসে হাটের ফর্দ লিখছিলেন মজিদ মিয়া।':['চাল, ডাল, তেল, লবণ… আহা, হাটের ফর্দটা ভালোই হয়েছে।','বুড়ো চাচা'],
+  'পেছন ফিরতেই ছাগল ফর্দটা চিবিয়ে শেষ!':['আরে আমার ফর্দ! ছাগলটা পুরো কাগজটাই খেয়ে ফেলল!','বুড়ো চাচা'],
+  'এখন হাটে গিয়ে কী কিনবেন, ভুলেই গেছেন!':['এখন হাটে গিয়ে কী কিনব? কী যেন লিখেছিলাম… মনেই পড়ছে না!','বুড়ো চাচা'],
+  'টিভিতে খেলার শেষ ওভার, সবাই টানটান।':['শেষ ওভার, শেষ বল, জিততে দরকার মাত্র এক রান! দম বন্ধ করে দেখ!','ভাই'],
+  'ঠিক শেষ বলে চলে গেল কারেন্ট!':['না না না! ঠিক শেষ বলে কারেন্ট চলে গেল!','কিশোর ছেলে'],
+  'পাশের বাড়ির চিৎকার শুনে বোঝা গেল, জিতে গেছি!':['ওই শোনো, পাশের বাড়িতে চিৎকার! আমরা জিতে গেছি!','ভাই'],
+  'আবার দেরি! বস তাকিয়ে আছেন ঘড়ির দিকে।':['রাহাত! আজও দেরি? ঘড়িটা কি তুমি দেখো না?','স্যার'],
+  'রাহাত বলল, স্যার, রাস্তায় হাতি আটকে ছিল!':['স্যার, রাস্তায় হাতি আটকে ছিল, তাই দেরি হয়ে গেল!','ভাই'],
+  'বস বললেন, হাতিটাকে বলো কাল আগে বের হতে।':['হাতিটাকে বোলো, কাল যেন একটু আগে বের হয়।','স্যার'],
+  'রাত গভীর, তবু মা খাবার নিয়ে বসে আছেন।':['এত রাত হয়ে গেল, ছেলেটা এখনো এল না… ভাতটা আবার ঠান্ডা হয়ে গেল।','মা'],
+  'দরজা খুলতেই মায়ের মুখে হাসি।':['খেয়েছিস বাবা? আয়, হাত-মুখ ধুয়ে বস, ভাত বেড়ে দিই।','মা'],
+  'পৃথিবীর সবাই ভুলে যেতে পারে, মা ভোলেন না।':['মা, দুনিয়ার সবাই ভুলে গেলেও তুমি কখনো ভোলো না।','ভাই'],
+  'রিমি বাবার কাছে নতুন জামা চাইল।':['বাবা, ঈদে আমাকে একটা নতুন জামা দেবে?','খুকি'],
+  'বাবা হাসিমুখে কিনে দিলেন লাল জামা।':['এই নাও মা, তোমার পছন্দের লাল জামা। খুশি তো?','বাবা'],
+  'পরে রিমি দেখল, বাবার জুতাটা ছেঁড়া।':['বাবা, তোমার জুতাটা তো ছিঁড়ে গেছে! আমার জামার জন্য তুমি নিজের জুতা কেনোনি!','খুকি'],
+  'ঈদের দিন বিদেশ থেকে ফোন করল সাজিদ।':['মা, ঈদ মোবারক! কেমন আছো তুমি?','ভাই'],
+  'মা হাসলেন, কিন্তু চোখে পানি।':['ভালো আছি বাবা, তুই ভালো থাকিস, আমার আর কিছু লাগবে না।','মা'],
+  'দূরে থেকেও যারা পরিবার আগলে রাখেন, তাদের সালাম।':['মা, দূরে থেকেও আমি সব সময় তোমাদের সাথেই আছি।','ভাই'],
+  'বিশ বছর পর চায়ের দোকানে দেখা।':['আরে, এই চেহারাটা তো কোথায় যেন দেখেছি… বিশ বছর পর, চায়ের দোকানে!','ভাই'],
+  'আরে, তুই সেই পল্টু না?':['আরে, তুই সেই পল্টু না?','ভাই'],
+  'সময় বদলায়, আসল বন্ধুত্ব বদলায় না।':['এত বছর পরও তুই একটুও বদলাসনি দোস্ত! সময় বদলায়, বন্ধুত্ব বদলায় না।','মামা'],
+  'দাদু গল্প বলতে চান, কিন্তু সবাই ফোনে।':['কেউ কি একটু বসবে দাদুর কাছে? আমার কাছে কত গল্প জমে আছে…','দাদু'],
+  'ছোট্ট তুলি ফোন রেখে পাশে এসে বসল।':['দাদু, আমি ফোন রেখে দিলাম। এবার বলো, তারপর কী হলো?','খুকি'],
+  'প্রিয়জনকে সময় দিন, সময় ফিরে আসে না।':['দাদুভাই, তোদের একটু সময়ই আমার সবচেয়ে বড় উপহার।','দাদু'],
+  'রতন অঙ্ক পারত না বলে সবাই হাসত।':['সবাই আমাকে নিয়ে হাসে… আমি অঙ্কটা কিছুতেই পারি না।','খোকা'],
+  'স্যার বললেন, তুমি পারবে, আবার চেষ্টা করো।':['রতন, তুমি পারবে। হাল ছেড়ো না, আবার চেষ্টা করো।','স্যার'],
+  'আজ রতন ইঞ্জিনিয়ার, আর প্রথম সালামটা স্যারের।':['স্যার, আজ আমি ইঞ্জিনিয়ার, এ সবই আপনার দোয়ায়।','ভাই'],
+  'রোদ-বৃষ্টিতে রিকশা চালান জব্বার মিয়া।':['রোদ হোক বৃষ্টি হোক, আমার মেয়েটার পড়া যেন না থামে।','বাবা'],
+  'রাতে মেয়ের পড়া দেখে ক্লান্তি ভুলে যান।':['পড় মা, পড়। তোর পড়া দেখলেই আমার সারা দিনের ক্লান্তি চলে যায়।','বাবা'],
+  'একদিন সেই মেয়েই ডাক্তার হয়ে ফিরল।':['বাবা, দেখো, তোমার মেয়ে আজ ডাক্তার হয়েছে!','আপু'],
+  'আজান হচ্ছে, কাজটা একটু পরে করি।':['আজান হচ্ছে, কাজটা একটু পরে করি।','ভাই'],
+  'আগে অজু করে নামাজে দাঁড়াই।':['আগে অজু করে নামাজে দাঁড়াই।','ভাই'],
+  'সময়মতো নামাজ মনে এনে দেয় প্রশান্তি।':['আলহামদুলিল্লাহ, সময়মতো নামাজ পড়লে মনটা কী যে শান্তি পায়!','ভাই'],
+  'শীতের রাতে ফুটপাতে কাঁপছিল এক ছোট্ট ছেলে।':['উহু, কী ঠান্ডা… আমার যে খুব শীত করছে…','খোকা'],
+  'হাসান নিজের চাদরটা তার গায়ে দিল।':['এই নাও, আমার চাদরটা গায়ে জড়িয়ে নাও।','ভাই'],
+  'আপনার একটু সাহায্যই কারও বড় ভরসা।':['ভাইয়া, আপনাকে অনেক ধন্যবাদ! আপনার এই সাহায্য আমি কখনো ভুলব না।','খোকা'],
+  'বনে ঘুমাচ্ছিল সিংহ, গায়ে উঠে পড়ল ইঁদুর।':['আরে আরে! কে আমার গায়ের ওপর উঠেছে? আমার ঘুম ভাঙালি কেন!','রাজা'],
+  'ইঁদুর বলল, ছেড়ে দাও, একদিন কাজে আসব।':['ছেড়ে দাও আমাকে রাজা মশাই, একদিন আমিও তোমার কাজে আসব!','খোকন'],
+  'পরে জালে পড়া সিংহকে বাঁচাল সেই ইঁদুরই।':['ভয় নেই রাজা মশাই, আমি দাঁত দিয়ে জালটা কেটে দিচ্ছি!','খোকন'],
+  'হঠাৎ বনের পাশ দিয়ে রাজকীয় রয়েল বেঙ্গল টাইগার হেঁটে গেল!':['ওই দেখো দাদু! বনের পাশ দিয়ে রয়েল বেঙ্গল টাইগার হেঁটে যাচ্ছে!','রাফি'],
+  'দাদু দেখো, সুন্দরবনের ধারে কত সুন্দর সকাল!':['দাদু দেখো, সুন্দরবনের ধারে কত সুন্দর সকাল!','রাফি'],
+  'বাঘ আমাদের জাতীয় গৌরব — বন্যপ্রাণী রক্ষা করা আমাদের সবার দায়িত্ব।':['বাঘ আমাদের জাতীয় গৌরব — বন্যপ্রাণী রক্ষা করা আমাদের সবার দায়িত্ব।','দাদু'],
+  'রাতের নীরব আকাশে তারার মেলা আর জোনাকির আলো।':['আহা, রাতের এই নীরব আকাশে তারার মেলা আর জোনাকির আলো… কী সুন্দর!','ভাই'],
+  'প্রতিটি নতুন ভোর নিয়ে আসুক শান্তি ও কল্যাণ।':['ইয়া আল্লাহ, প্রতিটি নতুন ভোর আমাদের জন্য শান্তি ও কল্যাণ নিয়ে আসুক।','ভাই'],
+};
+SAMPLES.forEach(function(x){if(!x||!x.d||x.d.type!=='cartoon')return;
+  (x.d.scenes||[]).forEach(function(s){const r=DLG[s.voiceText];
+    if(r){s.voiceText=r[0];s.spk=r[1];s.dur=Math.max(+s.dur||0,sec(r[0]))}})});
+})();
+
 })();
 // নমুনা বাছাই তালিকা ("নমুনা" বাটনের নিচে)
 (function(){
@@ -7271,11 +7374,24 @@ function resolveChar(base,id){
   base=base||{};
   const g=ng(base.gender)||nameGender(base)||(looksFemale(base)?'female':'male');
   const a=['child','teen','young','old'].indexOf(base.age)>=0?base.age:(nameAge(base)||'young');
-  return{id:String(id||base.who||base.voice||base.name||'char'),g:g,age:a,narrator:false,vt:String(base.vt||''),
+  // পুরোনো: return{id:String(id||base.who||base.voice||base.name||'char'),g:g,age:a,narrator:false,vt:String(base.vt||''),
+  return{id:String(id||base.who||base.voice||base.name||charKey(base,g,a)),g:g,age:a,narrator:false,vt:String(base.vt||''),
     animal:!!(base.kind&&base.kind!=='human')}}
 function narratorSp(project){
   const f=project&&(project.narrator==='f'||project.narrator==='female');
   return{id:'narrator',g:f?'female':'male',age:'young',narrator:true,animal:false}}
+/* [সংলাপ-নিয়ম] শুধু cartoon/গল্পে বর্ণনাকারী নেই; motion/ad-এ ঘোষক আগের মতোই। শুধু JSON-এ "allowNarrator":true থাকলে বর্ণনাকারী চলে */
+function noNarr(project){return !!(project&&project.type==='cartoon'&&project.allowNarrator!==true)}
+function nameOfSpeaker(s){if(!s)return'';
+  if(s.spk&&!NARR.test(String(s.spk).trim()))return String(s.spk).trim();
+  const c=(s.el||[]).find(e=>e&&e.type==='char'&&(e.talk||e.say));
+  return c?String(c.who||c.voice||''):''}
+function fallbackName(scene,project){ /* বক্তা না মিললে: আগের দৃশ্যের বক্তা, না হলে পরের দৃশ্যের, না হলে cast-এর প্রথম চরিত্র */
+  const sc=(project&&project.scenes)||[],i=sc.indexOf(scene);
+  for(let j=i-1;j>=0;j--){const n=nameOfSpeaker(sc[j]);if(n)return n}
+  for(let j=i+1;j<sc.length;j++){const n=nameOfSpeaker(sc[j]);if(n)return n}
+  return Object.keys((project&&project.cast)||{}).find(k=>!NARR.test(k))||''}
+function charKey(b,g,a){return'char-'+(g==='female'?'f':'m')+'-'+a+'-'+String(b.kind&&b.kind!=='human'?b.kind:(b.outfit||'x'))}
 
 /* ---------- ৩) বক্তা চেনা + স্ক্রিপ্ট লাইন ভাগ ---------- */
 const NARR=/^(narrator|ভাষ্যকার|ঘোষক|বর্ণনাকারী|কথক|ধারাভাষ্যকার)$/i;
@@ -7284,7 +7400,10 @@ function makeFinder(scene,project){
   const chars=(scene.el||[]).filter(e=>e&&e.type==='char');
   return function find(name){
     name=String(name||'').trim();if(!name)return null;
-    if(NARR.test(name))return narratorSp(project);
+    // পুরোনো: if(NARR.test(name))return narratorSp(project);
+    if(NARR.test(name)){
+      if(noNarr(project)){const fn=fallbackName(scene,project);return(fn&&find(fn))||resolveChar({name:'চরিত্র'},'চরিত্র')}
+      return narratorSp(project)}
     const n=N(name);
     for(const k of Object.keys(cast)){const c=cast[k]||{};
       if(N(k)===n||N(c.voice)===n)return resolveChar(Object.assign({},c,{who:k}),k)}
@@ -7300,9 +7419,11 @@ function defaultSpeaker(scene,project,find){
   if(scene.spk){const s=find(scene.spk);if(s)return s}
   const el=scene.el||[];
   const ch=el.find(e=>e&&e.type==='char'&&e.talk)||el.find(e=>e&&e.type==='char'&&e.say);
-  if(!ch)return narratorSp(project);
+  // পুরোনো: if(!ch)return narratorSp(project);
+  if(!ch)return noNarr(project)?find('narrator'):narratorSp(project);
   const base=Object.assign({},cast[ch.who]||{},ch);
-  return Object.assign(resolveChar(base,ch.who||ch.voice||base.voice||'char'),{ch:ch})}
+  // পুরোনো: return Object.assign(resolveChar(base,ch.who||ch.voice||base.voice||'char'),{ch:ch})}
+  return Object.assign(resolveChar(base,ch.who||ch.voice||base.voice||undefined),{ch:ch})}
 function segmentsFor(scene,project){
   const find=makeFinder(scene,project),dflt=defaultSpeaker(scene,project,find);
   const out=[];
@@ -7826,7 +7947,8 @@ async function assignVoice(en,sp,project){
   if(sp.narrator&&d)id=d;
   else{
     const vs=await listVoices(en),cand=candidates(en,vs,sp.g,sp.age);
-    const fresh=cand.filter(v=>!mine.some(u=>u.id===v.id)&&!(sp.narrator===false&&v.id===d&&mine.length===0&&cand.length>1));
+    // পুরোনো: const fresh=cand.filter(v=>!mine.some(u=>u.id===v.id)&&!(sp.narrator===false&&v.id===d&&mine.length===0&&cand.length>1));
+    const fresh=cand.filter(v=>!mine.some(u=>u.id===v.id)&&!(!noNarr(project)&&sp.narrator===false&&v.id===d&&mine.length===0&&cand.length>1));
     id=(fresh[0]||{}).id||'';
     if(!id){const pool=cand.map(v=>v.id).concat(d?[d]:[]);
       id=pool.sort((a,b)=>mine.filter(u=>u.id===a).length-mine.filter(u=>u.id===b).length)[0]||''}}
@@ -8148,8 +8270,9 @@ function syncUI(){const m={v3ElM:['elevenlabs','male'],v3ElF:['elevenlabs','fema
 function buildUI(){
   const col=$id('voiceProvCol');if(!col)return false;const prior=$id('v3Box');if(prior){if(prior.dataset.feel==='2')return true;prior.remove()}
   const b=document.createElement('div');b.id='v3Box';b.dataset.feel='2';
+  // পুরোনো লেবেল: ElevenLabs পুরুষ ID (ডিফল্ট: Subhajit)
   b.innerHTML='<div class="prov-title" style="margin-top:12px">🎯 ডিফল্ট ভয়েস</div>'
-   +'<label class="vp-lbl">ElevenLabs পুরুষ ID (ডিফল্ট: Subhajit)</label><div style="display:flex;gap:6px"><input id="v3ElM" class="vp-in" spellcheck="false"><button type="button" class="s v3p" data-p="elevenlabs" data-g="male" style="width:auto">▶</button></div>'
+   +'<label class="vp-lbl">ElevenLabs পুরুষ ID (পুরুষ চরিত্রের ডিফল্ট কণ্ঠ)</label><div style="display:flex;gap:6px"><input id="v3ElM" class="vp-in" spellcheck="false"><button type="button" class="s v3p" data-p="elevenlabs" data-g="male" style="width:auto">▶</button></div>'
    +'<label class="vp-lbl">ElevenLabs নারী ID</label><div style="display:flex;gap:6px"><input id="v3ElF" class="vp-in" spellcheck="false"><button type="button" class="s v3p" data-p="elevenlabs" data-g="female" style="width:auto">▶</button></div>'
    +'<label class="vp-lbl">Cartesia পুরুষ ID</label><div style="display:flex;gap:6px"><input id="v3CaM" class="vp-in" spellcheck="false"><button type="button" class="s v3p" data-p="cartesia" data-g="male" style="width:auto">▶</button></div>'
    +'<label class="vp-lbl">Cartesia নারী ID</label><div style="display:flex;gap:6px"><input id="v3CaF" class="vp-in" spellcheck="false"><button type="button" class="s v3p" data-p="cartesia" data-g="female" style="width:auto">▶</button></div>'
@@ -8265,7 +8388,8 @@ window.RM_FEEL=window.RM_V3={ver:2,addProvider:addProvider,EMO:EMO,emoId:emoId,e
   c.restore()}
  const typo0=rmTypo;
  rmTypo=function(e,ln,yy,q,sz,W,j,L){if(e.say)return fancy(e,ln,yy,q,sz,j,L);return typo0.apply(this,arguments)};
- const prev=render,MEMO=new WeakMap(),SIZES={1:[14],2:[9,14],3:[8,13,8]};
+ const prev=render,MEMO=new WeakMap(),/* [আগের কোড, রেখে দেওয়া] SIZES={1:[14],2:[9,14],3:[8,13,8]}; */
+SIZES={1:[12],2:[11,12],3:[11,12,11]};
  const hidden=e=>!!e&&e.type==='text'&&!e.keep&&!/[0-9০-৯]|www\.|\.com/i.test(e.text||'');
  function pages(ws){const P=[[]];let a=0;ws.forEach((w,k)=>{
    const end=/[।?!]$/.test(w),last=k===ws.length-1;
@@ -8287,11 +8411,13 @@ window.RM_FEEL=window.RM_V3={ver:2,addProvider:addProvider,EMO:EMO,emoId:emoId,e
   const els=pg.map(([a,b],j)=>{const text=ws.slice(a,b).join(' ');let s=szs[j];
     c.save();c.font='800 '+(s*U)+'px '+FONT;
     const w=c.measureText(text).width;c.restore();
-    /*[fix-guide-v2] পুরোনো: if(w>W*.9)s*=W*.9/w;*/if(w>W*.8)s*=W*.8/w;
+    /*[fix-guide-v2] পুরোনো: if(w>W*.9)s*=W*.9/w;*//* [আগের কোড, রেখে দেওয়া] if(w>W*.8)s*=W*.8/w; */
+if(w>W*.8)s=Math.max(8.5,s*W*.8/w);
     /*[fix-guide-v2] পুরোনো: const t0=WT[a]||0,y=cy+s*.62;cy+=s*1.24;*/const t0=WT[a]||0,y=cy+s*F;cy+=s*2*F;
     return {type:'text',text,x:50,y,size:s,weight:800,lock:1,fx:'say',fxu:1,
       color:dark?'#ffffff':'#1b1b22',delay:t0/(SC[i]||1),
-      say:{style,pal,big:s>=12,plain:dark?'#ffffff':'#1b1b22',
+      /* [আগের কোড, রেখে দেওয়া] say:{style,pal,big:s>=12, */
+say:{style,pal,big:s>=11,plain:dark?'#ffffff':'#1b1b22',
         edge:dark?'rgba(0,0,0,.55)':'rgba(255,255,255,.75)',
         on:dark?'#1b1b22':'#ffffff',wt:WT.slice(a,b).map(v=>v-t0)}}});
   MEMO.set(sc,{key,els});return els}
@@ -8320,7 +8446,10 @@ const RAW=`150:আল্লাহ,তাওহিদ;নবীজি,রাস�
 95:প্রকৃতি;নদী,নৌকা;সমুদ্র,সাগর;পাহাড়;বন,গাছ;ফুল,বাগান;পাখি,প্রাণী;বৃষ্টি,বর্ষা;রাত,চাঁদ,তারা;সকাল,ভোর,ফজর
 40:কৃষি,কৃষক,ফসল;ব্যবসা,হালাল আয়;চাকরি,অফিস;বাজার,দোকান;অফার,ছাড়,সেল;টাকা,সঞ্চয়;রান্না,খাবার;স্বাস্থ্য,হাসপাতাল;খেলা,মাঠ;ভ্রমণ,সফর
 0:বাংলাদেশ,দেশ;স্বাধীনতা,বিজয়;ভাষা,একুশে;গ্রাম;শহর;সময়;সফলতা,স্বপ্ন;মোটিভেশন,অনুপ্রেরণা;সতর্কতা,বিপদ;সাধারণ ইসলামিক,ইসলাম`;
-const T=[];RAW.split('\n').forEach(l=>{const [h,r]=l.split(':');r.split(';').forEach((x,j)=>{const k=x.split(',').map(s=>s.normalize('NFC'));T.push({n:k[0],k,h:(+h+j*7)%360})})});
+/* [আগের কোড, রেখে দেওয়া] const T=[];RAW.split('\n').forEach(l=>{const [h,r]=l.split(':');r.split(';').forEach((x,j)=>{const k=x.split(',').map(s=>s.normalize('NFC'));T.push({n:k[0],k,h:(+h+j*7)%360})})}); */
+const ISLRX=/ইসলাম|আল্লাহ|নবীজি|রাসূল|কুরআন|কোরআন|হাদিস|সুন্নাহ|নামাজ|সালাত|সিজদা|রোজা|সিয়াম|রমজান|রমযান|হজ|ওমরাহ|কাবা|যাকাত|ঈমান|দোয়া|মোনাজাত|জিকির|তাসবিহ|মসজিদ|মাদ্রাসা|জান্নাত|জাহান্নাম|আজান|ঈদ|তাওহিদ|ফেরেশতা|সাহাবি|হিজাব/;
+const T=[];RAW.split('\n').forEach((l,gi)=>{const [h,r]=l.split(':');r.split(';').forEach((x,j)=>{const k=x.split(',').map(s=>s.normalize('NFC'));T.push({n:k[0],k,h:(+h+j*7)%360,g:gi,isl:gi<=3||ISLRX.test(k.join(' '))})})});
+const NEU=T.length;T.push({n:'সাধারণ (নিরপেক্ষ)',k:[],h:210,g:9,isl:false}); // কোনো বিষয় না মিললে এটাই — ইসলামিক নয়
 const M=['খাতাম তারা','আরাবেস্ক','ষড়ভুজ জালি','মিহরাব','মসজিদ দিগন্ত','চাঁদ-তারা','ফানুস','রোজেট','হীরা জালি','আলোকবিন্দু'];
 const hsl=(h,s,l)=>{const a=s*Math.min(l,100-l)/1e4,f=n=>{const k=(n+h/30)%12;return Math.round(255*(l/100-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)};
 // [hue সরণ, saturation, উপরের আলো, নিচের আলো, নকশার hue]
@@ -8341,22 +8470,43 @@ const DRAW=[
 (g,W,H,t,m)=>{[[W/2,H/2,.62],[0,0,.4],[W,H,.4]].forEach(([x,y,z],k)=>{for(let i=1;i<=4;i++)star(g,x,y,m*z*i/4,8+i*4,.86,t*.05*(i%2?1:-1)+k)})},
 (g,W,H,t,m)=>grid(W,H,m*.12,(x,y)=>{star(g,x,y,m*.06,2,1,0);circ(g,x,y,m*.008,1)}),
 (g,W,H,t,m)=>{const a=g.globalAlpha;for(let i=0;i<28;i++){g.globalAlpha=a*(.3+R(i+5)*.6);circ(g,R(i)*W+Math.sin(t*.5+i)*m*.04,(R(i+31)*H-t*m*.02*(1+R(i))+H*9)%H,m*(.01+R(i+2)*.06),1)}}];
+/* [আগের কোড, রেখে দেওয়া] const ALPHA=[.16,.12,.14,.26,.3,.6,.55,.2,.14,.24]; */
 const ALPHA=[.16,.12,.14,.26,.3,.6,.55,.2,.14,.24];
+/* ===== নিরপেক্ষ (ইসলামিক নয়) নকশা — পরিবার, শিক্ষা, প্রযুক্তি, প্রকৃতি, ব্যবসা, জাতীয়, সাধারণ ===== */
+function heart(g,x,y,s){g.beginPath();g.moveTo(x,y+s*.35);g.bezierCurveTo(x-s*.9,y-s*.35,x-s*.45,y-s*.95,x,y-s*.4);g.bezierCurveTo(x+s*.45,y-s*.95,x+s*.9,y-s*.35,x,y+s*.35);g.fill()}
+const DRAWN=[
+ /*0 নরম আলোর গোল*/(g,W,H,t,m)=>{const a=g.globalAlpha;for(let i=0;i<18;i++){g.globalAlpha=a*(.25+R(i+5)*.5);circ(g,R(i)*W+Math.sin(t*.4+i)*m*.05,R(i+31)*H+Math.cos(t*.35+i)*m*.05,m*(.03+R(i+2)*.09),1)}},
+ /*1 ঢেউ*/(g,W,H,t,m)=>{for(let k=0;k<6;k++){g.beginPath();for(let x=0;x<=W+10;x+=10){const y=H*(.7+k*.05)+Math.sin(x/W*TAU*1.4+t*1.1+k*.7)*H*.03;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}},
+ /*2 হৃদয় ভেসে ওঠা (পরিবার)*/(g,W,H,t,m)=>{const a=g.globalAlpha;for(let i=0;i<14;i++){g.globalAlpha=a*(.35+R(i+4)*.5);const s=m*(.02+R(i+2)*.03),y=H-((R(i+19)*H+t*m*(.03+R(i+3)*.04))%(H+s*4))+s*2;heart(g,R(i+7)*W+Math.sin(t+i)*m*.02,y,s)}},
+ /*3 খাতার লাইন (শিক্ষা)*/(g,W,H,t,m)=>{const s=m*.07;for(let y=s;y<H;y+=s){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}g.beginPath();g.moveTo(W*.1,0);g.lineTo(W*.1,H);g.stroke()},
+ /*4 নেটওয়ার্ক (প্রযুক্তি)*/(g,W,H,t,m)=>{const p=[];for(let i=0;i<26;i++)p.push([R(i)*W+Math.sin(t*.5+i)*m*.03,R(i+50)*H+Math.cos(t*.4+i)*m*.03]);for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const d=Math.hypot(p[i][0]-p[j][0],p[i][1]-p[j][1]);if(d<m*.28){g.beginPath();g.moveTo(p[i][0],p[i][1]);g.lineTo(p[j][0],p[j][1]);g.stroke()}}p.forEach(q=>circ(g,q[0],q[1],m*.007,1))},
+ /*5 পাতা ঝরা (প্রকৃতি)*/(g,W,H,t,m)=>{for(let i=0;i<18;i++){const s=m*(.018+R(i)*.02),x=(R(i+4)*W+t*m*.04+Math.sin(t+i)*m*.04)%W,y=(R(i+8)*H+t*m*(.05+R(i)*.05))%H;g.save();g.translate(x,y);g.rotate(t*.8+i);g.beginPath();g.ellipse(0,0,s,s*.45,0,0,TAU);g.fill();g.restore()}},
+ /*6 টিলা/পাহাড় (প্রকৃতি)*/(g,W,H,t,m)=>{[[.74,.06],[.83,.05],[.92,.04]].forEach((h,k)=>{g.globalAlpha*=.8;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+8;x+=8)g.lineTo(x,H*h[0]+Math.sin(x/W*TAU*(1.1+k*.4)+t*.4+k*2)*H*h[1]);g.lineTo(W,H);g.fill()})},
+ /*7 বাড়তে থাকা বার (ব্যবসা)*/(g,W,H,t,m)=>{const n=9,w=W/(n*1.6);for(let i=0;i<n;i++){const h=H*(.1+.05*i)*(.9+.1*Math.sin(t*1.5+i));g.fillRect(W*.06+i*w*1.6,H-h,w,h)}},
+ /*8 ঢেউ-বলয় (জাতীয়/সাধারণ)*/(g,W,H,t,m)=>{const a=g.globalAlpha;[[.1,.92],[.92,.1]].forEach(o=>{for(let i=0;i<6;i++){const q=(i+t*.4)%6;g.globalAlpha=a*(1-q/6);g.beginPath();g.arc(W*o[0],H*o[1],m*.12*q+1,0,TAU);g.stroke()}})},
+ /*9 তির্যক আলোর রেখা (অনুপ্রেরণা)*/(g,W,H,t,m)=>{const s=m*.16,off=(t*s*.3)%(s*2);for(let x=-H-s*2+off;x<W;x+=s*2){g.beginPath();g.moveTo(x,H);g.lineTo(x+s,H);g.lineTo(x+s+H,0);g.lineTo(x+H,0);g.fill()}}];
+const ALPHAN=[.14,.2,.22,.18,.2,.28,.22,.14,.3,.07];
+const GM={4:[2,0,1],5:[0,1,9],6:[3,4,0],7:[5,6,1],8:[7,8,4],9:[8,9,0,6]}; // বিষয়-গ্রুপ → নিরপেক্ষ নকশার তালিকা
 const old=window.rmDeco;
 window.rmDeco=function(g,sc,W,H,t){
  const x=/^bgx:(\d+):(\d+)$/.exec(sc.deco||'');if(!x)return old&&old.apply(this,arguments);
  if(sc.bg!==sc.bgxBg)return; // ব্যবহারকারী নিজে রং বদলালে নকশা সরে যাবে
- const h=T[x[1]].h,v=+x[2],p=P[v/10|0],col=hsl((h+p[4])%360,80,68);
- g.save();g.globalAlpha=ALPHA[v%10];g.strokeStyle=g.fillStyle=col;g.lineWidth=Math.max(1,Math.min(W,H)*.003);DRAW[v%10](g,W,H,t,Math.min(W,H));g.restore()};
+ /* [আগের কোড, রেখে দেওয়া] const h=T[x[1]].h,v=+x[2],p=P[v/10|0],col=hsl((h+p[4])%360,80,68);
+ g.save();g.globalAlpha=ALPHA[v%10];g.strokeStyle=g.fillStyle=col;g.lineWidth=Math.max(1,Math.min(W,H)*.003);DRAW[v%10](g,W,H,t,Math.min(W,H));g.restore()}; */
+const tp=T[x[1]]||T[NEU],h=tp.h,v=+x[2],p=P[v/10|0],mi=v%10,col=tp.isl?hsl((h+p[4])%360,80,68):hsl((h+30)%360,65,74);
+ g.save();g.globalAlpha=(tp.isl?ALPHA:ALPHAN)[mi];g.strokeStyle=g.fillStyle=col;g.lineWidth=Math.max(1,Math.min(W,H)*.003);(tp.isl?DRAW:DRAWN)[mi](g,W,H,t,Math.min(W,H));g.restore()};
 const get=()=>{try{return localStorage.getItem('bgx')||'auto'}catch(e){return 'auto'}};
 let shift=0;
 function topicOf(d){const txt=((d.title||'')+' '+d.scenes.map(s=>(s.voiceText||'')+' '+(s.el||[]).map(e=>e.text||e.label||'').join(' ')).join(' ')).normalize('NFC'),W=txt.split(/[^\u0980-\u09FFa-z-]+/i);
- let best=T.length-1,sc=0;T.forEach((o,i)=>{let n=0;o.k.forEach(k=>{n+=k.includes(' ')?(txt.includes(k)?3:0):W.filter(w=>k.length<3?w===k||w===k+'ের':w.startsWith(k)).length});if(n>sc){sc=n;best=i}});return best}
+ /* [আগের কোড, রেখে দেওয়া] let best=T.length-1,sc=0; */
+let best=NEU,sc=0;T.forEach((o,i)=>{let n=0;o.k.forEach(k=>{n+=k.includes(' ')?(txt.includes(k)?3:0):W.filter(w=>k.length<3?w===k||w===k+'ের':w.startsWith(k)).length});/* [আগের কোড, রেখে দেওয়া] if(n>sc){sc=n;best=i} */
+if(n>=(o.isl?2:1)&&(n>sc||(n===sc&&T[best].isl&&!o.isl))){sc=n;best=i}});return best}
 function apply(d){const mode=get();if(mode==='off'||!d||d.type==='cartoon'||!Array.isArray(d.scenes))return false;
  const i=mode==='auto'?topicOf(d):+mode,h=T[i].h;let seed=shift;JSON.stringify(d.scenes.map(s=>s.voiceText||'')).split('').forEach(c=>seed=(seed*31+c.charCodeAt(0))%100003);
  d.scenes.forEach((s,n)=>{
   if((s.deco&&!/^bgx:/.test(s.deco))||(s.bgxBg&&s.bg!==s.bgxBg)||(s.el||[]).some(e=>e&&(e.type==='scenery'||e.type==='char')))return;
-  const v=(seed+n*11)%50,p=P[v/10|0],hh=(h+p[0]+360)%360;
+  /* [আগের কোড, রেখে দেওয়া] const v=(seed+n*11)%50,p=P[v/10|0],hh=(h+p[0]+360)%360; */
+let v=(seed+n*11)%50;if(!T[i].isl){const a=GM[T[i].g]||[0,1,9];v=(v/10|0)*10+a[(v%10)%a.length]}const p=P[v/10|0],hh=(h+p[0]+360)%360;
   s.bg=s.bgxBg=hsl(hh,p[1],p[2]);s.bg2=hsl(hh,p[1],p[3]);s.deco='bgx:'+i+':'+v;s.pat='';delete s._rmClean;
   (s.el||[]).forEach(e=>{if(e&&(e.type==='text'||e.type==='counter')&&e.color&&lum(e.color)<.4)e.color='#ffffff'})});
  return true}
@@ -8366,7 +8516,8 @@ load=function(d){const r=_load.apply(this,arguments);try{if(apply(d))board()}cat
 const at=document.getElementById('sts');
 if(at){const box=document.createElement('div'),sel=document.createElement('select'),btn=document.createElement('button');
  box.style.cssText='display:flex;gap:8px;margin:8px 0';sel.style.cssText='flex:1;min-width:0;padding:8px';
- sel.add(new Option('🕌 ব্যাকগ্রাউন্ড: বিষয় অনুযায়ী অটো','auto'));sel.add(new Option('বন্ধ','off'));T.forEach((o,i)=>sel.add(new Option((i+1)+'. '+o.n,i)));
+ sel.add(new Option(/* [আগের কোড, রেখে দেওয়া] '🕌 ব্যাকগ্রাউন্ড: বিষয় অনুযায়ী অটো' */
+'🎨 ব্যাকগ্রাউন্ড: বিষয় অনুযায়ী অটো','auto'));sel.add(new Option('বন্ধ','off'));T.forEach((o,i)=>sel.add(new Option((i+1)+'. '+o.n,i)));
  sel.value=get();btn.type='button';btn.textContent='🔄 অন্য ডিজাইন';
  const redo=()=>{if(data&&apply(data))board()};
  sel.onchange=()=>{try{localStorage.setItem('bgx',sel.value)}catch(e){}redo()};
@@ -10350,5 +10501,60 @@ window.RM_VL_SPEED_FIX={synth:synth,key:keyFn,endpoint:APP_URL,timeout:TIMEOUT,s
 })();
 /* ===== [বিল্ট-ইন গতি ফিক্স] END ===== */
 </script>
-<script src="update-check.js"></script>
-</body></html>
+<script>
+/* ===== [সংলাপ-নিয়ম: SRT ও Cartesia-কপিতে চরিত্রের নাম] START =====
+   শুধু নতুন কোড। makeSRT আর speakerTag-এর পুরোনো কোড একটুও বদলায়নি, এখানে শুধু ওপর দিয়ে মুড়ে দেওয়া হলো
+   (অ্যাপের আগের প্যাচগুলো যেভাবে rmPrompt/load মোড়ায়, ঠিক সেভাবে)। শুধু cartoon/গল্পে কাজ করে; motion/ad আগের মতোই। */
+(function(){
+if(window.__rmDlgNames)return;window.__rmDlgNames=1;
+function disp(sp){if(sp&&sp.narrator)return'ভাষ্যকার';var id=String((sp&&sp.id)||'');return(!id||/^char-/.test(id))?'চরিত্র':id}
+function segsOf(sc){try{var V=window.RM_V3;if(!V||!V.segmentsFor||typeof data==='undefined'||!data)return[];return V.segmentsFor(sc,data)||[]}catch(e){return[]}}
+function clean(t){return String(t||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
+try{
+ if(typeof makeSRT==='function'){
+  var _mk=makeSRT;
+  makeSRT=function(){
+   var out=_mk.apply(this,arguments);
+   try{
+    if(!out||typeof data==='undefined'||!data||data.type!=='cartoon')return out;
+    var live=(data.scenes||[]).filter(function(s){return clean(s.voiceText)});
+    var blocks=out.replace(/\n+$/,'').split('\n\n');
+    if(blocks.length!==live.length)return out; /* মিলল না: আগের SRT-ই থাকুক */
+    var res=blocks.map(function(b,i){
+     var L=b.split('\n'),segs=segsOf(live[i]),tx=[];
+     segs.forEach(function(g){var t=clean(g.text);if(t)tx.push('['+disp(g.sp)+'] '+t)});
+     return tx.length?L[0]+'\n'+L[1]+'\n'+tx.join('\n'):b});
+    return res.join('\n\n')+'\n';
+   }catch(e){return out}
+  };
+ }
+ if(typeof speakerTag==='function'){
+  var _st=speakerTag;
+  speakerTag=function(s){
+   var r=_st.apply(this,arguments);
+   try{
+    if(typeof data!=='undefined'&&data&&data.type==='cartoon'&&/^\[ভাষ্যকার/.test(r)){
+     var g=segsOf(s)[0];if(g&&!g.sp.narrator)return'['+disp(g.sp)+'] ';
+    }
+   }catch(e){}
+   return r};
+ }
+}catch(e){try{console.warn('[সংলাপ-নাম]',e)}catch(_){}}
+})();
+/* ===== [সংলাপ-নিয়ম: SRT ও Cartesia-কপিতে চরিত্রের নাম] END ===== */
+</script>
+<script>
+/* [ক্যাপশন-ফিক্স] সাবটাইটেল-বক্স চরিত্র/স্টিকার/ছবির উপর পড়লে নিচের বদলে খালি জায়গায় (নিচের কাছাকাছি, না হলে উপরে) সরে যায় */
+window.rmCapY=function(sc,W,H,sz,tw,lt){
+ const hw=Math.min(W*.47,tw/2+sz*.7),bh=sz*2.1,B=[];
+ (sc.el||[]).forEach(e=>{if(e&&e._b&&/^(char|icon|image|seal|vehicle|masscrowd|overbridge|trafficlight)$/.test(e.type))B.push(e._b)});
+ const hit=y=>{const a=[W/2-hw,y-bh/2,W/2+hw,y+bh/2];return B.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1])};
+ const cl=y=>Math.max(bh/2+H*.015,Math.min(H-bh/2-H*.015,y*H));
+ if(sc._capLt!=null&&lt<sc._capLt)sc._capY=null;   // সময় পেছনে গেলে (স্ক্রাব/রি-প্লে) আবার নতুন করে বাছাই
+ sc._capLt=lt;
+ if(sc._capY!=null&&!hit(sc._capY))return sc._capY; // ঝাঁকুনি এড়াতে আগের জায়গা ফাঁকা থাকলে সেখানেই
+ const br=(typeof data!=='undefined'&&data&&data.brand);
+ for(const y of [.9,.935,.865,br?.2:.12,br?.26:.18]){const yy=cl(y);if(!hit(yy)){sc._capY=yy;return yy}}
+ sc._capY=cl(.9);return sc._capY};
+</script>
+<script src="update-check.js"></script></body></html>
