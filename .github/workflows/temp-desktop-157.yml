@@ -22,9 +22,9 @@ jobs:
           python3 - <<'PY'
           import re
           old=open('src/index.html',encoding='utf-8').read()
-          m=re.search(r'<script>\n/\* ===== DESKTOP UPDATE CHECK.*?DESKTOP UPDATE CHECK END ===== \*/\n</script>',old,re.S)
+          m=re.search(r'/\* ===== DESKTOP UPDATE CHECK.*?DESKTOP UPDATE CHECK END ===== \*/',old,re.S)
           assert m, 'update-check block not found in old desktop index'
-          block=m.group(0)
+          block='<script>\n'+m.group(0)+'\n</script>'
           print('update-check block chars:',len(block))
           new=open('/tmp/main.html',encoding='utf-8').read()
           assert 'DESKTOP UPDATE CHECK' not in new, 'live main unexpectedly contains desktop block'
